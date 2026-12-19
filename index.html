@@ -1705,6 +1705,11 @@ body.sqopen #garden{visibility:hidden}
 .ns-r b.ok { color: #2f9a5a; }
 .ns-r b.bad { color: #d4506e; }
 .ns-e { font-size: 12.5px; color: #8a6f77; margin-top: 8px; line-height: 1.5; }
+/* 렉 줄이기: 목록·칸 안의 작은 아바타는 숨쉬기·끄덕임 움직임을 멈춤 (수십 개가 한꺼번에 움직여서 버벅이고 흰 화면이 떴음) */
+#soc .av:not(.walk) .bob,#soc .av:not(.walk) .headg,#hud .av .bob,#hud .av .headg,.modal .s-face .av .bob,.modal .s-face .av .headg{animation:none}
+/* 화면 밖 칸은 그리지 않다가 보일 때 그림 */
+.gb-it{content-visibility:auto;contain-intrinsic-size:auto 150px}
+.gb-art img.svgi{width:100%;height:100%;display:block;object-fit:contain;pointer-events:none}
 
 </style>
 </head>
@@ -3685,7 +3690,7 @@ function gTexts(ctx, T, dy = 0) {
   });
 }
 function gBuildNpcs() {
-  const defs = G.defs; G.npcs = [];
+  const defs = G.defs; G.npcs = []; G.bgVer = (G.bgVer || 0) + 1;
   const tmp = document.createElementNS('http://www.w3.org/2000/svg', 'g'); tmp.innerHTML = npcArt();
   [...tmp.children].forEach(n => { const id = n.dataset.npc, o = NPCS.find(q => q.id === id), W = 112, H = 168, [x, y] = iso(o.gx, o.gy); const r = gRaster(n.outerHTML, defs, 2); r.id = id; r.hit = [x - W / 2, y - H * 276 / 300 - 30, W, H + 30]; G.npcs.push(r); });
 }
@@ -3717,6 +3722,7 @@ function gRender(now) {
   const cv = $('gcv'); if (!cv || !gBuilt) return;
   G.raf = requestAnimationFrame(gRender);
   if (cur !== 'garden' || document.body.classList.contains('sqopen') || document.hidden) return;
+  const sc0 = $('soc'); if (sc0 && sc0.classList.contains('on')) return; // 다이어리·가챠 같은 화면이 가든을 다 덮고 있으면 가든을 그리지 않음 (뒤에서 계속 그려서 렉이 걸렸음)
   if (!G.ready) { // 모든 그림이 준비되면 SVG 가든을 걷고 캔버스로 바꿈
     const all = [...G.base, ...G.props, ...G.npcs, gPose(me.dir, me.walking, 0)];
     if (!all.every(gReady)) return;
@@ -3729,10 +3735,21 @@ function gRender(now) {
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#4d4c4f'; ctx.fillRect(0, 0, cv.width, cv.height);
   ctx.setTransform(sc, 0, 0, sc, ox - v[0] * sc, oy - v[1] * sc); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
   const img = o => { if (gReady(o)) ctx.drawImage(o.im, o.x, o.y, o.w, o.h); };
-  img(G.base[0]); G.base[0] && gTexts(ctx, G.base[0].texts);
+  // 움직이지 않는 바닥 · 배경 · NPC는 한 장으로 미리 그려 두고 매번 그 한 장만 붙임 (매 프레임 다시 그려서 렉이 걸렸음)
+  const bgKey = [cv.width, cv.height, v.join(','), G.bgVer || 0, G.base.length, G.npcs.length].join('|');
+  if (G.bgKey !== bgKey && [...G.base, ...G.npcs].every(gReady)) {
+    const bc = G.bgc || (G.bgc = document.createElement('canvas')); bc.width = cv.width; bc.height = cv.height;
+    const b = bc.getContext('2d'); b.setTransform(1, 0, 0, 1, 0, 0); b.fillStyle = '#4d4c4f'; b.fillRect(0, 0, bc.width, bc.height);
+    b.setTransform(sc, 0, 0, sc, ox - v[0] * sc, oy - v[1] * sc); b.imageSmoothingEnabled = true; b.imageSmoothingQuality = 'high';
+    const bi = o => { if (gReady(o)) b.drawImage(o.im, o.x, o.y, o.w, o.h); };
+    bi(G.base[0]); G.base[0] && gTexts(b, G.base[0].texts);
+    G.npcs.forEach(n => { bi(n); gTexts(b, n.texts); });
+    bi(G.base[1]); G.base[1] && gTexts(b, G.base[1].texts);
+    G.bgKey = bgKey;
+  }
+  if (G.bgKey === bgKey) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(G.bgc, 0, 0); ctx.setTransform(sc, 0, 0, sc, ox - v[0] * sc, oy - v[1] * sc); }
+  else { img(G.base[0]); G.base[0] && gTexts(ctx, G.base[0].texts); G.npcs.forEach(n => { img(n); gTexts(ctx, n.texts); }); img(G.base[1]); G.base[1] && gTexts(ctx, G.base[1].texts); }
   if (G.readyAt === now) { cv.style.visibility = ''; const st = $('gstatic'); st && requestAnimationFrame(() => st.remove()); }
-  G.npcs.forEach(n => { img(n); gTexts(ctx, n.texts); });
-  img(G.base[1]); G.base[1] && gTexts(ctx, G.base[1].texts);
   const md = me.gx + me.gy, items = G.props.map(p => ({ d: p.d, p })); items.push({ d: md, me: true }); items.sort((a, b) => a.d - b.d);
   for (const it of items) {
     if (it.p) {
@@ -3769,7 +3786,7 @@ function buildGarden() {
   $('gcv').style.visibility = 'hidden'; G.ready = false;
   const body = art.base.replace(defs, '').replace(/<rect x="-5000"[^>]*\/>/, '');
   const [a, b] = body.split('<!--NPCS-->');
-  G.base = [gRaster(a, defs, 1.6), gRaster(b, defs, 1.6)];
+  G.base = [gRaster(a, defs, 1.6), gRaster(b, defs, 1.6)]; G.bgVer = (G.bgVer || 0) + 1;
   gBuildNpcs();
   const tmp = document.createElementNS('http://www.w3.org/2000/svg', 'g'); tmp.innerHTML = art.props;
   G.props = [...tmp.children].map(g => {
@@ -4545,15 +4562,21 @@ function pickImage(capture) {
 function diaryFold(el, face, name) {
   const top = el.querySelector('.s-dtop'), body = el.querySelector('.s-body'), h = top && top.querySelector('.s-h'); if (!top || !body || !h) return;
   const bar = document.createElement('div'); bar.className = 's-dmini'; bar.innerHTML = `${face}<b>${esc(name)}</b>`; h.appendChild(bar);
-  let mini = false;
-  const set = m => { if (m === mini) return; mini = m; top.classList.toggle('fold', m); };
-  body.addEventListener('scroll', () => { const y = body.scrollTop; if (!mini && y > 40) set(true); else if (mini && y < 4) set(false); }, { passive: true });
+  let mini = false, at = 0, lastY = 0;
+  // 접힌 뒤에도 글이 짧아서 스크롤할 곳이 없으면 밑에 여유를 줘서 내릴 수 있게 함 (안 그러면 저절로 다시 펼쳐지며 덜컹거렸음)
+  const room = () => { body.style.paddingBottom = ''; if (!mini) return; const last = body.lastElementChild; if (!last) return; const bottom = last.getBoundingClientRect().bottom - body.getBoundingClientRect().top + body.scrollTop, need = body.clientHeight + 80 - bottom; if (need > 0) body.style.paddingBottom = need + 'px'; };
+  const set = m => { if (m === mini) return; mini = m; at = Date.now(); top.classList.toggle('fold', m); room(); setTimeout(room, 260); }; // 접히는 움직임(0.2초)이 끝난 뒤 한 번 더
+  body.addEventListener('scroll', () => {
+    const y = body.scrollTop, up = y < lastY; lastY = y;
+    if (Date.now() - at < 350) return; // 접히고 펴지는 중에는 위치가 흔들리므로 무시
+    if (!mini && y > 24) set(true); else if (mini && up && y <= 2) set(false);
+  }, { passive: true });
   // 글이 적어서 스크롤이 안 될 때도: 손가락으로 위로 밀면 접히고, 맨 위에서 아래로 내리면 펼쳐짐
   let sy = null;
   body.addEventListener('touchstart', e => { sy = e.touches[0].clientY; }, { passive: true });
   body.addEventListener('touchmove', e => { if (sy == null) return; const dy = e.touches[0].clientY - sy; if (dy < -30) { set(true); sy = null; } else if (dy > 30 && body.scrollTop <= 0) { set(false); sy = null; } }, { passive: true });
   body.addEventListener('touchend', () => { sy = null; }, { passive: true });
-  body.addEventListener('wheel', e => { if (e.deltaY > 10) set(true); else if (e.deltaY < -10 && body.scrollTop <= 0) set(false); }, { passive: true });
+  body.addEventListener('wheel', e => { if (Date.now() - at < 350) return; if (e.deltaY > 10) set(true); else if (e.deltaY < -10 && body.scrollTop <= 0) set(false); }, { passive: true });
 }
 PAGES.diary = {
   html: (tab = 'list') => {
@@ -5018,7 +5041,7 @@ PAGES.delav = {
 };
 PAGES.notice = { html: () => `${head('공지사항')}<div class="s-body s-white s-notice">${typeof NEWS !== 'undefined' && NEWS.length ? NEWS.map(([t, d]) => `<div class="s-nitem"><b>${esc(t)}</b><p>${esc(d)}</p></div>`).join('') : '<div class="s-empty"><p>새 공지사항이 없어요.</p></div>'}</div>` };
 PAGES.about = { html: () => `${head('딸기 Play 정보')}<div class="s-body s-white s-doc s-about"><div class="s-logo">${av(S.mascot || MASCOT, { pose: 'wave', expr: 'happy' })}</div><b class="jua">딸기 Play</b><p>버전 ${APP_VER}</p></div>` };
-const APP_VER = '0.46.10';
+const APP_VER = '0.46.12';
 function storageInfo() {
   const raw = (() => { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } })();
   const dPh = S.diary.posts.filter(p => p.img), cPh = Object.values(S.chats).flat().filter(m => m.i), prof = (S.prof.photos || []).filter(Boolean);
@@ -5230,6 +5253,7 @@ const PLX = id => PL(id) || F_EXTRA_PL.find(p => p.id === id);
 function fash() {
   const c = FASH_C(); S.fash = S.fash || {};
   if (S.fash.cid !== c.n) S.fash = { cid: c.n, pts: 0, tries: 0, entered: false, look: null, votes: {}, claimed: [] };
+  S.fash.voted = S.fash.voted || {}; // 이번 콘테스트에서 내가 투표한 캐릭터 (한 캐릭터에 한 번만)
   return S.fash;
 }
 const fTheme = () => F_THEMES[FASH_C().n % F_THEMES.length];
@@ -5274,7 +5298,7 @@ PAGES.frank = {
     return `${head('랭킹')}<div class="s-body s-frk"><div class="s-frkh"><b class="jua">${fTheme().name}</b><small>${fmtDT(c.s)} ~ ${fmtDT(c.e)}</small></div>
       <div class="s-frkme">${f.entered ? `<div class="s-fma">${av(f.look, { pose: 'stand', expr: 'happy' })}</div><div><small>★ 현재 내 랭킹 ${mine.rank <= 50 ? mine.rank + '위' : '50위 밖'} ★</small><b class="jua">${esc(S.name)}</b><span>총 도전 횟수 ${f.tries}회 · ${fmt(mine.votes)}표</span><button data-mine>내 랭킹</button></div>` : `<p>아직 도전하지 않았어요.<br>나도 패셔니스타!에서 도전해 보세요.</p>`}</div>
       ${top.map(e => `<div class="s-fre ${e.me ? 'me' : ''}" id="fr_${e.id}"><div class="s-frn">${e.rank <= 3 ? `<i class="s-crown c${e.rank}">${IC.crownL}</i>` : ''}<b>${e.rank}</b></div><div class="s-fra">${av(e.look, { pose: 'stand', expr: 'happy' })}</div>
-        <div class="s-frinfo"><b class="jua">${esc(e.name)}</b><span>${fmt(e.votes)}표</span><div class="s-frbtn"><button data-vote="${e.id}" ${e.me ? 'disabled' : ''}>투표하기</button><button data-promo="${e.id}">다이어리에 홍보하기</button></div></div></div>`).join('')}</div>`;
+        <div class="s-frinfo"><b class="jua">${esc(e.name)}</b><span>${fmt(e.votes)}표</span><div class="s-frbtn"><button data-vote="${e.id}" ${e.me || fash().voted[e.id] ? 'disabled' : ''}>${!e.me && fash().voted[e.id] ? '투표함' : '투표하기'}</button><button data-promo="${e.id}">다이어리에 홍보하기</button></div></div></div>`).join('')}</div>`;
   },
   bind: el => {
     const all = fEntrants();
@@ -5315,19 +5339,22 @@ PAGES.fvote = {
   html: () => `${head('투표하기')}<div class="s-body s-fvb"><p class="s-fvq jua">더 멋진 코디에 투표해 주세요!</p><div class="s-fvs" id="fvs"></div><p class="s-fvp" id="fvp"></p></div>`,
   bind: (el, first) => {
     const pickPair = () => {
-      const pool = fEntrants().filter(e => !e.me);
-      const a = first ? (fEntrants().find(e => e.id === first)) : pool[Math.floor(Math.random() * pool.length)];
-      first = null;
-      let b; do { b = pool[Math.floor(Math.random() * pool.length)]; } while (b.id === a.id);
+      const V = fash().voted, all = fEntrants().filter(e => !e.me), pool = all.filter(e => !V[e.id]); // 아직 투표 안 한 캐릭터끼리
+      if (!pool.length || all.length < 2) return null;
+      const f0 = first && pool.find(e => e.id === first); first = null;
+      const a = f0 || pool[Math.floor(Math.random() * pool.length)], rest = pool.filter(e => e.id !== a.id), others = all.filter(e => e.id !== a.id);
+      const b = rest.length ? rest[Math.floor(Math.random() * rest.length)] : others[Math.floor(Math.random() * others.length)]; // 남은 게 하나뿐이면 이미 투표한 캐릭터와 짝 (그쪽은 못 누름)
       return Math.random() < .5 ? [a, b] : [b, a];
     };
     const draw = () => {
       const pair = pickPair(), f = fash();
       el.querySelector('#fvp').textContent = `내 포인트 ${fmt(f.pts)}P · 투표할 때마다 +1P`;
-      el.querySelector('#fvs').innerHTML = pair.map(e => `<div class="s-fvc"><div class="s-fva">${av(e.look, { pose: 'stand', expr: 'happy' })}</div><div class="s-fvi"><b class="jua">${esc(e.name)}</b><span>${fmt(e.votes)}표</span></div><button data-v="${e.id}" class="jua" ${e.me ? 'disabled' : ''}>${e.me ? '내 코디' : '투표'}</button></div>`).join('<i class="s-vs jua">VS</i>');
+      if (!pair) { el.querySelector('#fvs').innerHTML = `<div class="s-empty"><p>${fEntrants().filter(e => !e.me).length < 2 ? '아직 투표할 캐릭터가 부족해요.' : '모든 캐릭터에게 투표했어요!<br>다음 콘테스트에서 또 투표할 수 있어요.'}</p></div>`; return; }
+      el.querySelector('#fvs').innerHTML = pair.map(e => `<div class="s-fvc"><div class="s-fva">${av(e.look, { pose: 'stand', expr: 'happy' })}</div><div class="s-fvi"><b class="jua">${esc(e.name)}</b><span>${fmt(e.votes)}표</span></div><button data-v="${e.id}" class="jua" ${e.me || f.voted[e.id] ? 'disabled' : ''}>${e.me ? '내 코디' : f.voted[e.id] ? '투표함' : '투표'}</button></div>`).join('<i class="s-vs jua">VS</i>');
       el.querySelectorAll('[data-v]').forEach(b => b.onclick = () => {
         const f = fash(), e = pair.find(x => x.id === b.dataset.v);
-        f.votes[e.id] = (f.votes[e.id] || 0) + 1; f.pts++; saveSoc();
+        if (f.voted[e.id]) return toast('이 캐릭터에게는 이미 투표했어요');
+        f.votes[e.id] = (f.votes[e.id] || 0) + 1; f.voted[e.id] = true; f.pts++; saveSoc();
         b.closest('.s-fvc').classList.add('win'); b.textContent = '+1'; el.querySelectorAll('[data-v]').forEach(x => x.disabled = true);
         toast(`${e.name}님에게 투표했어요! +1P`);
         setTimeout(() => { if (el.isConnected) draw(); }, 900);
@@ -6152,6 +6179,14 @@ const GC_IC = {
 };
 function gcIcon(k, s = 76) { if (k === 'chara') return `<span class="gc-cic" style="width:${s}px;height:${s}px">${myFace(s)}</span>`; return `<span class="gc-cic" style="width:${s}px;height:${s}px">${GC_IC[k]}</span>`; }
 const gcEmpty = t => `<div class="gc-empty">${gcCap('#e8eef3', '#d5dde4', 84)}<p>${t}</p></div>`;
+// SVG 그림을 <img>로 바꿔 줌: 화면에 요소가 수천 개 생기지 않고, 한 번 그린 그림을 그대로 씀 (스크롤이 가벼워짐)
+const SVG_IMG = new Map();
+function svgImg(svg) {
+  if (typeof svg !== 'string' || !svg.startsWith('<svg')) return svg;
+  let u = SVG_IMG.get(svg);
+  if (!u) { let x = svg; if (!/^<svg[^>]*xmlns=/.test(x)) x = x.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"'); if (/xlink:/.test(x) && !/xmlns:xlink/.test(x)) x = x.replace('<svg', '<svg xmlns:xlink="http://www.w3.org/1999/xlink"'); x = x.replace(/&nbsp;/g, '&#160;'); u = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(x); if (SVG_IMG.size > 300) SVG_IMG.clear(); SVG_IMG.set(svg, u); }
+  return `<img class="svgi" src="${u}" alt="" draggable="false">`;
+}
 const gcList = list => list.length ? list.map(g => `<button class="gc-row" data-gbox="${g.id}"><span class="gc-th">${gcThumb(g)}</span><div><b>${esc(g.name)}</b><small>${GC_TYPE[g.type] || ''}</small><span class="gc-price">${gcCur(g)}${fmt(g.price)}</span></div></button>`).join('') : gcEmpty('아직 뽑을 수 있는 가챠가 없어요.<br>새 가챠가 곧 들어올 거예요!');
 const gcX = `<button class="gc-x" data-back aria-label="닫기">${ic('close')}</button>`;
 function gcBanner(text, withAv) {
@@ -6277,7 +6312,7 @@ PAGES.gbox = {
       ${B ? `<div class="gb-bonus" data-try="${g.bonus}"><div class="gb-ribbon">보너스 이벤트</div><div class="gb-bface"><div class="gb-bglow"></div>${av(Lb, { vb: S.my.type === 'a' ? '30 80 140 120' : '20 40 160 120' })}</div>
         <b>${esc(B.name)}</b><em>${RAR_NAME[gcRar(g.bonus)]} <i>${gcStars(B.stars)}</i></em><small>${bonusTxt}</small></div>` : ''}
       ${[['패션 및 메이크업', g.items.filter(x => GC_ITEMS[x].kind !== 'room')], ['인테리어', g.items.filter(x => GC_ITEMS[x].kind === 'room')]].filter(([, a]) => a.length).map(([t, a]) => `<div class="gb-sec">${t}</div>
-      <div class="gb-grid">${a.map(x => { const it = GC_ITEMS[x], got = st.got.includes(x); return `<div class="gb-it ${got ? 'got' : ''}" data-try="${x}"><span class="gb-st s${it.stars}">${g.upgrade && g.upgrade.from === x ? '<small class="gb-upt">업그레이드</small>' : ''}${gcStars(it.stars)}</span><span class="gb-art">${gcItemArt(x)}</span>${it.anim ? '<i class="gb-anim" title="움직이는 아이템">▶</i>' : ''}<small>${esc(it.name)}</small>${got ? `<em class="gb-got">${!g.box && cnt[x] > 1 ? `획득 ×${cnt[x]}` : '획득'}</em>` : ''}</div>`; }).join('')}</div>`).join('')}
+      <div class="gb-grid">${a.map(x => { const it = GC_ITEMS[x], got = st.got.includes(x); return `<div class="gb-it ${got ? 'got' : ''}" data-try="${x}"><span class="gb-st s${it.stars}">${g.upgrade && g.upgrade.from === x ? '<small class="gb-upt">업그레이드</small>' : ''}${gcStars(it.stars)}</span><span class="gb-art">${svgImg(gcItemArt(x))}</span>${it.anim ? '<i class="gb-anim" title="움직이는 아이템">▶</i>' : ''}<small>${esc(it.name)}</small>${got ? `<em class="gb-got">${!g.box && cnt[x] > 1 ? `획득 ×${cnt[x]}` : '획득'}</em>` : ''}</div>`; }).join('')}</div>`).join('')}
       ${g.room ? `<div class="gb-sec">룸 미리보기</div><div class="gb-room" data-roomprev>${isetSvg({ id: 'gprev_' + g.id, lay: g.room })}</div>` : ''}</div></div>`;
   },
   bind: (el, id) => {
@@ -9948,6 +9983,7 @@ function netChannel(name, opt) {
 }
 function netJoin(c) {
   if (!NET.ws || NET.ws.readyState !== 1 || !NET.sess) return;
+  if (NET.sess.expires_at && NET.sess.expires_at * 1000 - Date.now() < 60000) { if (!c.refreshing) { c.refreshing = true; sbRefresh().catch(() => { }).finally(() => { c.refreshing = false; NET.ch[c.topic] === c && netJoin(c); }); } return; } // 만료된 로그인 정보로 들어가면 거절됨
   c.jref = String(++NET.ref);
   NET.ws.send(JSON.stringify({ topic: c.topic, event: 'phx_join', ref: c.jref, join_ref: c.jref,
     payload: { config: { broadcast: { self: false, ack: false }, presence: { key: NET.uid }, postgres_changes: c.opt.pg || [], private: false }, access_token: NET.sess.access_token } }));
@@ -9959,13 +9995,14 @@ function netOnMsg(m) {
   const c = NET.ch[m.topic]; if (!c) return;
   if (m.event === 'phx_reply' && m.ref === c.jref) {
     if (m.payload && m.payload.status === 'ok') { c.joined = true; if (c.track) netTrack(c, c.track); c.opt.onJoin && c.opt.onJoin(); }
-    else { netLog('join ' + c.name + ' ' + JSON.stringify(m.payload && m.payload.response)); setTimeout(() => NET.ch[c.topic] === c && netJoin(c), 5000); }
+    else { const why = JSON.stringify(m.payload && m.payload.response || ''); netLog('join ' + c.name + ' ' + why); NET.rtErr = why; if (/token|jwt|expired/i.test(why)) sbRefresh().catch(() => { }); setTimeout(() => NET.ch[c.topic] === c && netJoin(c), 5000); }
     return;
   }
   if (m.event === 'broadcast' && m.payload) { c.opt.onBc && c.opt.onBc(m.payload.event, m.payload.payload || {}); return; }
   if (m.event === 'presence_state') { const old = c.pres; c.pres = {}; netPres(c, m.payload || {}, {}); Object.keys(old).forEach(k => { if (!c.pres[k]) c.opt.onLeave && c.opt.onLeave(k); }); return; }
   if (m.event === 'presence_diff') { netPres(c, (m.payload || {}).joins || {}, (m.payload || {}).leaves || {}); return; }
   if (m.event === 'postgres_changes' && m.payload && m.payload.data) { c.opt.onPg && c.opt.onPg(m.payload.data); return; }
+  if (m.event === 'system' && m.payload && m.payload.status === 'error') { NET.rtErr = String(m.payload.message || ''); netLog('rt ' + c.name + ' ' + NET.rtErr); return; }
   if (m.event === 'phx_error' || m.event === 'phx_close') { c.joined = false; setTimeout(() => NET.ch[c.topic] === c && netJoin(c), 3000); }
 }
 function netPres(c, joins, leaves) { // 들어온 사람 먼저 반영하고 나간 사람을 빼야 위치만 바뀐 사람이 깜빡이지 않음
@@ -9978,22 +10015,26 @@ function netPres(c, joins, leaves) { // 들어온 사람 먼저 반영하고 나
 function netStart() {
   if (!netOn() || NET.started) return;
   NET.started = true; soc(); netLoadCache();
-  NET.lobby = netChannel('ddalgi:lobby', { // 접속 상태 + 나한테 온 대화·소식
+  NET.lobby = netChannel('ddalgi:lobby', { // 접속 상태 (누가 들어와 있는지)
     track: { name: S.name || '' },
-    pg: [{ event: 'INSERT', schema: 'public', table: 'messages', filter: `to_id=eq.${NET.uid}` }, { event: 'INSERT', schema: 'public', table: 'inbox', filter: `to_id=eq.${NET.uid}` }, { event: 'INSERT', schema: 'public', table: 'guestbook', filter: `to_id=eq.${NET.uid}` }],
     onPres: () => { NET.online = new Set(Object.keys(NET.lobby ? NET.lobby.pres : {})); },
+  });
+  NET.mine = netChannel('ddalgi:mine:' + NET.uid, { // 나한테 온 대화 · 소식 · 방명록 (따로 둬서, 이쪽이 안 돼도 접속 상태는 됨)
+    pg: [{ event: 'INSERT', schema: 'public', table: 'messages', filter: `to_id=eq.${NET.uid}` }, { event: 'INSERT', schema: 'public', table: 'inbox', filter: `to_id=eq.${NET.uid}` }, { event: 'INSERT', schema: 'public', table: 'guestbook', filter: `to_id=eq.${NET.uid}` }],
     onPg: d => { if (d.type && d.type !== 'INSERT') return; if (d.table === 'messages') netGotMsg(d.record); if (d.table === 'inbox') netGotInbox(d.record); if (d.table === 'guestbook') netGuestPull().then(() => toast('다이어리에 새 방명록이 있어요', 2200)); },
     onJoin: () => { netPullMsgs(); netPullInbox(); },
   });
-  netMeOfficial().then(netSync); // 공식 여부 · 개발자 코드를 먼저 받아 와야 이 기기의 예전 코드로 서버를 덮어쓰지 않음 netDiscover(); netPullFriends().then(netFriendCheck); netGuestPull(); netMyStats(); netFamPull(); netLoadFams(); netBlocksPull();
+  netMeOfficial().then(netSync); /* 공식 여부 · 개발자 코드를 먼저 받아 와야 이 기기의 예전 코드로 서버를 덮어쓰지 않음 */ netDiscover(); netPullFriends().then(netFriendCheck); netGuestPull(); netMyStats(); netFamPull(); netLoadFams(); netBlocksPull();
   clearInterval(NET.syncT); NET.syncT = setInterval(netSync, 20000);
 }
 function netStop() {
   NET.started = false; clearInterval(NET.syncT); clearTimeout(NET.rT); clearInterval(NET.hbT);
-  Object.values(NET.ch).forEach(netLeave); NET.ch = {}; NET.lobby = NET.sq = NET.fam = null; NET.online = new Set();
+  Object.values(NET.ch).forEach(netLeave); NET.ch = {}; NET.lobby = NET.mine = NET.sq = NET.fam = null; NET.online = new Set();
   if (NET.ws) { const w = NET.ws; NET.ws = null; try { w.onclose = null; w.close(); } catch (e) { } }
 }
-document.addEventListener('visibilitychange', () => { if (document.hidden) netSync(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) return netSync(); netWake(); });
+// 실시간 연결이 끊겨 있으면 기다리지 않고 바로 다시 연결 · 채널도 다시 들어감
+function netWake() { if (!netOn() || !NET.started) return; if (!NET.ws) { clearTimeout(NET.rT); netConnect(); } else if (NET.ws.readyState === 1) Object.values(NET.ch).forEach(c => { if (!c.joined) netJoin(c); }); }
 
 // ---------- 친구 ----------
 async function netPullFriends() {
@@ -10312,7 +10353,7 @@ window.netTest2 = { whoScreen: n => { const w = SQ.walkers.find(x => x.name === 
   famIn: () => (S.famIn || []).map(q => (PL('u:' + q.uid) || {}).name), fams: () => netLoadFams().then(r => r.map(f => f.name + '(' + famCount(f) + ')')), famPull: () => netFamPull(), blocked: () => (S.blocked || []).slice(), setGems: n => { S.gems = n; save(); },
   famCreate: name => { S.gems = 99999; S.fam = { id: 'mine', name, intro: '', icon: 'cat', invite: '누구나', act: '매일', age: ['상관없음'], lang: ['한국어'], purpose: ['친목'], made: Date.now(), subs: [], members: [] }; saveSoc(); return netFamCreate(); },
   sqNet: () => SQ ? SQ.walkers.filter(w => w.net).map(w => ({ name: w.name, cup: w.cup || null, sit: !!w.sit, official: !!w.official })) : null, drink: c => { SQ_DRINK = { c, name: '음료' }; }, page: () => NAV.length ? NAV[NAV.length - 1].key : '', dev: () => ({ dev: !!S.devOfficial, code: S.prof && S.prof.code }), pl: id => { const p = PL(id); return p && { name: p.name, official: !!p.official, code: p.code }; } };
-window.netTest = { st: () => [netOn(), netOk(), NET.kind()],  profiles: ids => netProfiles(ids).then(r => r.length), visitLay: id => { const v = rmVisitOf(PL(id)); return v.lay && v.lay.items.map(i => i.id); }, visit: id => nav('visitroom', rmVisitOf(PL(id))), signOut: () => NET.signOut(), isOn: id => !!PL(id) && isOnline(PL(id)), on: netOn, uid: () => NET.uid, kind: () => NET.kind(), log: () => NET.log.slice(), online: () => [...NET.online], ws: () => !!(NET.ws && NET.ws.readyState === 1), ch: () => Object.values(NET.ch).map(c => c.name + (c.joined ? '*' : '')),
+window.netTest = { st: () => [netOn(), netOk(), NET.kind()], drop: () => { clearTimeout(NET.rT); NET.ws && NET.ws.close(); }, live: () => [!!(NET.lobby && NET.lobby.joined), !!(NET.mine && NET.mine.joined)],  profiles: ids => netProfiles(ids).then(r => r.length), visitLay: id => { const v = rmVisitOf(PL(id)); return v.lay && v.lay.items.map(i => i.id); }, visit: id => nav('visitroom', rmVisitOf(PL(id))), signOut: () => NET.signOut(), isOn: id => !!PL(id) && isOnline(PL(id)), on: netOn, uid: () => NET.uid, kind: () => NET.kind(), log: () => NET.log.slice(), online: () => [...NET.online], ws: () => !!(NET.ws && NET.ws.readyState === 1), ch: () => Object.values(NET.ch).map(c => c.name + (c.joined ? '*' : '')),
   players: () => PLAYERS.filter(p => p.net).map(p => ({ id: p.id, name: p.name, req: !!p.req })), sync: () => netSync(), lastPub: () => NET.lastPub ? JSON.parse(NET.lastPub) : null, googleUrl: () => NET.googleUrl(),
   sqNet: () => SQ ? SQ.walkers.filter(w => w.net).map(w => ({ name: w.name, gx: +w.gx.toFixed(1), gy: +w.gy.toFixed(1), say: w.say && w.say.text })) : null, sqMe: () => SQ && SQ.me ? [SQ.me.gx, SQ.me.gy] : null, sqWalkMe: (x, y) => sqWalk(SQ.me, x, y),
   chat: id => (S.chats[id] || []).map(m => (m.me ? '>' : '<') + (m.x || m.s || 'img')), mail: () => mail().map(m => ({ kind: m.kind, item: m.item, from: m.fromName, got: m.got })), friends: () => S.friends.slice(), name: () => S.name, coins: n => { if (n != null) { S.coins = n; S.gems = n; save(); } return S.coins; }, roomLay: () => S.room && S.room.items ? S.room.items.map(i => i.id) : [],
@@ -10340,8 +10381,14 @@ async function netStatus() {
     try { const r = await sbFetch('/rest/v1/profiles?select=id&limit=200'); others = (r || []).filter(x => x.id !== NET.uid).length; } catch (e) { }
     out.push(row('내 아바타 서버에 올림', mine ? '됨' : '안 됨', mine));
     out.push(row('서버에 있는 다른 유저', others < 0 ? '불러오지 못함' : others + '명', others > 0));
-    const live = !!(NET.ws && NET.ws.readyState === 1 && NET.lobby && NET.lobby.joined);
+    // 실시간: 끊겨 있으면 바로 다시 연결해 보고 8초까지 기다린 뒤 알려 줌 (앱 밖에 다녀오면 잠깐 끊겨 있음)
+    const isLive = () => !!(NET.ws && NET.ws.readyState === 1 && NET.lobby && NET.lobby.joined);
+    if (!isLive()) { netWake(); box.innerHTML = out.join('') + row('실시간 연결', '연결하는 중…', true); for (let i = 0; i < 16 && !isLive(); i++) { await new Promise(r => setTimeout(r, 500)); netWake(); } }
+    const live = isLive(), mineOk = !!(NET.mine && NET.mine.joined);
     out.push(row('실시간 연결', live ? `연결됨 (지금 접속 ${Math.max(0, (NET.online ? NET.online.size : 1) - 1)}명)` : '연결 안 됨', live));
+    out.push(row('대화 · 소식 바로 받기', mineOk ? '됨' : '안 됨', mineOk));
+    const rtWhy = !live || !mineOk ? (!NET.ws ? '실시간 서버에 접속하지 못했어요. 인터넷을 확인해 주세요.' : /token|jwt|expired/i.test(NET.rtErr || '') ? '로그인 정보가 만료돼서 새로 받는 중이에요.' : /subscribe|publication|realtime|permission|denied|rls/i.test(NET.rtErr || '') ? '서버의 실시간 설정(SQL)이 덜 됐어요.' : NET.rtErr ? '실시간 서버가 접속을 거절했어요.' : '') : '';
+    if (rtWhy) out.push(`<p class="ns-e">${rtWhy}</p>`);
     const errs = NET.log.filter(t => / \d{3} /.test(t)).slice(-4).map(t => { const m = / \/(?:rest|auth)\/v1\/(?:rpc\/)?(\w+) (\d{3}) (.*)$/.exec(t); return m ? `${NET_TB[m[1]] || '서버'} · ${sbMsg(m[3])} (${m[2]})` : ''; }).filter(Boolean);
     box.innerHTML = out.join('') + (errs.length ? `<p class="ns-e">최근 문제<br>${errs.map(esc).join('<br>')}</p>` : '') + (!srv ? '<p class="ns-e">인터넷 연결을 확인해 주세요.</p>' : !mine || others < 0 ? '<p class="ns-e">서버 준비(SQL)가 덜 됐을 수 있어요.</p>' : others === 0 ? '<p class="ns-e">아직 서버에 다른 유저가 없어요. 다른 기기에서도 로그인해야 보여요.</p>' : '');
   }
