@@ -1828,6 +1828,7 @@ body.sqopen #garden{visibility:hidden}
 .up-msg{margin:10px 0 0;background:#fff2f6;border-radius:12px;padding:10px 12px;color:#5a4a50;font-size:14px;line-height:1.5;text-align:left}
 .up-note{margin:10px 0 0;font-size:12.5px;color:#8a7a80;line-height:1.5}
 .up-steps{text-align:left;margin:6px 0 0;padding-left:22px;color:#5a4a50;font-size:14px;line-height:1.6}
+.lf-why{white-space:pre-wrap;word-break:break-all;text-align:left;font-size:11px;background:#f4f0f2;border-radius:8px;padding:8px;color:#6a5a60;max-height:140px;overflow:auto;margin:10px 0 0}
 
 </style>
 </head>
@@ -3472,6 +3473,28 @@ $('terms').onclick = () => modal(`<h3>이용약관</h3><p style="text-align:left
 $('privacy').onclick = () => modal(`<h3>개인정보처리방침</h3><p style="text-align:left;font-size:14px">${esc(PRIV)}</p><div class="row"><button class="yes">닫기</button></div>`, c => c.querySelector('.yes').onclick = closeModal);
 function loggedIn(a) { S.auth = a; save(); tut(0); }
 // 서버 로그인 뒤: 이 계정에 저장된 게임이 있으면 불러오고, 아니면 이어서
+// 로그인 처리 중에 문제가 생기면 그냥 멈추지 않고 이유를 보여 줌
+function loginFail(e) {
+  const why = (e && e.message) || String(e || ''), log = (typeof NET !== 'undefined' && NET.log ? NET.log.slice(-3) : []).join('\n');
+  modal(`<h3>로그인을 마치지 못했어요</h3><p>다시 한 번 해 주세요.<br>계속 안 되면 이 화면을 캡처해서 보내 주세요.</p><pre class="lf-why">${esc(why)}${log ? '\n' + esc(log) : ''}</pre><div class="row"><button class="yes">확인</button></div>`, c => c.querySelector('.yes').onclick = closeModal);
+}
+// 구글 로그인하러 크롬에 갔다가 결과 없이 앱으로 돌아오면 알려 줌
+function googleBackCheck() {
+  if (typeof NET === 'undefined') return;
+  let t = 0; try { t = +localStorage.getItem('ddalgi_sb_google') || 0; } catch (e) { }
+  if (!t || Date.now() - t < 1500) return;
+  if (Date.now() - t > 10 * 60 * 1000) { try { localStorage.removeItem('ddalgi_sb_google'); } catch (e) { } return; } // 오래된 건 버림
+  setTimeout(() => { // 결과가 주소로 들어오는 중일 수 있으니 조금 기다렸다가 확인
+    let t2 = 0; try { t2 = +localStorage.getItem('ddalgi_sb_google') || 0; } catch (e) { }
+    if (!t2 || /access_token=/.test(location.hash)) return;
+    try { localStorage.removeItem('ddalgi_sb_google'); } catch (e) { }
+    if (netOn() && S.auth) return;
+    netLog('google: 결과 없이 돌아옴');
+    let got = ''; try { got = localStorage.getItem('ddalgi_sb_ret') || ''; } catch (e) { }
+    modal(`<h3>구글 로그인 결과를 받지 못했어요</h3><p>구글에서 계정을 고른 뒤 '딸기 Play로 돌아가기(열기)'가 나오면 눌러 주세요.<br>다시 해 볼까요?</p><pre class="lf-why">앱으로 돌아온 주소: ${esc(got || '없음')}\n${esc(NET.log.slice(-3).join('\n'))}</pre><div class="row"><button class="no">닫기</button><button class="yes">다시 하기</button></div>`, c => { c.querySelector('.no').onclick = closeModal; c.querySelector('.yes').onclick = () => { closeModal(); NET.google(); }; });
+  }, 2500);
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) googleBackCheck(); });
 async function netLoggedIn(kind, email) {
   toast('로그인 중…', 1200);
   if (!NET.sess.email && !NET.sess.anon) { await NET.who(); kind = NET.kind(); } // 링크로 돌아온 로그인: 구글인지 이메일인지 확인
@@ -5318,7 +5341,7 @@ PAGES.delav = {
 };
 PAGES.notice = { html: () => `${head('공지사항')}<div class="s-body s-white s-notice">${typeof NEWS !== 'undefined' && NEWS.length ? NEWS.map(([t, d]) => `<div class="s-nitem"><b>${esc(t)}</b><p>${esc(d)}</p></div>`).join('') : '<div class="s-empty"><p>새 공지사항이 없어요.</p></div>'}</div>` };
 PAGES.about = { html: () => `${head('딸기 Play 정보')}<div class="s-body s-white s-doc s-about"><div class="s-logo">${av(S.mascot || MASCOT, { pose: 'wave', expr: 'happy' })}</div><b class="jua">딸기 Play</b><p>버전 ${APP_VER}</p></div>` };
-const APP_VER = '0.47.6';
+const APP_VER = '0.47.7';
 function storageInfo() {
   const raw = (() => { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } })();
   const dPh = S.diary.posts.filter(p => p.img), cPh = Object.values(S.chats).flat().filter(m => m.i), prof = (S.prof.photos || []).filter(Boolean);
@@ -10464,7 +10487,7 @@ NET.signUp = async (email, password) => {
 NET.signIn = async (email, password) => { const j = await sbFetch('/auth/v1/token?grant_type=password', { method: 'POST', auth: false, body: { email, password } }); sbSetSess(j); return { ok: true }; };
 NET.anon = async () => { const j = await sbFetch('/auth/v1/signup', { method: 'POST', auth: false, body: { data: { name: S.name || '' } } }); sbSetSess(j); return { ok: true }; };
 NET.googleUrl = () => `${SB.url}/auth/v1/authorize?provider=google&redirect_to=${encodeURIComponent(SB.redirect)}&prompt=select_account`; // 매번 구글 계정 고르는 화면이 뜨게
-NET.google = () => { try { sessionStorage.setItem('ddalgi_sb_google', '1'); } catch (e) { } location.href = NET.googleUrl(); }; // 앱에서는 크롬(브라우저)이 열림
+NET.google = () => { try { localStorage.setItem('ddalgi_sb_google', String(Date.now())); } catch (e) { } location.href = NET.googleUrl(); }; // 앱에서는 크롬(브라우저)이 열림
 // 구글 로그인 뒤 앱이 다시 열리면 주소 끝에 '#ddalgiplay://auth#access_token=…' 이 붙어 옴
 NET.takeReturn = () => {
   const h = location.hash || ''; if (!/access_token=|error_description=|error=/.test(h)) return null;
@@ -10472,7 +10495,8 @@ NET.takeReturn = () => {
   try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { }
   // 앱이 같은 주소로 다시 시작될 때(화면 복원 등) 이미 쓴 로그인 결과를 또 쓰지 않음
   const used = (() => { try { return localStorage.getItem('ddalgi_sb_used') || ''; } catch (e) { return ''; } })(), tk = (q.get('refresh_token') || q.get('access_token') || '').slice(-24);
-  if (q.get('access_token') && tk && used === tk) return null;
+  // 이미 이 토큰으로 로그인돼 있을 때만 건너뜀 (로그아웃한 뒤 다른 계정으로 돌아온 건 항상 받음)
+  if (q.get('access_token') && tk && used === tk && NET.sess && NET.sess.access_token === q.get('access_token')) { netLog('google: 이미 쓴 로그인 결과'); return null; }
   if (q.get('access_token')) { try { localStorage.setItem('ddalgi_sb_used', tk); } catch (e) { } sbSetSess({ access_token: q.get('access_token'), refresh_token: q.get('refresh_token'), expires_in: q.get('expires_in'), expires_at: q.get('expires_at') }); return { ok: true }; }
   return { error: q.get('error_description') || q.get('error') || '구글 로그인이 취소됐어요' };
 };
@@ -11112,12 +11136,18 @@ if (location.protocol === 'file:' || window.__SB_WEB) {
 }
 
 // 앱이 켜져 있는 채로 구글 로그인 결과가 들어오면(주소 끝 #… 만 바뀜) 다시 불러와서 로그인 처리
-addEventListener('hashchange', () => { if (/access_token=|error_description=|[#&]error=/.test(location.hash)) location.reload(); });
+addEventListener('hashchange', () => {
+  const h = location.hash || '';
+  if (/ddalgiplay:/.test(h)) { try { localStorage.setItem('ddalgi_sb_ret', h.slice(0, 40).replace(/=[^&#]*/g, '=…') + ' ' + new Date().toTimeString().slice(0, 8)); } catch (e) { } } // 문제 찾기용 (토큰 값은 남기지 않음)
+  if (/access_token=|error_description=|[#&]error=/.test(h)) location.reload();
+});
 // ---------- 시작 ----------
 function boot() {
   const ret = netOk() && NET.takeReturn(); // 구글 로그인을 하고 앱으로 돌아옴
   if (ret && ret.error) setTimeout(() => toast(/cancel|denied|취소/i.test(ret.error) ? '구글 로그인이 취소됐어요' : '구글 로그인을 하지 못했어요', 2400), 300);
-  if (ret && ret.ok) { S.res = true; go('login'); setTimeout(() => netLoggedIn('google'), 200); return; }
+  if (ret) { try { localStorage.removeItem('ddalgi_sb_google'); } catch (e) { } }
+  if (!ret && netOk()) googleBackCheck(); // 구글에 갔다가 결과 없이 앱이 다시 켜짐
+  if (ret && ret.ok) { S.res = true; go('login'); setTimeout(() => netLoggedIn('google').catch(e => loginFail(e)), 200); return; }
   if (!ret && netOn()) setTimeout(netStart, 800); // 로그인돼 있으면 서버 연결
   if (S.my) { openGarden(true); if (S.lastSq && typeof sqBootCheck === 'function') setTimeout(sqBootCheck, 300); }
   else if (S.auth) tut(0);
