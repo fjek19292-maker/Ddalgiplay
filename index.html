@@ -5341,7 +5341,7 @@ PAGES.delav = {
 };
 PAGES.notice = { html: () => `${head('공지사항')}<div class="s-body s-white s-notice">${typeof NEWS !== 'undefined' && NEWS.length ? NEWS.map(([t, d]) => `<div class="s-nitem"><b>${esc(t)}</b><p>${esc(d)}</p></div>`).join('') : '<div class="s-empty"><p>새 공지사항이 없어요.</p></div>'}</div>` };
 PAGES.about = { html: () => `${head('딸기 Play 정보')}<div class="s-body s-white s-doc s-about"><div class="s-logo">${av(S.mascot || MASCOT, { pose: 'wave', expr: 'happy' })}</div><b class="jua">딸기 Play</b><p>버전 ${APP_VER}</p></div>` };
-const APP_VER = '0.47.7';
+const APP_VER = '0.47.8';
 function storageInfo() {
   const raw = (() => { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } })();
   const dPh = S.diary.posts.filter(p => p.img), cPh = Object.values(S.chats).flat().filter(m => m.i), prof = (S.prof.photos || []).filter(Boolean);
@@ -10490,7 +10490,10 @@ NET.googleUrl = () => `${SB.url}/auth/v1/authorize?provider=google&redirect_to=$
 NET.google = () => { try { localStorage.setItem('ddalgi_sb_google', String(Date.now())); } catch (e) { } location.href = NET.googleUrl(); }; // 앱에서는 크롬(브라우저)이 열림
 // 구글 로그인 뒤 앱이 다시 열리면 주소 끝에 '#ddalgiplay://auth#access_token=…' 이 붙어 옴
 NET.takeReturn = () => {
-  const h = location.hash || ''; if (!/access_token=|error_description=|error=/.test(h)) return null;
+  let h = location.hash || '';
+  let pend = null; try { pend = JSON.parse(localStorage.getItem('ddalgi_sb_pending') || 'null'); localStorage.removeItem('ddalgi_sb_pending'); } catch (e) { }
+  if (!/access_token=|error_description=|error=/.test(h) && pend && pend.h && Date.now() - pend.t < 5 * 60 * 1000) { h = pend.h; netLog('google: 저장해 둔 로그인 결과 사용'); } // 다시 불러오면서 주소 끝이 사라진 경우
+  if (!/access_token=|error_description=|error=/.test(h)) return null;
   const q = new URLSearchParams(h.slice(h.lastIndexOf('#') + 1));
   try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { }
   // 앱이 같은 주소로 다시 시작될 때(화면 복원 등) 이미 쓴 로그인 결과를 또 쓰지 않음
@@ -11139,7 +11142,11 @@ if (location.protocol === 'file:' || window.__SB_WEB) {
 addEventListener('hashchange', () => {
   const h = location.hash || '';
   if (/ddalgiplay:/.test(h)) { try { localStorage.setItem('ddalgi_sb_ret', h.slice(0, 40).replace(/=[^&#]*/g, '=…') + ' ' + new Date().toTimeString().slice(0, 8)); } catch (e) { } } // 문제 찾기용 (토큰 값은 남기지 않음)
-  if (/access_token=|error_description=|[#&]error=/.test(h)) location.reload();
+  if (/access_token=|error_description=|[#&]error=/.test(h)) {
+    // 안드로이드 앱은 다시 불러오면 주소 끝(#…)이 사라질 수 있어서, 로그인 결과를 잠깐 저장해 두고 다시 불러옴
+    try { localStorage.setItem('ddalgi_sb_pending', JSON.stringify({ h, t: Date.now() })); } catch (e) { }
+    location.reload();
+  }
 });
 // ---------- 시작 ----------
 function boot() {
