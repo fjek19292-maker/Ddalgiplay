@@ -1804,7 +1804,7 @@ body.sqopen #garden{visibility:hidden}
 .sl-reward p{margin:14px 0 0;color:#6a5a60;font-size:15px;line-height:1.5}
 .sl-bm{text-align:center}.sl-bart{width:150px;height:150px;margin:0 auto}.sl-bart svg{width:100%;height:100%}.sl-bm .sl-st{margin-top:2px}.sl-bm b{display:block;font-size:18px;margin-top:4px}.sl-bm small{color:#8a7a80}.sl-bm p{margin:10px 0 0;font-size:16px}.sl-bm p svg{width:20px;height:20px;vertical-align:-4px}
 /* 새 이벤트 알림창 */
-.ev{position:absolute;inset:0;background:#ffd0e0;display:flex;flex-direction:column}
+.evp{position:absolute;inset:0;background:#ffd0e0;display:flex;flex-direction:column}
 .ev-h{flex:none;display:flex;align-items:center;gap:10px;background:#3a3448;color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px 10px 18px}
 .ev-h b{font-size:22px}.ev-h small{opacity:.7;font-size:13px}
 .ev-x{margin-left:auto;width:40px;height:40px;background:none;border:0;color:#fff;padding:6px}.ev-x svg{width:100%;height:100%}.ev-x .s-ic{display:block;width:100%;height:100%}
@@ -5318,7 +5318,7 @@ PAGES.delav = {
 };
 PAGES.notice = { html: () => `${head('공지사항')}<div class="s-body s-white s-notice">${typeof NEWS !== 'undefined' && NEWS.length ? NEWS.map(([t, d]) => `<div class="s-nitem"><b>${esc(t)}</b><p>${esc(d)}</p></div>`).join('') : '<div class="s-empty"><p>새 공지사항이 없어요.</p></div>'}</div>` };
 PAGES.about = { html: () => `${head('딸기 Play 정보')}<div class="s-body s-white s-doc s-about"><div class="s-logo">${av(S.mascot || MASCOT, { pose: 'wave', expr: 'happy' })}</div><b class="jua">딸기 Play</b><p>버전 ${APP_VER}</p></div>` };
-const APP_VER = '0.47.5';
+const APP_VER = '0.47.6';
 function storageInfo() {
   const raw = (() => { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } })();
   const dPh = S.diary.posts.filter(p => p.img), cPh = Object.values(S.chats).flat().filter(m => m.i), prof = (S.prof.photos || []).filter(Boolean);
@@ -5997,7 +5997,7 @@ PAGES.charge = {
     <div class="s-body s-chg"><b class="s-chgt jua">패키지</b><div class="s-chgg">${CHARGE.map((c, i) => `<div class="s-cc" data-kind="${c.kind}">${c.vip ? '<i class="s-vipl">VIP<br>한정</i>' : ''}<svg viewBox="-40 -32 80 64">${CART[c.art]}</svg>
       <b>${fmt(c.n)} ${CUNIT[c.kind]}</b>${c.b ? `<small>보너스 ${fmt(c.b)} ${CUNIT[c.kind]} 포함</small>` : ''}${c.e ? `<small class="ev">이벤트 보너스 ${fmt(c.e)} ${CUNIT[c.kind]} 포함</small>` : ''}
       <button class="s-buy k-${c.kind}" data-buy="${i}">₩${fmt(c.price)}</button></div>`).join('')}</div>
-    <p class="s-note" style="padding:0 16px 24px">지금은 가상 결제(테스트)라 실제로 돈이 나가지 않아요.<br>지금은 가상 결제예요. 실제로 돈이 나가지 않아요.<br>하트는 하루 ${HEART_FREE}개까지 무료로 보낼 수 있어요. 남은 하트는 설정에서 확인해요.</p></div>`,
+    <p class="s-note" style="padding:0 16px 24px">지금은 가상 결제(테스트)라 실제로 돈이 나가지 않아요.<br>하트는 하루 ${HEART_FREE}개까지 무료로 보낼 수 있어요. 남은 하트는 설정에서 확인해요.</p></div>`,
   bind: (el, sec) => {
     if (sec) { const t = el.querySelector(`.s-cc[data-kind="${sec}"]`); if (t) setTimeout(() => t.scrollIntoView({ block: 'start' }), 0); }
     el.querySelectorAll('[data-buy]').forEach(b => b.onclick = () => virtualPay(CHARGE[+b.dataset.buy]));
@@ -9546,7 +9546,7 @@ const evHero = e => { const L = e.looks(), n = L.length, w = n > 2 ? 34 : 44;
     <div class="ev-avs">${L.map((l, i) => `<div class="ev-av" style="width:${w}%;margin-top:${i % 2 ? 0 : 6}%">${av(l, { pose: i % 2 ? 'wave' : 'stand', expr: 'normal' })}</div>`).join('')}</div></div>`; };
 PAGES.evpop = {
   html: id => { const i = Math.max(0, EVENTS.findIndex(e => e.id === id)), e = EVENTS[i], n = EV_Q ? EV_Q.length : 1;
-    return `<div class="ev"><header class="ev-h"><b class="jua">딸기 Play</b>${EVENTS.length > 1 ? `<small>${EVENTS.length - n + 1} / ${EVENTS.length}</small>` : ''}<button class="ev-x" aria-label="닫기">${ic('close')}</button></header>
+    return `<div class="evp"><header class="ev-h"><b class="jua">딸기 Play</b>${EVENTS.length > 1 ? `<small>${EVENTS.length - n + 1} / ${EVENTS.length}</small>` : ''}<button class="ev-x" aria-label="닫기">${ic('close')}</button></header>
       <div class="ev-sc">${evHero(e)}<div class="ev-body"><h2 class="jua">${esc(e.head)}</h2><p class="ev-sub">${esc(e.sub).replace(/\n/g, '<br>')}</p>
       <button class="ev-go jua">지금 바로 확인하기</button><ul class="ev-notes">${e.notes.map(t => `<li>* ${esc(t)}</li>`).join('')}</ul></div></div></div>`; },
   bind: (el, id) => {
