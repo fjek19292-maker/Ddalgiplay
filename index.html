@@ -1214,7 +1214,7 @@ body.sqopen #garden{visibility:hidden}
 .fr-in[hidden]{display:none}
 .fr-in input{flex:1;min-width:0;height:42px;border-radius:21px;border:0;padding:0 16px;font-size:16px;outline:0}
 .fr-in button{flex:none;height:42px;padding:0 16px;border-radius:21px;background:#ffc21a;color:#5a3a00;font:16px Jua}
-.fr-hud.typing .fr-tools,.fr-hud.typing .fr-menu{bottom:calc(152px + env(safe-area-inset-bottom))!important}
+.fr-hud.typing .fr-tools,.fr-hud.typing .fr-menu{bottom:calc(var(--emoH, 140px) + 12px)!important}
 .fr-log{transition:height .2s}.fr-lines{display:none}
 .fr-log p{margin:10px 0 0;color:#ffd84a;font:16px Jua;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fr-log p b{color:#8cff6a;font-weight:400}.fr-log p.sys{color:#ffd84a}
 .fr-log.open{height:min(46vh,380px);display:flex;flex-direction:column}
@@ -1955,6 +1955,22 @@ body.sqopen #garden{visibility:hidden}
 .s-misub b{font-family:inherit}
 .sqmenu em{display:flex;align-items:center;justify-content:center;gap:3px}.sqmenu em .s-mi16{display:inline-flex}
 .sqsi button{display:inline-flex;align-items:center;gap:3px}.sqsi button .s-mi16{display:inline-flex}
+/* 이모션 입력 줄 (스퀘어 · 팸 룸) */
+.emob{display:none;position:absolute;left:0;right:0;bottom:0;z-index:30;background:#fff;box-shadow:0 -2px 10px rgba(0,0,0,.12);padding-bottom:env(safe-area-inset-bottom);pointer-events:auto}
+.sqdock .emob.on,.emob.fr-in:not([hidden]){display:block}
+.emob.fr-in{bottom:0;padding:0 0 env(safe-area-inset-bottom);gap:0;background:#fff}.emob.fr-in:not([hidden]){display:block}
+.emob-row{display:flex;align-items:center;gap:10px;padding:10px 14px}
+.emob-sm{flex:none;width:40px;height:40px;border:0;background:none;padding:0;display:flex;align-items:center;justify-content:center}
+.emob.pan .emob-sm svg *{stroke:#12b4d8}.emob.pan .emob-sm svg circle[r="1.9"]{fill:#12b4d8}
+.emob-row input{flex:1;min-width:0;height:44px;border:0;border-radius:22px;background:#f1f1f4;padding:0 18px;font:17px 'Gowun Dodum',sans-serif;outline:0;color:#333}
+.emob-row .emob-send{flex:none;border:0;background:none;color:#12a8d0;font-size:19px;padding:0 4px;height:44px}
+.emob-pan{display:grid;grid-template-columns:repeat(4,1fr);gap:6px 4px;padding:6px 8px 12px;background:#f7f7f9;max-height:46vh;overflow:auto}.emob-pan[hidden]{display:none}
+.emob-it{border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center}
+.emob-it b{font-weight:400;font-size:17px;background:#fff;border-radius:16px;padding:3px 12px;box-shadow:0 1px 3px rgba(0,0,0,.12);position:relative;z-index:1}
+.emob-it span{width:74px;height:96px;margin-top:-4px;display:flex;justify-content:center}.emob-it span svg{width:100%;height:100%}
+.emob.fr-in button{height:auto;padding:0;border-radius:0;background:none;color:inherit}
+.emob.fr-in .emob-sm{width:40px;height:40px}.emob.fr-in .emob-send{height:44px;padding:0 4px;color:#12a8d0;font-size:19px}
+.emob.fr-in input{height:44px;border-radius:22px;background:#f1f1f4;padding:0 18px;font-size:17px}
 
 </style>
 </head>
@@ -5805,7 +5821,7 @@ PAGES.delav = {
 };
 PAGES.notice = { html: () => `${head('공지사항')}<div class="s-body s-white s-notice">${typeof NEWS !== 'undefined' && NEWS.length ? NEWS.map(([t, d]) => `<div class="s-nitem"><b>${esc(t)}</b><p>${esc(d)}</p></div>`).join('') : '<div class="s-empty"><p>새 공지사항이 없어요.</p></div>'}</div>` };
 PAGES.about = { html: () => `${head('딸기 Play 정보')}<div class="s-body s-white s-doc s-about"><div class="s-logo">${av(S.mascot || MASCOT, { pose: 'wave', expr: 'happy' })}</div><b class="jua">딸기 Play</b><p>버전 ${APP_VER}</p></div>` };
-const APP_VER = '0.50.2';
+const APP_VER = '0.51.0';
 function storageInfo() {
   const raw = (() => { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } })();
   const dPh = S.diary.posts.filter(p => p.img), cPh = Object.values(S.chats).flat().filter(m => m.i), prof = (S.prof.photos || []).filter(Boolean);
@@ -8557,6 +8573,52 @@ function sqPoseImg(w, dir, walking, f, extra) {
 }
 const sqExtra = w => (w.me && SQ && SQ.rod ? tint(NPC_HOLD.rod) : '') + (!w.me && w.rod ? tint(NPC_HOLD.rod) : '') + (w.me ? (SQ_DRINK && !(SQ && SQ.rod) ? sqCup(SQ_DRINK.c) : '') : (w.cup ? sqCup(w.cup) : '')); // 다른 유저가 든 낚싯대 · 음료도 보임
 
+// ---------- 이모션: 입력 줄의 웃는 얼굴 → 8가지 동작 (같은 방 사람에게도 보임) ----------
+const SQ_EMO = [
+  { k: 'hi', t: '안녕~', c: '#2a9be0', pose: 'wave', expr: 'happy', hop: 1 },
+  { k: 'love', t: '사랑해', c: '#ff4d7a', pose: 'heart', expr: 'happy', fx: 'heart' },
+  { k: 'fun', t: '신나!', c: '#ff8a1a', pose: 'cheer', expr: 'happy', fx: 'party', hop: 2 },
+  { k: 'best', t: '최고!', c: '#e8a400', pose: 'pray', expr: 'happy', fx: 'spark' },
+  { k: 'good', t: '좋아!', c: '#2a9be0', pose: 'stand', expr: 'happy', hop: 1 },
+  { k: 'no', t: '싫어!', c: '#e0304a', pose: 'hip', expr: 'normal', shake: 1 },
+  { k: 'bye', t: '잘 가~', c: '#9a62e0', pose: 'wave', expr: 'oh' },
+  { k: 'night', t: '잘 자~', c: '#2a6ae0', pose: 'pray', expr: 'sleepy', fx: 'zz' },
+];
+const EMO_SM = '<svg viewBox="0 0 32 32" width="30" height="30"><circle cx="16" cy="16" r="13" fill="none" stroke="#555" stroke-width="2.6"/><circle cx="11.5" cy="13" r="1.9" fill="#555"/><circle cx="20.5" cy="13" r="1.9" fill="#555"/><path d="M10 19c3 4 9 4 12 0" fill="none" stroke="#555" stroke-width="2.6" stroke-linecap="round"/></svg>';
+const emoBarHtml = (fid, iid, max, hidden) => `<form class="emob" id="${fid}"${hidden ? ' hidden' : ''}><div class="emob-row"><button type="button" class="emob-sm" data-emosm aria-label="이모션">${EMO_SM}</button><input id="${iid}" maxlength="${max}" placeholder="메시지 입력" autocomplete="off" enterkeyhint="send"><button class="emob-send jua">보내기</button></div><div class="emob-pan" hidden></div></form>`;
+function emoPanHtml() {
+  return SQ_EMO.map(e => `<button type="button" class="emob-it" data-emo="${e.k}"><b class="jua" style="color:${e.c}">${e.t}</b><span>${av(S.my, { pose: e.pose, expr: e.expr })}</span></button>`).join('');
+}
+function emoBarBind(form, onText, onEmo) {
+  const inp = form.querySelector('input'), pan = form.querySelector('.emob-pan');
+  form.onsubmit = e => { e.preventDefault(); const t = inp.value.trim(); if (!t) return; inp.value = ''; onText(t); };
+  form.querySelector('[data-emosm]').onclick = () => {
+    pan.hidden = !pan.hidden; form.classList.toggle('pan', !pan.hidden);
+    if (!pan.hidden) { inp.blur(); if (!pan.dataset.v || pan.dataset.v !== JSON.stringify(S.my).length + '') { pan.innerHTML = emoPanHtml(); pan.dataset.v = JSON.stringify(S.my).length + ''; pan.querySelectorAll('[data-emo]').forEach(b => b.onclick = () => onEmo(b.dataset.emo)); } }
+  };
+  inp.addEventListener('focus', () => { pan.hidden = true; form.classList.remove('pan'); });
+}
+// 아바타가 이모션 동작을 함 (말풍선은 그 색 글자)
+function sqEmo(w, k) {
+  const e = SQ_EMO.find(x => x.k === k); if (!e || !w) return null;
+  const now = performance.now(); w.emo = { e, t0: now, until: now + 3200 }; w.say = { text: e.t, until: now + 3200, col: e.c };
+  if (w.me && w.path) { w.path = null; w.walking = false; }
+  return e;
+}
+function sqEmoImg(w, ex) {
+  const e = w.emo.e, key = `emo|${e.k}|${ex.length}|${ex.slice(-40)}`; w.imgs = w.imgs || {};
+  if (!w.imgs[key]) { let s = av(w.look, { dir: 'f', pose: e.pose, expr: e.expr, w: SQ_AW, h: SQ_AH, x: 0, y: 0, extra: ex }); s = s.replace(/(<svg[^>]*>)/, `$1<style>${sqAvCss(0)}</style>`); w.imgs[key] = sqImg(s, -SQ_AW * .35, -SQ_AH * .1, SQ_AW * 1.7, SQ_AH * 1.12); }
+  return w.imgs[key];
+}
+function sqEmoFx(ctx, w, x, y, now) { // 하트 · 색종이 · 반짝이 · Zz
+  const e = w.emo.e, p = (now - w.emo.t0) / 1000, hy = y - SQ_FOOT + 6; if (!e.fx) return;
+  ctx.save();
+  if (e.fx === 'heart') { const s = 1 + Math.sin(p * 9) * .12; ctx.translate(x + 34, hy - 6); ctx.scale(s, s); ctx.fillStyle = '#ff3d6e'; ctx.beginPath(); ctx.moveTo(0, 8); ctx.bezierCurveTo(-14, -2, -8, -14, 0, -6); ctx.bezierCurveTo(8, -14, 14, -2, 0, 8); ctx.fill(); }
+  if (e.fx === 'party') { const b = Math.sin(p * 6) * 4; ctx.fillStyle = '#45a8f0'; ctx.fillRect(x - 46, hy + 10 + b, 13, 13); ctx.fillStyle = '#ffc21a'; ctx.beginPath(); ctx.moveTo(x + 32, hy + 30 - b); ctx.lineTo(x + 44, hy + 50 - b); ctx.lineTo(x + 20, hy + 50 - b); ctx.fill(); ctx.fillStyle = '#ff9ab8'; ctx.beginPath(); ctx.arc(x + 36, hy - 8 + b, 8, 0, 6.283); ctx.fill(); }
+  if (e.fx === 'spark') { const st = (cx, cy, r) => { ctx.beginPath(); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, rr = i % 2 ? r * .32 : r; ctx[i ? 'lineTo' : 'moveTo'](cx + Math.cos(a) * rr, cy + Math.sin(a) * rr); } ctx.closePath(); ctx.fill(); }; ctx.fillStyle = '#ffd23a'; st(x + 36, hy - 4, 12 + Math.sin(p * 8) * 2); ctx.globalAlpha = .8; st(x - 34, hy + 16, 8 + Math.cos(p * 8) * 1.5); }
+  if (e.fx === 'zz') { ctx.font = 'bold 20px Jua, sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = '#5a8ae8'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; [[0, 22], [.5, 15]].forEach(([o, fs]) => { const k = (p * .7 + o) % 1; ctx.globalAlpha = 1 - k * .7; ctx.font = `bold ${fs}px Jua, sans-serif`; ctx.strokeText(fs > 18 ? 'Z' : 'z', x + 30 + k * 10, hy - k * 18); ctx.fillText(fs > 18 ? 'Z' : 'z', x + 30 + k * 10, hy - k * 18); }); }
+  ctx.restore();
+}
 let SQ_VISIT = null;
 PAGES.sqroom = {
   html: a => {
@@ -8567,10 +8629,10 @@ PAGES.sqroom = {
       <button class="sqback" data-back aria-label="뒤로">${SQ_UI.back}</button><div class="sqtitle ${M.dark ? 'dk' : ''}">${M.title}</div>${M.home ? '' : `<button class="sqquest" id="sqQBtn" aria-label="퀘스트"><svg viewBox="0 0 24 24"><path d="M7 3h10v4a5 5 0 0 1-10 0z" fill="#ffc21a" stroke="#c98200" stroke-width="1.8" stroke-linejoin="round"/><path d="M7 5H4a3 3 0 0 0 3 4M17 5h3a3 3 0 0 1-3 4M12 12v4M8 20h8l-1-4H9z" fill="none" stroke="#c98200" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.5 6l2 2 3-3.5" fill="none" stroke="#e2284f" stroke-width="1.8" stroke-linecap="round"/></svg><span>퀘스트</span><i class="dot" id="sqqDot"></i></button>`}
       <div class="sqflash" id="sqFlash"></div>
       ${M.home ? '' : `<div class="sqdock">
-        <form class="sqchat" id="sqChat"><input id="sqIn" maxlength="40" placeholder="하고 싶은 말을 입력하세요" autocomplete="off"><button>보내기</button></form>
         <div class="sqrow"><button class="squp" id="sqUp" aria-label="대화 기록">^</button><div class="sqbtns"><button data-ppl aria-label="이 방에 있는 사람">${SQ_UI.ppl}</button><button data-kb aria-label="말하기">${SQ_UI.kb}</button></div></div>
         <div class="sqlogp" id="sqLogP"></div>
         <div class="sqbar"><p id="sqLog"></p></div>
+        ${emoBarHtml('sqChat', 'sqIn', 40)}
       </div>`}
       <div class="sqmini" id="sqMini"></div></div>`;
   },
@@ -8667,10 +8729,12 @@ function sqStart(el, a) {
     nav('sqppl', { a, title: M.title, npcs }); // 제목은 스퀘어 이름만
   };
   const chat = el.querySelector('#sqChat'), inp = el.querySelector('#sqIn');
-  el.querySelector('[data-kb]').onclick = () => { chat.classList.toggle('on'); if (chat.classList.contains('on')) setTimeout(() => inp.focus(), 30); };
-  chat.onsubmit = e => {
-    e.preventDefault(); const t = inp.value.trim(); if (!t) return;
-    inp.value = ''; sqSay(st.me, t); netSqSay(st, t); sqQuest('sqsay'); // 같은 방 유저에게 말풍선
+  el.querySelector('[data-kb]').onclick = () => { chat.classList.toggle('on'); if (chat.classList.contains('on')) setTimeout(() => inp.focus(), 30); else { inp.blur(); chat.classList.remove('pan'); chat.querySelector('.emob-pan').hidden = true; } };
+  { const dock = el.querySelector('.sqdock'), fit = () => { dock.style.paddingBottom = chat.classList.contains('on') ? chat.offsetHeight + 'px' : ''; }; // 입력 줄이 열리면 위 버튼들을 그 위로 올림
+    try { new ResizeObserver(fit).observe(chat); } catch (e) { } new MutationObserver(fit).observe(chat, { attributes: true, attributeFilter: ['class'] }); }
+  emoBarBind(chat, t => sqChatSend(t), k => { const e = sqEmo(st.me, k); if (!e) return; netSqEmo(st, k); sqLog(`${S.name || '나'}: ${e.t}`); });
+  const sqChatSend = t => {
+    sqSay(st.me, t); netSqSay(st, t); sqQuest('sqsay'); // 같은 방 유저에게 말풍선
     const near = st.walkers.filter(w => !w.me && !w.net).map(w => [w, Math.hypot(w.gx - st.me.gx, w.gy - st.me.gy)]).filter(x => x[1] < 4.5).sort((p, q) => p[1] - q[1])[0];
     if (near) setTimeout(() => st.alive && sqSay(near[0], sqReply(t, near[0])), 1300);
   };
@@ -8746,13 +8810,16 @@ function sqRender(st, now) {
     }
     ctx.fillStyle = 'rgba(0,0,0,.14)'; ctx.beginPath(); ctx.ellipse(x, y, SQ_AW * .24, SQ_AW * .09, 0, 0, Math.PI * 2); ctx.fill();
     const per = w.look.type === 'a' ? .68 : .6, f = w.walking ? Math.floor(((t + w.t0) % per) / per * SQ_WALK_FR) : 0;
-    let im = sqPoseImg(w, w.dir, w.walking, f, ex);
+    if (w.emo && (now > w.emo.until || w.walking || w.sit)) w.emo = null;
+    let im = w.emo ? sqEmoImg(w, ex) : sqPoseImg(w, w.dir, w.walking, f, ex);
+    const ep = w.emo ? (now - w.emo.t0) / 1000 : 0, hop = w.emo && w.emo.e.hop ? -Math.abs(Math.sin(ep * (w.emo.e.hop > 1 ? 9 : 6))) * (w.emo.e.hop > 1 ? 9 : 5) : 0, shk = w.emo && w.emo.e.shake ? Math.sin(ep * 22) * 3 * Math.max(0, 1 - ep / 1.2) : 0; // 통통 뛰기 · 고개 젓기
     if (!sqReady(im)) im = w.lastIm; // 새 자세 그림이 아직 준비 안 됐으면 바로 전 그림 유지 (사라지지 않게)
     if (im && sqReady(im)) {
-      w.lastIm = im; ctx.save(); ctx.translate(x - SQ_AW / 2, y - SQ_FOOT - (w.sit && w.look.type === 'a' ? 19 : 0)); // 동물은 의자 위에 올라앉음
-      if (w.dir === 'r') { ctx.translate(SQ_AW, 0); ctx.scale(-1, 1); }
+      w.lastIm = im; ctx.save(); ctx.translate(x - SQ_AW / 2 + shk, y - SQ_FOOT - (w.sit && w.look.type === 'a' ? 19 : 0) + hop); // 동물은 의자 위에 올라앉음
+      if (w.dir === 'r' && !w.emo) { ctx.translate(SQ_AW, 0); ctx.scale(-1, 1); }
       ctx.drawImage(im.im, im.x, im.y, im.w, im.h); ctx.restore();
     }
+    if (w.emo) sqEmoFx(ctx, w, x, y + hop, now);
     if (!(st.M && st.M.fam && !S.famNames)) { // 팸 룸은 팸 설정에서 켰을 때만 이름이 보임 (이 기기에서만)
       const label = w.official ? `${w.name}(공식)` : w.name, col = w.me ? ['#8cff6a', '#2a6a1a'] : ['#ffd34d', '#7a4a12'];
       ctx.font = '15px Jua, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.lineJoin = 'round';
@@ -8771,7 +8838,7 @@ function sqRender(st, now) {
     ctx.font = '17px Jua, sans-serif'; const wd = Math.min(280, ctx.measureText(tx).width + 26);
     ctx.globalAlpha = .96; ctx.fillStyle = '#fff'; sqRound(ctx, x - wd / 2, by - 30, wd, 30, 13); ctx.fill();
     ctx.beginPath(); ctx.moveTo(x - 6, by - 1); ctx.lineTo(x, by + 7); ctx.lineTo(x + 6, by - 1); ctx.fill(); ctx.globalAlpha = 1;
-    ctx.fillStyle = '#333'; ctx.textAlign = 'center'; ctx.fillText(tx, x, by - 10);
+    ctx.fillStyle = w.say.col || '#333'; ctx.textAlign = 'center'; ctx.fillText(tx, x, by - 10);
   });
   // 눈·꽃잎·낙엽
   if (st.parts.length) { const k = st.M.fall; st.parts.forEach(p => { const px = p.x + Math.sin(p.s) * 10; ctx.save(); ctx.translate(px, p.y); ctx.rotate(p.s * .7); ctx.fillStyle = k === 'winter' ? 'rgba(255,255,255,.9)' : k === 'spring' ? '#ffb6cf' : '#e88a3a'; ctx.beginPath(); if (k === 'winter') ctx.arc(0, 0, 3.2, 0, 7); else ctx.ellipse(0, 0, 4, 2.4, 0, 0, 7); ctx.fill(); ctx.restore(); }); }
@@ -10754,7 +10821,7 @@ const FR_HUD = () => `<div class="fr-hud">
   <button class="fr-stage" data-soon aria-label="팸 단계"><span class="fr-st"><small>단계</small><b>1</b></span><i class="fr-bar"><em></em></i></button>
   <div class="fr-side">${[['rank', '랭킹'], ['mission', '미션'], ['gacha', '가챠']].map(([k, n]) => `<button class="fr-bub" data-soon aria-label="${n}"><i>${FR_IC[k]}</i><span>${n}</span></button>`).join('')}</div>
   <div class="fr-tools">${[['cam', '사진 찍기'], ['key', '대화'], ['bell', '알림']].map(([k, n]) => `<button class="fr-btn" ${k === 'key' ? 'data-frkey' : k === 'cam' ? 'data-frcam' : 'data-frbell'} aria-label="${n}">${FR_IC[k]}</button>`).join('')}</div>
-  <div class="fr-in" id="frIn" hidden><input id="frMsg" maxlength="60" placeholder="메시지를 입력하세요" enterkeyhint="send"><button data-frsend>보내기</button></div>
+  ${emoBarHtml('frIn', 'frMsg', 60, true).replace('class="emob"', 'class="emob fr-in"')}
   <button class="rmmenu fr-menu" data-frmenu aria-label="메뉴"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M5 7h14M5 12h14M5 17h14" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></button>
   <div class="fr-log" id="frLogBox"><button class="fr-up" data-frlog aria-label="대화 기록 펼치기"><svg viewBox="0 0 24 12" width="34" height="17"><path d="M3 10 12 3l9 7" fill="none" stroke="#bbb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="fr-lines" id="frLines"></div><p id="frLog"></p></div>
 </div>`;
@@ -10774,10 +10841,10 @@ PAGES.famroom = {
     el.querySelector('[data-frlog]').onclick = () => { const box = el.querySelector('#frLogBox'); box.classList.toggle('open'); el.querySelector('[data-frlog]').setAttribute('aria-label', box.classList.contains('open') ? '대화 기록 접기' : '대화 기록 펼치기'); drawLog(); };
     // 키보드: 입력창 열기/닫기 · 보내면 내 머리 위 말풍선 + 대화 기록
     const inBox = el.querySelector('#frIn'), msg = el.querySelector('#frMsg');
-    el.querySelector('[data-frkey]').onclick = () => { inBox.hidden = !inBox.hidden; el.querySelector('.fr-hud').classList.toggle('typing', !inBox.hidden); if (!inBox.hidden) msg.focus(); else msg.blur(); };
-    const send = () => { const t = msg.value.trim(); if (!t || !SQ) return; SQ.me.say = { text: t, until: performance.now() + 4200 }; addLine({ name: S.name || '나', text: t }); netFamSay({ text: t }); msg.value = ''; msg.focus(); };
-    el.querySelector('[data-frsend]').onclick = send;
-    msg.onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); send(); } };
+    el.querySelector('[data-frkey]').onclick = () => { inBox.hidden = !inBox.hidden; el.querySelector('.fr-hud').classList.toggle('typing', !inBox.hidden); if (!inBox.hidden) msg.focus(); else { msg.blur(); inBox.classList.remove('pan'); inBox.querySelector('.emob-pan').hidden = true; } };
+    const send = t => { if (!t || !SQ) return; SQ.me.say = { text: t, until: performance.now() + 4200 }; addLine({ name: S.name || '나', text: t }); netFamSay({ text: t }); msg.focus(); };
+    { const hud = el.querySelector('.fr-hud'), fit = () => hud.style.setProperty('--emoH', (inBox.hidden ? 0 : inBox.offsetHeight) + 'px'); try { new ResizeObserver(fit).observe(inBox); } catch (e) { } new MutationObserver(fit).observe(inBox, { attributes: true }); } // 입력 줄 · 이모션 판 위로 버튼을 올림
+    emoBarBind(inBox, send, k => { if (!SQ) return; const e = sqEmo(SQ.me, k); if (!e) return; netSqEmo(SQ, k); addLine({ name: S.name || '나', text: e.t }); }); // 이모션: 같은 팸 룸 사람에게도 동작이 보임
     el.querySelector('[data-frhome]').onclick = () => closeAll();
     el.querySelector('[data-frmenu]').onclick = () => frMenuOpen(el);
     el.querySelector('[data-frcam]').onclick = () => frShot(el);
@@ -11618,6 +11685,7 @@ function netSqJoin(st) {
       const w = find(d.uid); if (!w || !st.alive) return;
       if (ev === 'mv' && isFinite(d.tx) && isFinite(d.ty)) { if (w.sit) { w.sit = false; w.seat = null; } sqWalk(w, +d.tx, +d.ty); }
       if (ev === 'say' && d.t) sqSay(w, String(d.t).slice(0, 60));
+      if (ev === 'emo' && d.k) { const e = sqEmo(w, String(d.k)); if (e) sqLog(`${w.name}: ${e.t}`); }
       if (ev === 'wh' && d.to === NET.uid && d.t) { const t = String(d.t).slice(0, 60); w.say = { text: '🤫 ' + t, until: performance.now() + 4200 }; sqLog(`(귓속말) ${w.name}: ${t}`); toast(`${w.name}님의 귓속말: ${t}`, 2600); } // 나한테만 온 귓속말
     },
   });
@@ -11627,6 +11695,7 @@ function netSqJoin(st) {
   st.netPos = () => { last = JSON.stringify(pos()); netTrack(c, pos()); };
 }
 const netSqMove = (st, tx, ty) => { if (st && st.net) netBc(st.net, 'mv', { uid: NET.uid, tx: +tx.toFixed(2), ty: +ty.toFixed(2) }); };
+const netSqEmo = (st, k) => { if (st && st.net) netBc(st.net, 'emo', { uid: NET.uid, k: String(k).slice(0, 12) }); }; // 이모션 동작
 const netSqSay = (st, t) => { if (st && st.net) netBc(st.net, 'say', { uid: NET.uid, t: String(t).slice(0, 60) }); };
 const netSqLeave = st => { if (st) clearInterval(st.netT); if (st && st.net) { netLeave(st.net); if (NET.sq === st.net) NET.sq = null; st.net = null; } };
 const netSqCount = st => st ? 1 + st.walkers.filter(w => w.net).length : 1;
