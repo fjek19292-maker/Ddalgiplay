@@ -4677,8 +4677,8 @@ function stampFoot() {
     me.dir = faceTo(12.4, 10.0); placeMe(); bumpMe();
     const [x, y] = iso(12.4, 10.0);
     fx(`<g transform="translate(${x},${y - 4}) scale(1,.5)"><g class="popup">${FOOT_ART}</g></g><g transform="translate(${x},${y - 60})"><g class="popup"><text text-anchor="middle" font-family="Jua" font-size="22" fill="#fff" stroke="${OL}" stroke-width="4" paint-order="stroke">발자국 +1</text></g></g>`, 1800);
-    const host = GVIS; S.footTo[key] = today; if (host) { host.popT = performance.now(); if (host.p && host.p.net) host.feet = (host.feet || 0) + 1; else { S.footN = S.footN || {}; S.footN[key] = (S.footN[key] || 0) + 1; } const fe = $('gvFeet'); if (fe) fe.textContent = fmt(gvFootN()); } Object.keys(S.footTo).forEach(k => { if (S.footTo[k] !== today) delete S.footTo[k]; }); save(); window.addVipStars && window.addVipStars(1);
-    if (host && host.p && host.p.net && typeof netVisit === 'function') netVisit(host.p); // 그 사람 프로필의 발자국 +1 (서버)
+    const host = GVIS; S.footTo[key] = today; if (host) { host.popT = performance.now(); if (!host.p || !host.p.net) { S.footN = S.footN || {}; S.footN[key] = (S.footN[key] || 0) + 1; } const fe = $('gvFeet'); if (fe) fe.textContent = fmt(gvFootN()); } Object.keys(S.footTo).forEach(k => { if (S.footTo[k] !== today) delete S.footTo[k]; }); save(); window.addVipStars && window.addVipStars(1);
+    if (host && host.p && host.p.net && typeof netVisit === 'function') netVisit(host.p).then(() => GVIS === host && gvFeetSync()); // 서버에 남기고, 서버 숫자로 다시 보여 줌 (프로필 발자국과 같게)
     toast(`${host ? host.name : ''}님의 가든에 발자국을 꾹! 찍었어요`, 2200);
     busy = false;
   });
@@ -4697,7 +4697,7 @@ async function gvPick() {
 }
 // 놀러 간 가든: 왼쪽 위에 내 프로필 대신 그 사람 프로필(발자국 수) + 그 밑에 내 가든으로 바로 가는 집 아이콘
 const GV_HOME_IC = `<svg viewBox="0 0 64 60" width="58" height="54" aria-hidden="true"><path d="M8 28L32 8l24 20" fill="none" stroke="#c9402e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 27L32 12l18 15v20H14z" fill="#ffe9c4" stroke="#b77a3e" stroke-width="2"/><rect x="42" y="12" width="6" height="10" fill="#b77a3e"/><path d="M9 29L32 9l23 20" fill="none" stroke="#ef5a45" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="27" y="32" width="10" height="15" rx="2" fill="#c98a4a"/><circle cx="34.5" cy="40" r="1.2" fill="#7a4a1e"/></svg>`;
-function gvFootN() { return GVIS ? (GVIS.p && GVIS.p.net ? (GVIS.feet || 0) : ((S.footN || {})[GVIS.key] || 0)) : 0; }
+function gvFootN() { return GVIS ? (GVIS.p ? pStats(GVIS.p).visits : ((S.footN || {})[GVIS.key] || 0)) : 0; } // 프로필 발자국과 같은 숫자 (서버)
 function gvSetBar() {
   let b = $('gvBar');
   if (!GVIS) { if (b) b.remove(); document.body.classList.remove('gvisit'); return; }
@@ -4707,8 +4707,9 @@ function gvSetBar() {
     <button class="gv-home" data-gvhome aria-label="내 가든으로">${GV_HOME_IC}<span class="jua">내 가든</span></button></div><b class="gv-name jua">${esc(GVIS.name)}님의 가든</b>`;
   b.querySelector('[data-gvhome]').onclick = gvHome;
   b.querySelector('[data-gvprof]').onclick = gvProfile;
-  if (GVIS.p && GVIS.p.net && typeof netStats === 'function') { const h = GVIS; netStats(h.p).then(r => { if (r && GVIS === h) { h.feet = +r.visits || 0; const e = $('gvFeet'); if (e) e.textContent = fmt(h.feet); } }).catch(() => { }); }
+  if (GVIS.p && GVIS.p.net && typeof netStats === 'function') gvFeetSync();
 }
+function gvFeetSync() { const h = GVIS; if (!h || !h.p || !h.p.net) return Promise.resolve(); return netStats(h.p.uid).then(() => { const e = $('gvFeet'); if (e && GVIS === h) e.textContent = fmt(gvFootN()); }).catch(() => { }); }
 function gvProfile() { // 그 사람 프로필
   if (!GVIS) return;
   if (GVIS.p && PLX(GVIS.p.id)) nav('pcard', GVIS.p.id);
@@ -5821,7 +5822,7 @@ PAGES.delav = {
 };
 PAGES.notice = { html: () => `${head('공지사항')}<div class="s-body s-white s-notice">${typeof NEWS !== 'undefined' && NEWS.length ? NEWS.map(([t, d]) => `<div class="s-nitem"><b>${esc(t)}</b><p>${esc(d)}</p></div>`).join('') : '<div class="s-empty"><p>새 공지사항이 없어요.</p></div>'}</div>` };
 PAGES.about = { html: () => `${head('딸기 Play 정보')}<div class="s-body s-white s-doc s-about"><div class="s-logo">${av(S.mascot || MASCOT, { pose: 'wave', expr: 'happy' })}</div><b class="jua">딸기 Play</b><p>버전 ${APP_VER}</p></div>` };
-const APP_VER = '0.51.0';
+const APP_VER = '0.51.1';
 function storageInfo() {
   const raw = (() => { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } })();
   const dPh = S.diary.posts.filter(p => p.img), cPh = Object.values(S.chats).flat().filter(m => m.i), prof = (S.prof.photos || []).filter(Boolean);
@@ -10501,7 +10502,7 @@ function evStart() {
   if (EV_Q || !EVENTS.length || window.__noEv) return; EV_Q = EVENTS.map(e => e.id); // __noEv: 테스트용
   const t = setInterval(() => {
     if (!EV_Q.length) return clearInterval(t);
-    const m = $('modal'); if (cur !== 'garden' || NAV.length || (m && m.classList.contains('on')) || !S.guideDone) return;
+    const m = $('modal'); if (cur !== 'garden' || NAV.length || (m && m.classList.contains('on')) || !S.guideDone || (typeof me !== 'undefined' && me.walking) || (typeof busy !== 'undefined' && busy)) return; // 걸어가는 중엔 띄우지 않음 (집에 들어가려던 중에 이벤트 창이 끼어들지 않게)
     nav('evpop', EV_Q[0]);
   }, 700);
 }
