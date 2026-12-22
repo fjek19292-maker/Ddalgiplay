@@ -1925,6 +1925,15 @@ body.sqopen #garden{visibility:hidden}
 .gb-supgo:disabled{background:rgba(255,255,255,.3);box-shadow:none;font-size:15px}
 .gb-supt{display:block;margin-top:12px;font-size:12.5px;opacity:.95}
 .s-vpq{margin:8px 0 4px;padding:0 0 0 18px;text-align:left;font-size:13px;line-height:1.7;color:#5a4a55}.s-vpq em{font-style:normal;color:#ff5c8a;font-weight:700}.s-vpay small{display:block;color:#9a8a95;font-size:12px}
+.s-pu{display:contents}[data-pu]{cursor:pointer}
+.s-famw:empty{display:none}.s-mcbar:has(+ .s-famw:not(:empty)){padding-bottom:14px}
+.s-famw{flex:none;width:100%}
+.s-fambar{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:#12c4ee;color:#fff;padding:12px 16px calc(12px + env(safe-area-inset-bottom));font:20px Jua,sans-serif;border:0;min-height:68px}
+.s-fambar .fm-ic{flex:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.15))}
+.s-fambar b{font-weight:400;max-width:70%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.s-fambar.inv{background:#4a5070}.s-fambar.inv span{display:flex;flex-direction:column;align-items:flex-start;line-height:1.2}
+.s-fambar.inv small{color:#5fd8ff;font-size:16px;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.s-fambar.inv span b{max-width:none;overflow:visible}
 
 </style>
 </head>
@@ -5155,7 +5164,7 @@ PAGES.diary = {
   html: (tab = 'list') => {
     const posts = S.diary.posts.slice().sort((a, b) => b.t - a.t);
     const list = posts.length ? posts.map(p => `<article class="s-post" data-id="${p.id}">
-        <div class="s-ph">${myFace(50)}<div><b>${esc(S.name)}</b><small>${relTime(p.t)}</small></div></div>
+        <div class="s-ph">${puW('me', myFace(50))}<div><b data-pu="me">${esc(S.name)}</b><small>${relTime(p.t)}</small></div></div>
         ${p.text ? `<p class="s-ptx">${esc(p.text)}</p>` : ''}${p.img ? `<img class="s-pimg" src="${p.img}" alt="">` : ''}${p.promo ? promoCard(p.promo) : ''}
         <div class="s-emorow" hidden>${Object.keys(EMO).map(k => `<button data-emo="${k}" aria-label="${EMO[k].name}" class="${p.react === k ? 'on' : ''}">${emo(k, 46)}</button>`).join('')}</div>
         ${diaryPsum(p)}
@@ -5223,8 +5232,8 @@ PAGES.dcmt = {
     const p = S.diary.posts.find(x => x.id === id); if (!p) return `${head('댓글', { green: true })}<div class="s-body"><div class="s-empty"><p>글을 찾을 수 없어요.</p></div></div>`;
     const C = p.comments || [];
     return `${head('댓글', { green: true })}<div class="s-body s-cbody" id="cBody">
-      <div class="s-cpost">${myFace(40)}<div class="s-cpt"><b>${esc(S.name)}</b><small>${relTime(p.t)}</small>${p.text ? `<p>${esc(p.text.length > 80 ? p.text.slice(0, 80) + '…' : p.text)}</p>` : ''}${p.img ? `<img src="${p.img}" alt="">` : ''}</div></div>
-      ${C.length ? C.map(c => `<div class="s-crow" data-c="${c.id}">${myFace(40)}<div class="s-ctx"><b>${esc(S.name)}</b><p>${esc(c.text)}</p><small>${relTime(c.t)}</small></div><button data-cdel aria-label="댓글 지우기">${ic('more')}</button></div>`).join('')
+      <div class="s-cpost">${puW('me', myFace(40))}<div class="s-cpt"><b data-pu="me">${esc(S.name)}</b><small>${relTime(p.t)}</small>${p.text ? `<p>${esc(p.text.length > 80 ? p.text.slice(0, 80) + '…' : p.text)}</p>` : ''}${p.img ? `<img src="${p.img}" alt="">` : ''}</div></div>
+      ${C.length ? C.map(c => `<div class="s-crow" data-c="${c.id}">${puW('me', myFace(40))}<div class="s-ctx"><b data-pu="me">${esc(S.name)}</b><p>${esc(c.text)}</p><small>${relTime(c.t)}</small></div><button data-cdel aria-label="댓글 지우기">${ic('more')}</button></div>`).join('')
         : `<div class="s-empty s-cempty"><p>아직 댓글이 없어요.<br>첫 댓글을 남겨 보세요.</p></div>`}
     </div><form class="s-cbar" id="cForm"><input id="cIn" maxlength="200" placeholder="댓글을 입력하세요" autocomplete="off"><button id="cSend" disabled>등록</button></form>`;
   },
@@ -5513,7 +5522,7 @@ PAGES.mycard = {
     <b class="s-mcname">${myBadge()}${esc(S.name)}</b>${S.prof.status ? `<p class="s-mcst">${esc(S.prof.status)}</p>` : ''}
     <div class="s-mcstat"><span title="받은 하트">${IC.heart}${fmt(S.hearts || 0)}</span><span title="친구">${ic('invite')}<b id="mcF">${S.friends.length}</b></span>${lvBadge(S.planet, atlLv())}<span title="발자국">${IC.feet}${fmt(S.foot || 0)}</span></div>
     <div class="s-mcbd">${IC.cake}아바타 생일 ${md(S.prof.birth)}</div></div>
-    <nav class="s-mcbar">${[['garden', '마이 가든'], ['friends', '친구'], ['diary', '다이어리'], ['style', '스타일 매거진'], ['settings', '설정']].map(([k, n]) => `<button data-go="${k}" class="${k === 'garden' ? 'cur' : ''}">${IC['m_' + k]}<span>${n}</span></button>`).join('')}</nav>`,
+    <nav class="s-mcbar">${[['garden', '마이 가든'], ['friends', '친구'], ['diary', '다이어리'], ['style', '스타일 매거진'], ['settings', '설정']].map(([k, n]) => `<button data-go="${k}" class="${k === 'garden' ? 'cur' : ''}">${IC['m_' + k]}<span>${n}</span></button>`).join('')}</nav><div class="s-famw">${S.fam ? famBar(S.fam) : ''}</div>`,
   bind: el => { el.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { const k = b.dataset.go; if (k === 'garden') return closeAll(); nav(k, k === 'friends' ? 'all' : undefined); });
     if (netOn()) netPullFriends().then(() => { const e = el.querySelector('#mcF'); if (e) e.textContent = S.friends.length; }); }, // 친구 수를 서버에서 다시 받아 바로 바꿈
 };
@@ -5643,7 +5652,7 @@ PAGES.delav = {
 };
 PAGES.notice = { html: () => `${head('공지사항')}<div class="s-body s-white s-notice">${typeof NEWS !== 'undefined' && NEWS.length ? NEWS.map(([t, d]) => `<div class="s-nitem"><b>${esc(t)}</b><p>${esc(d)}</p></div>`).join('') : '<div class="s-empty"><p>새 공지사항이 없어요.</p></div>'}</div>` };
 PAGES.about = { html: () => `${head('딸기 Play 정보')}<div class="s-body s-white s-doc s-about"><div class="s-logo">${av(S.mascot || MASCOT, { pose: 'wave', expr: 'happy' })}</div><b class="jua">딸기 Play</b><p>버전 ${APP_VER}</p></div>` };
-const APP_VER = '0.49.3';
+const APP_VER = '0.49.4';
 function storageInfo() {
   const raw = (() => { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } })();
   const dPh = S.diary.posts.filter(p => p.img), cPh = Object.values(S.chats).flat().filter(m => m.i), prof = (S.prof.photos || []).filter(Boolean);
@@ -6037,13 +6046,21 @@ function diaryPsum(p) {
 }
 const diaryCmtN = p => { const sid = S.netPosts && S.netPosts[p.id], M = netOn() && sid > 0 ? NET.pr[sid] : null; return (p.comments || []).length + (M ? M.cmts.length : 0); };
 const diaryCmt = p => { const sid = S.netPosts && S.netPosts[p.id]; if (netOn() && sid > 0) nav('ncmt', { pid: sid, owner: NET.uid }); else nav('dcmt', p.id); }; // 서버에 올라간 글은 다른 사람 댓글도 같이
+// 다이어리 글 · 방명록 · 댓글의 얼굴과 이름을 누르면 그 사람 프로필 (나는 내 카드)
+const puW = (id, h) => id ? `<span class="s-pu" data-pu="${id}">${h}</span>` : h;
+document.addEventListener('click', e => {
+  const t = e.target.closest && e.target.closest('[data-pu]'); if (!t || !$('soc').contains(t)) return;
+  e.stopPropagation(); e.preventDefault(); const id = t.dataset.pu;
+  if (id === 'me') return nav('mycard');
+  if (PLX(id)) nav('pcard', id); else toast('지금은 프로필을 볼 수 없어요');
+}, true);
 function guestHtml() {
   const list = (S.diary.guest || []).slice().sort((a, b) => b.t - a.t);
   const full = L => `<div class="s-gav">${av(L, { pose: 'stand', expr: 'normal' })}</div>`;
   return `<div class="s-gw">${full(S.my)}<div class="s-gwr"><b class="jua">${esc(S.name)}</b><button class="s-gbox" data-gwrite>방명록을 남겨 주세요.</button></div></div>
-    ${list.map(g => { const ap = g.from && PL(g.from); return `<div class="s-gent" data-gid="${g.id}">${full(ap ? ap.look : S.my)}<div class="s-gwr"><div class="s-ghd"><div><b class="jua">${esc(ap ? ap.name : S.name)}</b><small>${listTime(g.t) === hm(g.t) ? relTime(g.t) : listTime(g.t)}</small></div><button class="s-gmore" data-gmore aria-label="더 보기">${IC.vmore}</button></div>
+    ${list.map(g => { const ap = g.from && PL(g.from), pu = ap ? ap.id : 'me'; return `<div class="s-gent" data-gid="${g.id}">${puW(pu, full(ap ? ap.look : S.my))}<div class="s-gwr"><div class="s-ghd"><div><b class="jua" data-pu="${pu}">${esc(ap ? ap.name : S.name)}</b><small>${listTime(g.t) === hm(g.t) ? relTime(g.t) : listTime(g.t)}</small></div><button class="s-gmore" data-gmore aria-label="더 보기">${IC.vmore}</button></div>
       ${g.secret ? `<p class="s-gsec">${IC.lock}비밀 방명록</p>` : ''}<p class="s-gtx">${esc(g.text)}</p>
-      ${g.reply ? `<div class="s-grep"><i>${IC.reply}</i><div><b class="jua">${esc(S.name)}</b><small>${relTime(g.reply.t)}</small><p class="s-gtx">${esc(g.reply.text)}</p></div></div>` : `<button class="s-greply" data-greply>${IC.reply}<span>답글</span></button>`}</div></div>`; }).join('')}
+      ${g.reply ? `<div class="s-grep"><i>${IC.reply}</i><div><b class="jua" data-pu="me">${esc(S.name)}</b><small>${relTime(g.reply.t)}</small><p class="s-gtx">${esc(g.reply.text)}</p></div></div>` : `<button class="s-greply" data-greply>${IC.reply}<span>답글</span></button>`}</div></div>`; }).join('')}
     ${list.length ? '' : '<div class="s-empty sm"><p>아직 방명록이 없어요.</p></div>'}`;
 }
 function bindGuest(el) {
@@ -6101,6 +6118,32 @@ function lvBadge(planetId, lv) { const P = PLANETS.find(x => x.id === planetId);
 function pPlanet(p) { if (p.net) return { planet: (p.extra || {}).planet || null, lv: (p.extra || {}).atl || 1 }; // 진짜 유저: 그 사람의 행성 · 아뜰리에 레벨
   return pPlanet0(p); }
 function pPlanet0(p) { const r = srand(hashStr(p.id + 'planet')); return { planet: PLANETS[Math.floor(r() * 3)].id, lv: 1 + Math.floor(r() * 30) }; }
+// ---------- 프로필 맨 아래 팸 표시 ----------
+// 팸이 있는 사람: 팸 이름 / 팸이 없는 사람: 아무것도 없음
+// 단, 내가 리더나 부리더이면 팸이 없는 사람에게 '팸에 초대하기'가 보임
+const famBar = f => `<div class="s-fambar">${famIcon(f.icon, 44)}<b>${esc(f.name || '')}</b></div>`;
+const canFamInvite = () => !!S.fam && (!S.fam.leader || (S.fam.subs || []).includes(FM_ME));
+function pFamOf(p) { // 모르면 undefined (서버에서 받아 오는 중), 없으면 null
+  if (S.fam && (S.fam.leader === p.id || (S.fam.subs || []).includes(p.id) || (S.fam.members || []).includes(p.id))) return S.fam;
+  if (p.net) { const c = (NET.pfam || {})[p.uid]; return c === undefined ? (netOn() ? undefined : null) : c; }
+  return famOf(p.id) || null;
+}
+function pFamHtml(p) {
+  const f = pFamOf(p);
+  if (f) return famBar(f);
+  if (f === null && canFamInvite()) return `<button class="s-fambar inv" data-finv>${famIcon(S.fam.icon, 44)}<span><b>팸에 초대하기</b><small>${esc(S.fam.name || '')}</small></span></button>`;
+  return '';
+}
+function pFamBind(el, p) {
+  const box = el.querySelector('#pcFam'); if (!box) return;
+  const b = box.querySelector('[data-finv]');
+  if (b) b.onclick = () => {
+    if (!canFamInvite()) return toast('리더나 부리더만 팸에 초대할 수 있어요');
+    if (!frInvited().some(x => x.id === p.id)) { frInvited().push({ id: p.id, t: Date.now() }); save(); }
+    toast(`${p.name}님에게 팸 신청을 보냈어요.`);
+  };
+  if (p.net && netOn() && !box.dataset.ld) { box.dataset.ld = 1; netUserFam(p.uid, true).then(() => { if (!document.contains(box)) return; const h = pFamHtml(p); if (box.innerHTML !== h) { box.innerHTML = h; pFamBind(el, p); } }); } // 열 때마다 최신 팸으로
+}
 PAGES.pcard = {
   html: id => {
     const p = PLX(id); if (!p) return `${head('프로필')}<div class="s-empty"><p>찾을 수 없는 아바타예요.</p></div>`;
@@ -6113,10 +6156,11 @@ PAGES.pcard = {
       <div class="s-mcstat"><span title="받은 하트">${IC.heart}<b id="pcH">${fmt(st.hearts)}</b></span><span title="친구">${ic('invite')}<b id="pcF">${fmt(st.friends)}</b></span>${lvBadge(pPlanet(p).planet, pPlanet(p).lv)}<span title="발자국">${IC.feet}<b id="pcV">${fmt(st.visits)}</b></span></div>
       <div class="s-chips">${fr ? `<button data-fav class="${fav ? 'on' : ''}">${fav ? IC.starOn : IC.star}즐겨찾기</button>` : ''}<button data-block class="${blocked ? 'on' : ''}">${IC.block}${blocked ? '차단 해제' : '차단'}</button>${p.net ? `<button data-report>${IC.report}신고</button>` : ''}${fr ? '' : '<button data-worn>착용 아이템</button>'}</div>
       <div class="s-mcbd">${IC.cake}아바타 생일 ${md(st.birth)}</div></div>
-      <nav class="s-mcbar">${btns.map(([k, n]) => `<button data-b="${k}" class="${ready[k] && !blocked ? '' : 'cur'}">${IC['b_' + k]}<span>${n}</span></button>`).join('')}</nav>`;
+      <nav class="s-mcbar">${btns.map(([k, n]) => `<button data-b="${k}" class="${ready[k] && !blocked ? '' : 'cur'}">${IC['b_' + k]}<span>${n}</span></button>`).join('')}</nav><div class="s-famw" id="pcFam">${pFamHtml(p)}</div>`;
   },
   bind: (el, id) => {
     const p = PLX(id); if (!p) return;
+    pFamBind(el, p);
     if (p.net && netOn() && !el.dataset.st) { el.dataset.st = 1; netStats(p.uid).then(r => { if (!r) return; const t = NAV.length && NAV[NAV.length - 1]; if (t && t.key === 'pcard' && t.arg === id && !document.querySelector('.modal.on')) { [['#pcH', r.hearts], ['#pcF', r.friends], ['#pcV', r.visits]].forEach(([q, v]) => { const e = el.querySelector(q); if (e) e.textContent = fmt(+v || 0); }); } }); } // 서버 숫자가 오면 하트 · 친구 · 발자국 모두 바로 바꿈
     const h = el.querySelector('[data-heart]');
     if (h) h.onclick = () => {
@@ -6159,14 +6203,14 @@ function oTheme(p) { const c = D_COLORS[hashStr(p.id + 'dc') % D_COLORS.length];
 function odiaryNet(p, tab) {
   const th = oTheme(p), st = pStats(p), posts = NET.posts[p.uid], guest = NET.guest[p.uid], wait = '<div class="s-empty sm"><p>불러오는 중…</p></div>';
   const full = L => `<div class="s-gav">${av(L, { pose: 'stand', expr: 'normal' })}</div>`;
-  const list = !posts ? wait : posts.length ? posts.map(q => `<article class="s-post" data-nid="${q.nid}"><div class="s-ph">${pFace(p, 50)}<div><b>${esc(p.name)}</b><small>${relTime(q.t)}</small></div></div>
+  const list = !posts ? wait : posts.length ? posts.map(q => `<article class="s-post" data-nid="${q.nid}"><div class="s-ph">${puW(p.id, pFace(p, 50))}<div><b data-pu="${p.id}">${esc(p.name)}</b><small>${relTime(q.t)}</small></div></div>
       ${q.text ? `<p class="s-ptx">${esc(q.text)}</p>` : ''}${q.img && /^data:image\//.test(q.img) ? `<img class="s-pimg" src="${q.img}" alt="">` : ''}${q.promo ? promoCard(q.promo) : ''}${netPostBar(q)}</article>`).join('') : `<div class="s-empty"><p>${esc(p.name)}님은 아직 글을 쓰지 않았어요.</p></div>`;
   const imgs = (posts || []).filter(q => q.img && /^data:image\//.test(q.img));
   const grid = !posts ? wait : imgs.length ? `<div class="s-grid">${imgs.map(q => `<img src="${q.img}" alt="">`).join('')}</div>` : '<div class="s-empty"><p>사진이 있는 글이 없어요.</p></div>';
   const gl = !guest ? wait : `<div class="s-gw">${full(S.my)}<div class="s-gwr"><b class="jua">${esc(S.name)}</b><button class="s-gbox" data-gwrite>${esc(p.name)}님에게 방명록을 남겨 주세요.</button></div></div>
-    ${guest.map(g => { const w = g.from_id === NET.uid ? null : PL('u:' + g.from_id), L = w ? w.look : S.my, n = w ? w.name : S.name;
-      return `<div class="s-gent" data-nid="${g.id}">${full(L)}<div class="s-gwr"><div class="s-ghd"><div><b class="jua">${esc(n)}</b><small>${relTime(Date.parse(g.created_at))}</small></div>${g.from_id === NET.uid ? `<button class="s-gmore" data-nmore aria-label="더 보기">${IC.vmore}</button>` : ''}</div>
-      ${g.secret ? `<p class="s-gsec">${IC.lock}비밀 방명록</p>` : ''}<p class="s-gtx">${esc(g.text)}</p>${g.reply ? `<div class="s-grep"><i>${IC.reply}</i><div><b class="jua">${esc(p.name)}</b><small>${relTime(g.reply.t)}</small><p class="s-gtx">${esc(g.reply.text)}</p></div></div>` : ''}</div></div>`; }).join('')}
+    ${guest.map(g => { const w = g.from_id === NET.uid ? null : PL('u:' + g.from_id), L = w ? w.look : S.my, n = w ? w.name : S.name, pu = w ? w.id : g.from_id === NET.uid ? 'me' : '';
+      return `<div class="s-gent" data-nid="${g.id}">${puW(pu, full(L))}<div class="s-gwr"><div class="s-ghd"><div><b class="jua"${pu ? ` data-pu="${pu}"` : ''}>${esc(n)}</b><small>${relTime(Date.parse(g.created_at))}</small></div>${g.from_id === NET.uid ? `<button class="s-gmore" data-nmore aria-label="더 보기">${IC.vmore}</button>` : ''}</div>
+      ${g.secret ? `<p class="s-gsec">${IC.lock}비밀 방명록</p>` : ''}<p class="s-gtx">${esc(g.text)}</p>${g.reply ? `<div class="s-grep"><i>${IC.reply}</i><div><b class="jua" data-pu="${p.id}">${esc(p.name)}</b><small>${relTime(g.reply.t)}</small><p class="s-gtx">${esc(g.reply.text)}</p></div></div>` : ''}</div></div>`; }).join('')}
     ${guest.length ? '' : '<div class="s-empty sm"><p>아직 방명록이 없어요.</p></div>'}`;
   return `<div class="s-dtop ${th.light ? 'light' : ''}" style="background:${th.c}">${head('', { green: true })}
       <div class="s-dface">${pFace(p, 120)}</div><b class="s-dname jua">${esc(p.name)}</b>${p.status ? `<p class="s-ddesc">${esc(p.status)}</p>` : ''}
@@ -6184,7 +6228,7 @@ PAGES.odiary = {
     const mine = ((S.guestOut || {})[p.id] || []).slice().sort((a, b) => b.t - a.t);
     const full = L => `<div class="s-gav">${av(L, { pose: 'stand', expr: 'normal' })}</div>`;
     const guest = `<div class="s-gw">${full(S.my)}<div class="s-gwr"><b class="jua">${esc(S.name)}</b><button class="s-gbox" data-gwrite>${esc(p.name)}님에게 방명록을 남겨 주세요.</button></div></div>
-      ${mine.map(g => `<div class="s-gent" data-oid="${g.id}">${full(S.my)}<div class="s-gwr"><div class="s-ghd"><div><b class="jua">${esc(S.name)}</b><small>${relTime(g.t)}</small></div><button class="s-gmore" data-omore aria-label="더 보기">${IC.vmore}</button></div>${g.secret ? `<p class="s-gsec">${IC.lock}비밀 방명록</p>` : ''}<p class="s-gtx">${esc(g.text)}</p></div></div>`).join('')}
+      ${mine.map(g => `<div class="s-gent" data-oid="${g.id}">${puW('me', full(S.my))}<div class="s-gwr"><div class="s-ghd"><div><b class="jua" data-pu="me">${esc(S.name)}</b><small>${relTime(g.t)}</small></div><button class="s-gmore" data-omore aria-label="더 보기">${IC.vmore}</button></div>${g.secret ? `<p class="s-gsec">${IC.lock}비밀 방명록</p>` : ''}<p class="s-gtx">${esc(g.text)}</p></div></div>`).join('')}
       ${mine.length ? '' : '<div class="s-empty sm"><p>아직 남긴 방명록이 없어요.</p></div>'}`;
     return `<div class="s-dtop ${th.light ? 'light' : ''}" style="background:${th.c}">${head('', { green: true })}
       <div class="s-dface">${pFace(p, 120)}</div><b class="s-dname jua">${esc(p.name)}</b>${p.status ? `<p class="s-ddesc">${esc(p.status)}</p>` : ''}
@@ -11481,6 +11525,16 @@ NET.fams = []; // 서버에 있는 팸 (팸 가입 목록에 나옴)
 const netFamEntry = (f, mem) => { const d = f.data || {}, rows = mem.filter(m => m.fam_id === f.id), id = u => u === NET.uid ? FM_ME : 'u:' + u;
   return Object.assign({}, d, { id: 'n:' + f.id, netId: f.id, net: true, leader: f.leader_id === NET.uid ? undefined : 'u:' + f.leader_id, leaderUid: f.leader_id,
     subs: rows.filter(m => m.role === 'sub').map(m => id(m.user_id)), members: rows.filter(m => m.role === 'member').map(m => id(m.user_id)), joined: Object.fromEntries(rows.map(m => [id(m.user_id), Date.parse(m.joined_at)])) }); };
+// 다른 사람이 들어가 있는 팸 (프로필 맨 아래 표시용): NET.pfam[uid] = { name, icon } 또는 null
+async function netUserFam(uid, fresh) {
+  NET.pfam = NET.pfam || {}; if (!fresh && NET.pfam[uid] !== undefined) return NET.pfam[uid];
+  try {
+    const m = await sbFetch(`/rest/v1/fam_members?user_id=eq.${uid}&select=fam_id`);
+    if (!m || !m.length) return (NET.pfam[uid] = null);
+    const f = await sbFetch(`/rest/v1/fams?id=eq.${m[0].fam_id}&select=data`); const d = f && f[0] && f[0].data;
+    return (NET.pfam[uid] = d ? { name: d.name || '', icon: d.icon } : null);
+  } catch (e) { netLog('pfam ' + e.message); return null; }
+}
 async function netLoadFams() {
   if (!netOn()) return [];
   try {
@@ -11596,11 +11650,12 @@ PAGES.ncmt = {
   html: a => {
     const M = NET.pr[a.pid] || { cmts: [] }, mine = a.owner === NET.uid, op = mine ? null : PL('u:' + a.owner);
     const post = mine ? (S.diary.posts || []).find(x => S.netPosts && S.netPosts[x.id] === a.pid) : (NET.posts[a.owner] || []).find(q => q.nid === a.pid);
-    const face = mine ? myFace(40) : op ? pFace(op, 40) : '', nm = mine ? S.name : op ? op.name : '';
+    const pu0 = mine ? 'me' : op ? op.id : '', face = puW(pu0, mine ? myFace(40) : op ? pFace(op, 40) : ''), nm = mine ? S.name : op ? op.name : '';
     return `${head('댓글', { green: true })}<div class="s-body s-cbody" id="cBody">
-      ${post ? `<div class="s-cpost">${face}<div class="s-cpt"><b>${esc(nm)}</b><small>${relTime(post.t)}</small>${post.text ? `<p>${esc(post.text.length > 80 ? post.text.slice(0, 80) + '…' : post.text)}</p>` : ''}${post.img && /^data:image\//.test(post.img) ? `<img src="${post.img}" alt="">` : ''}</div></div>` : ''}
+      ${post ? `<div class="s-cpost">${face}<div class="s-cpt"><b${pu0 ? ` data-pu="${pu0}"` : ''}>${esc(nm)}</b><small>${relTime(post.t)}</small>${post.text ? `<p>${esc(post.text.length > 80 ? post.text.slice(0, 80) + '…' : post.text)}</p>` : ''}${post.img && /^data:image\//.test(post.img) ? `<img src="${post.img}" alt="">` : ''}</div></div>` : ''}
       ${M.cmts.length ? M.cmts.map(c => { const me = c.user_id === NET.uid, w = me ? null : PL('u:' + c.user_id);
-        return `<div class="s-crow" data-c="${c.id}">${me ? myFace(40) : w ? pFace(w, 40) : ''}<div class="s-ctx"><b>${esc(me ? S.name : w ? w.name : '알 수 없음')}</b><p>${esc(c.text)}</p><small>${relTime(Date.parse(c.created_at))}</small></div>${me || mine ? `<button data-cdel aria-label="댓글 지우기">${ic('more')}</button>` : ''}</div>`; }).join('')
+        const pu = me ? 'me' : w ? w.id : '';
+        return `<div class="s-crow" data-c="${c.id}">${puW(pu, me ? myFace(40) : w ? pFace(w, 40) : '')}<div class="s-ctx"><b${pu ? ` data-pu="${pu}"` : ''}>${esc(me ? S.name : w ? w.name : '알 수 없음')}</b><p>${esc(c.text)}</p><small>${relTime(Date.parse(c.created_at))}</small></div>${me || mine ? `<button data-cdel aria-label="댓글 지우기">${ic('more')}</button>` : ''}</div>`; }).join('')
         : `<div class="s-empty s-cempty"><p>아직 댓글이 없어요.<br>첫 댓글을 남겨 보세요.</p></div>`}
     </div><form class="s-cbar" id="cForm"><input id="cIn" maxlength="200" placeholder="댓글을 입력하세요" autocomplete="off"><button id="cSend" disabled>등록</button></form>`;
   },
