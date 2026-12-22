@@ -2098,7 +2098,12 @@ const PH = (d, fill, base) => `<path d="${d}" fill="${fill}" stroke="${shade(bas
 const P = (d, fill, sw = 3) => `<path d="${d}" fill="${fill}" stroke="${OL}" stroke-width="${sw}" stroke-linejoin="round"/>`;
 
 // ---------- 아이템 카탈로그 ----------
-const ITEMS = {};
+// 아뜰리에에서 만든 옷(rg_종류_색)은 어느 기기에서든, 옷장을 열기 전이라도 바로 그려지게 자동 등록
+const RG_WEAR = { set: { k: 'frill', pat: 'heart' }, acc: { k: 'rhelmet' }, shoes: { k: 'boots' } };
+const ITEMS = new Proxy({}, { get(t, k) {
+  if (typeof k === 'string' && !(k in t)) { const m = /^rg_(set|acc|shoes)_([0-9a-f]{6})$/i.exec(k); if (m) t[k] = Object.assign({ id: k, cat: m[1], c: '#' + m[2] }, RG_WEAR[m[1]]); }
+  return t[k];
+} });
 const CAT = { hair: [], set: [], top: [], bottom: [], shoes: [], acc: [] };
 function addItem(cat, o) { o.id = cat + CAT[cat].length; o.cat = cat; CAT[cat].push(o); ITEMS[o.id] = o; return o; }
 [['twin', '#ec8f9b'], ['bob', HC[1]], ['long', HC[0]], ['wavy', HC[2]], ['bun', HC[3]], ['pony', HC[6]], ['twin', HC[3]], ['bob', HC[4]],
@@ -5638,7 +5643,7 @@ PAGES.delav = {
 };
 PAGES.notice = { html: () => `${head('공지사항')}<div class="s-body s-white s-notice">${typeof NEWS !== 'undefined' && NEWS.length ? NEWS.map(([t, d]) => `<div class="s-nitem"><b>${esc(t)}</b><p>${esc(d)}</p></div>`).join('') : '<div class="s-empty"><p>새 공지사항이 없어요.</p></div>'}</div>` };
 PAGES.about = { html: () => `${head('딸기 Play 정보')}<div class="s-body s-white s-doc s-about"><div class="s-logo">${av(S.mascot || MASCOT, { pose: 'wave', expr: 'happy' })}</div><b class="jua">딸기 Play</b><p>버전 ${APP_VER}</p></div>` };
-const APP_VER = '0.49.2';
+const APP_VER = '0.49.3';
 function storageInfo() {
   const raw = (() => { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } })();
   const dPh = S.diary.posts.filter(p => p.img), cPh = Object.values(S.chats).flat().filter(m => m.i), prof = (S.prof.photos || []).filter(Boolean);
