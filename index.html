@@ -35,7 +35,7 @@ button{font-family:'Jua',sans-serif;border:0;cursor:pointer;color:inherit;backgr
 .stage .av{height:100%;width:auto}
 .actw{height:100%;display:flex;justify-content:center;align-items:flex-end}
 .prop{position:absolute;z-index:1}
-.toast{position:absolute;left:50%;bottom:12%;transform:translateX(-50%);background:rgba(40,20,28,.85);color:#fff;padding:10px 18px;border-radius:20px;font-size:15px;z-index:130;white-space:nowrap;animation:fadein .2s}
+.toast{position:absolute;left:50%;bottom:12%;transform:translateX(-50%);background:rgba(40,20,28,.85);color:#fff;padding:10px 18px;border-radius:20px;font-size:15px;z-index:130;white-space:pre-line;width:max-content;max-width:88%;text-align:center;line-height:1.45;animation:fadein .2s}
 
 /* 아바타 애니메이션 (자연스러운 숨쉬기·깜빡임·걷기) */
 .av .bob{animation:breathe 2.8s ease-in-out infinite}
@@ -371,6 +371,10 @@ button{font-family:'Jua',sans-serif;border:0;cursor:pointer;color:inherit;backgr
 #gcv{position:absolute;inset:0;width:100%;height:100%;background:#4d4c4f;pointer-events:none}
 .cloud{position:absolute;opacity:.85;animation:drift 40s linear infinite}
 @keyframes drift{from{transform:translateX(-30vw)}to{transform:translateX(130vw)}}
+#gvBar{position:absolute;left:0;right:0;top:calc(98px + env(safe-area-inset-top));display:flex;flex-direction:column;align-items:center;gap:6px;z-index:11;pointer-events:none}
+#gvBar .gv-name{background:rgba(50,50,70,.82);color:#fff;font-size:18px;font-weight:400;padding:7px 20px;border-radius:20px;max-width:80%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#gvBar .gv-home{pointer-events:auto;position:absolute;left:10px;top:0;display:flex;align-items:center;gap:2px;border:0;border-radius:16px;padding:7px 12px 7px 6px;background:#fff;color:#3a3a50;font-size:15px;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+#garden.gvfade{transition:opacity .3s;opacity:0}
 .hud{position:absolute;left:0;right:0;top:calc(10px + env(safe-area-inset-top));display:flex;align-items:flex-start;gap:8px;padding:0 10px;z-index:10}
 .prof{position:relative;width:70px;height:70px;border-radius:20px;background:linear-gradient(#ffb36b,#ff8a3d);padding:4px;box-shadow:0 3px 0 #d0631d}
 .prof .face{width:100%;height:100%;border-radius:16px;background:#ffd1e0;overflow:hidden;display:flex;justify-content:center;align-items:flex-start}
@@ -1941,6 +1945,8 @@ body.sqopen #garden{visibility:hidden}
 .s-mibtn{width:86%;border:0;border-radius:26px;padding:14px 0;margin-top:10px;color:#fff;font-size:20px}
 .s-mibtn.f{background:#ff8a2a;box-shadow:0 3px 0 #e06a10}.s-mibtn.r{background:#f6605a;box-shadow:0 3px 0 #d8403a}
 .s-misub b{font-family:inherit}
+.sqmenu em{display:flex;align-items:center;justify-content:center;gap:3px}.sqmenu em .s-mi16{display:inline-flex}
+.sqsi button{display:inline-flex;align-items:center;gap:3px}.sqsi button .s-mi16{display:inline-flex}
 
 </style>
 </head>
@@ -3493,6 +3499,7 @@ async function actor(el, look, steps, loop = false) {
 }
 function stopActors() { document.querySelectorAll('.stage').forEach(e => e._tok = (e._tok || 0) + 1); clearTimeout(autoT); }
 function toast(t, ms = 1800) {
+  document.querySelectorAll('#app > .toast').forEach(x => x.remove()); // 새 알림이 오면 예전 알림은 치움 (글자가 겹치지 않게)
   const d = document.createElement('div'); d.className = 'toast'; d.textContent = t;
   $('app').appendChild(d); setTimeout(() => d.remove(), ms);
 }
@@ -4328,7 +4335,7 @@ function gRender(now) {
       if (k < 1) { const a = Math.sin(k * Math.PI * 8) * .07 * (1 - k); ctx.translate(p.ax, p.ay); ctx.rotate(a); ctx.translate(-p.ax, -p.ay); }
       if (gReady(p)) ctx.drawImage(p.im, p.x, p.y + dy, p.w, p.h);
       gTexts(ctx, p.texts, dy);
-      if (p.parts.mailBadge && G.mail) { img(p.parts.mailBadge); gTexts(ctx, p.parts.mailBadge.texts); }
+      if (p.parts.mailBadge && G.mail && !GVIS) { img(p.parts.mailBadge); gTexts(ctx, p.parts.mailBadge.texts); }
       ctx.restore();
       continue;
     }
@@ -4432,8 +4439,9 @@ const endPtr = e => {
     else if (act && act.dataset.act === 'mail') setTimeout(() => nav('mail'), 120); // 우체통
     else if (act && act.dataset.act === 'square') setTimeout(() => nav('square'), 120); // 노란 보석 → 스퀘어
     else if (act && act.dataset.act === 'fam') setTimeout(() => nav(S.fam ? 'famload' : 'fam'), 120); // 별 모빌 → 팸 (팸이 있으면 로딩 → 팸 룸)
-    else if (act && act.dataset.act === 'portal') { if (!busy) walkGrid(9.8, 13.0, () => setTimeout(() => nav('visitroom', rmRandom()), 80)); } // 무지개 포털 → 다른 아바타 랜덤 룸
-    else if (act && act.dataset.act === 'house') { if (!busy) walkGrid(5.55, 7.3, () => setTimeout(() => nav('myroom'), 80)); } // 집 문 → 룸
+    else if (act && act.dataset.act === 'portal') { if (!busy) walkGrid(9.8, 13.0, () => setTimeout(gvGo, 80)); } // 무지개 포털 → 다른 사람의 가든
+    else if (act && act.dataset.act === 'house') { if (!busy) walkGrid(5.55, 7.3, () => setTimeout(() => GVIS ? nav('visitroom', GVIS.v) : nav('myroom'), 80)); } // 집 문 → 룸 (남의 가든이면 그 사람의 룸)
+    else if (GVIS && act && (act.dataset.act === 'mail' || act.dataset.act === 'atelier')) toast(`${GVIS.name}님의 ${act.dataset.act === 'mail' ? '우체통' : '아뜰리에'}이에요. 내 가든에서 써 주세요.`, 2000);
     else if (act && act.dataset.act === 'foot') stampFoot(); // 발자국 찍기
     else if (act) act.dataset.act === 'atelier' ? setTimeout(openAtelier, 120) : doAction(act.dataset.act, gx, gy);
     else if (inPoly(gx, gy, POND)) doAction('pond', gx, gy);
@@ -4627,18 +4635,54 @@ function fishGame(tx, ty) {
 const FOOT_ART = `<g fill="#7a4a2a">${[[-12, 2, -14], [12, -4, 14]].map(([x, y, r]) => `<g transform="translate(${x},${y}) rotate(${r}) scale(.8)"><ellipse rx="7" ry="9"/><circle cx="-6" cy="-12" r="2.6"/><circle cx="-1.5" cy="-14" r="2.6"/><circle cx="3.5" cy="-13" r="2.4"/><circle cx="7" cy="-10" r="2.2"/></g>`).join('')}</g>`;
 function stampFoot() {
   if (busy) return;
-  const today = new Date().toDateString();
-  if (S.footDay === today) { toast('오늘은 이미 발자국을 찍었어요. 내일 또 찍어 주세요!', 2200); return; }
+  if (!GVIS) { toast('내 가든에서는 발자국을 찍을 수 없어요.\n다른 사람의 가든에 가서 찍어 주세요!', 2400); return; } // 발자국은 남의 가든에만
+  const today = new Date().toDateString(), key = GVIS.key; S.footTo = S.footTo || {};
+  if (S.footTo[key] === today) { toast(`오늘은 ${GVIS.name}님의 가든에 이미 발자국을 찍었어요.\n내일 또 찍어 주세요!`, 2200); return; }
   busy = true;
   walkGrid(12.4, 11.05, () => {
     me.dir = faceTo(12.4, 10.0); placeMe(); bumpMe();
     const [x, y] = iso(12.4, 10.0);
     fx(`<g transform="translate(${x},${y - 4}) scale(1,.5)"><g class="popup">${FOOT_ART}</g></g><g transform="translate(${x},${y - 60})"><g class="popup"><text text-anchor="middle" font-family="Jua" font-size="22" fill="#fff" stroke="${OL}" stroke-width="4" paint-order="stroke">발자국 +1</text></g></g>`, 1800);
-    S.foot = (S.foot || 0) + 1; S.footDay = today; save(); window.addVipStars && window.addVipStars(1);
-    toast(`발자국을 꾹! 찍었어요 (내 발자국 ${S.foot}개)`, 2200);
+    const host = GVIS; S.footTo[key] = today; Object.keys(S.footTo).forEach(k => { if (S.footTo[k] !== today) delete S.footTo[k]; }); save(); window.addVipStars && window.addVipStars(1);
+    if (host && host.p && host.p.net && typeof netVisit === 'function') netVisit(host.p); // 그 사람 프로필의 발자국 +1 (서버)
+    toast(`${host ? host.name : ''}님의 가든에 발자국을 꾹! 찍었어요`, 2200);
     busy = false;
   });
 }
+
+// ---------- 다른 사람의 가든 구경 (무지개 포털) ----------
+// GVIS = { name, key, p(있으면 실제 플레이어), v(룸 방문 정보) } · 없으면 내 가든
+let GVIS = null;
+async function gvPick() {
+  const pool = [];
+  if (typeof netOn === 'function' && netOn()) {
+    try { const r = await sbProfiles('order=updated_at.desc&limit=40'); (r || []).map(netPlayer).filter(p => p && p.uid !== NET.uid && !(S.blocked || []).includes(p.id) && (!GVIS || GVIS.key !== p.id)).forEach(p => pool.push(p)); } catch (e) { }
+  }
+  if (pool.length) { const p = pool[Math.floor(Math.random() * pool.length)]; return { name: p.name, key: p.id, p, v: rmVisitOf(p) }; }
+  const v = rmRandom(); return { name: v.name, key: 'o' + v.seed, v }; // 서버에 아무도 없으면 공식 아바타의 가든
+}
+function gvSetBar() {
+  let b = $('gvBar');
+  if (!GVIS) { if (b) b.remove(); document.body.classList.remove('gvisit'); return; }
+  if (!b) { b = document.createElement('div'); b.id = 'gvBar'; $('garden').appendChild(b); }
+  document.body.classList.add('gvisit');
+  b.innerHTML = `<button class="gv-home jua" aria-label="뒤로" data-gvhome>${'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>'}내 가든</button><b class="gv-name jua">${esc(GVIS.name)}님의 가든</b>`;
+  b.querySelector('[data-gvhome]').onclick = gvHome;
+}
+function gvArrive() { me.gx = 9.8; me.gy = 14.2; if (blocked(me.gx, me.gy)) { const c = nearestFree(me.gx, me.gy); if (c) { me.gx = (c[0] + .5) * CS; me.gy = (c[1] + .5) * CS; } } me.walking = false; me.path = null; cancelAnimationFrame(walkRaf); placeMe(); const [mx, my] = iso(me.gx, me.gy); setVB(vbFor(mx, my - 60, VB[2])); }
+async function gvGo() {
+  if (busy) return; busy = true;
+  const sc = $('garden'); sc.classList.add('gvfade');
+  const [h] = await Promise.all([gvPick(), new Promise(r => setTimeout(r, 350))]);
+  GVIS = h; gvSetBar(); gvArrive(); busy = false;
+  setTimeout(() => sc.classList.remove('gvfade'), 60);
+  toast(`${h.name}님의 가든에 놀러 왔어요!`, 1800);
+}
+function gvHome() {
+  if (!GVIS) return; const sc = $('garden'); sc.classList.add('gvfade');
+  setTimeout(() => { GVIS = null; gvSetBar(); gvArrive(); sc.classList.remove('gvfade'); toast('내 가든으로 돌아왔어요', 1400); }, 300);
+}
+window.gdvTest = { door: () => GVIS ? nav('visitroom', GVIS.v) : nav('myroom'), go: gvGo, home: gvHome, cur: () => GVIS && { name: GVIS.name, key: GVIS.key, net: !!(GVIS.p && GVIS.p.net) }, foot: () => S.footTo || {} }; // 테스트용
 
 // NPC 대화
 function talk(npc, lines) {
@@ -4974,7 +5018,7 @@ function face(look, size = 56, key = '') {
 }
 const myBadge = () => S.devOfficial ? `<i class="s-badge">${IC.shield}</i>` : ''; // 내가 공식 아바타(개발자)면 이름 앞 방패
 const myFace = (size) => S.ppic && typeof ppBgCss === 'function' ? `<div class="s-face" style="width:${size}px;height:${size}px;background:${ppBgCss(S.ppic.bg)} center/${Math.max(40, size * .6)}px">${av(S.ppic.look, { vb: S.ppic.look.type === 'a' ? '-4 30 208 208' : '-6 -4 212 212' })}</div>` : face(S.my, size, 'me'); // 프로필 사진이 있으면 그 모습 · 배경
-const pFace = (p, size) => p.net && p.ppic && p.ppic.look && typeof ppBgCss === 'function' ? `<div class="s-face" style="width:${size}px;height:${size}px;background:${ppBgCss(p.ppic.bg)} center/${Math.max(40, size * .6)}px">${av(p.ppic.look, { vb: p.ppic.look.type === 'a' ? '-4 30 208 208' : '-6 -4 212 212' })}</div>` : face(p.look, size, p.id); // 진짜 유저는 그 사람이 찍은 프로필 사진
+const pFace = (p, size) => !p ? `<div class="s-face" style="width:${size}px;height:${size}px;border-radius:50%;background:#ece6ee"></div>` : p.net && p.ppic && p.ppic.look && typeof ppBgCss === 'function' ? `<div class="s-face" style="width:${size}px;height:${size}px;background:${ppBgCss(p.ppic.bg)} center/${Math.max(40, size * .6)}px">${av(p.ppic.look, { vb: p.ppic.look.type === 'a' ? '-4 30 208 208' : '-6 -4 212 212' })}</div>` : face(p.look, size, p.id); // 진짜 유저는 그 사람이 찍은 프로필 사진
 const IC = {
   back: '<svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   close: '<svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
@@ -5523,15 +5567,17 @@ function fitThumbs(el) { el.querySelectorAll('.s-fit svg').forEach(sv => { try {
 const md = t => { const d = new Date(t); return `${d.getMonth() + 1}월 ${d.getDate()}일`; };
 const fmt = n => (n || 0).toLocaleString('ko-KR');
 
+const myFoot = () => netOn() ? (S.diary && S.diary.total) || 0 : S.foot || 0; // 받은 발자국 (다른 사람이 내 가든 · 다이어리에 남긴 것)
 PAGES.mycard = {
   html: () => `<button class="s-mx dark" data-back aria-label="닫기">${ic('close')}</button>
     <div class="s-mcwrap"><div class="s-mcav"><div class="s-glow"></div>${av(S.my, { pose: 'stand', expr: 'normal', dir: 'f' })}</div>
     <b class="s-mcname">${myBadge()}${esc(S.name)}</b>${S.prof.status ? `<p class="s-mcst">${esc(S.prof.status)}</p>` : ''}
-    <div class="s-mcstat"><span title="받은 하트">${IC.heart}${fmt(S.hearts || 0)}</span><span title="친구">${ic('invite')}<b id="mcF">${S.friends.length}</b></span>${lvBadge(S.planet, atlLv())}<span title="발자국">${IC.feet}${fmt(S.foot || 0)}</span></div>
+    <div class="s-mcstat"><span title="받은 하트">${IC.heart}${fmt(S.hearts || 0)}</span><span title="친구">${ic('invite')}<b id="mcF">${S.friends.length}</b></span>${lvBadge(S.planet, atlLv())}<span title="발자국">${IC.feet}<b id="mcV">${fmt(myFoot())}</b></span></div>
     <div class="s-mcbd">${IC.cake}아바타 생일 ${md(S.prof.birth)}</div></div>
     <nav class="s-mcbar">${[['garden', '마이 가든'], ['friends', '친구'], ['diary', '다이어리'], ['style', '스타일 매거진'], ['settings', '설정']].map(([k, n]) => `<button data-go="${k}" class="${k === 'garden' ? 'cur' : ''}">${IC['m_' + k]}<span>${n}</span></button>`).join('')}</nav><div class="s-famw">${S.fam ? famBar(S.fam) : ''}</div>`,
   bind: el => { el.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { const k = b.dataset.go; if (k === 'garden') return closeAll(); nav(k, k === 'friends' ? 'all' : undefined); });
-    if (netOn()) netPullFriends().then(() => { const e = el.querySelector('#mcF'); if (e) e.textContent = S.friends.length; }); }, // 친구 수를 서버에서 다시 받아 바로 바꿈
+    if (netOn()) netPullFriends().then(() => { const e = el.querySelector('#mcF'); if (e) e.textContent = S.friends.length; }); // 친구 수를 서버에서 다시 받아 바로 바꿈
+    if (netOn()) netMyStats().then(() => { const e = el.querySelector('#mcV'); if (e) e.textContent = fmt(myFoot()); }); }, // 받은 발자국도
 };
 Object.assign(IC, {
   feet: '<svg viewBox="0 0 24 24"><ellipse cx="8" cy="9" rx="3.4" ry="5" fill="#8a94b8"/><ellipse cx="16" cy="13" rx="3.4" ry="5" fill="#b8c0dc"/><circle cx="8" cy="16.5" r="1.8" fill="#8a94b8"/><circle cx="16" cy="20.5" r="1.8" fill="#b8c0dc"/></svg>',
@@ -5675,7 +5721,7 @@ PAGES.delav = {
 };
 PAGES.notice = { html: () => `${head('공지사항')}<div class="s-body s-white s-notice">${typeof NEWS !== 'undefined' && NEWS.length ? NEWS.map(([t, d]) => `<div class="s-nitem"><b>${esc(t)}</b><p>${esc(d)}</p></div>`).join('') : '<div class="s-empty"><p>새 공지사항이 없어요.</p></div>'}</div>` };
 PAGES.about = { html: () => `${head('딸기 Play 정보')}<div class="s-body s-white s-doc s-about"><div class="s-logo">${av(S.mascot || MASCOT, { pose: 'wave', expr: 'happy' })}</div><b class="jua">딸기 Play</b><p>버전 ${APP_VER}</p></div>` };
-const APP_VER = '0.49.5';
+const APP_VER = '0.50.0';
 function storageInfo() {
   const raw = (() => { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } })();
   const dPh = S.diary.posts.filter(p => p.img), cPh = Object.values(S.chats).flat().filter(m => m.i), prof = (S.prof.photos || []).filter(Boolean);
@@ -6243,6 +6289,7 @@ function odiaryNet(p, tab) {
 }
 PAGES.odiary = {
   html: (arg) => {
+    if (!PLX(arg.id)) return `${head('다이어리')}<div class="s-empty"><p>찾을 수 없는 아바타예요.</p></div>`; // 없어진 아바타면 빈 화면 대신 안내
     if (PLX(arg.id) && PLX(arg.id).net) return odiaryNet(PLX(arg.id), arg.tab || 'list');
     const p = PLX(arg.id), tab = arg.tab || 'list', th = oTheme(p), st = pStats(p);
     S.visitDay = S.visitDay || {};
@@ -6260,7 +6307,7 @@ PAGES.odiary = {
       <div class="s-body">${tab === 'guest' ? guest : `<div class="s-empty"><p>${tab === 'grid' ? '사진이 있는 글이 없어요.' : `${esc(p.name)}님은 아직 글을 쓰지 않았어요.`}</p></div>`}</div>`;
   },
   bind: (el, arg) => {
-    const id = arg.id;
+    const id = arg.id; if (!PLX(id)) return;
     { const p = PLX(id); if (p) diaryFold(el, pFace(p, 32), p.name); }
     const np = PLX(id);
     if (np && np.net) netPostBind(el, np.uid); // 남의 글에 느낌 · 댓글
@@ -8137,8 +8184,8 @@ const sqStall = (gx, gy) => sqBox(gx - .8, gy - .5, 1.6, 1, 30, '#c8874d', '#9e6
 })();
 // 들고 있는 음료 (아바타 좌표계 200×300)
 const SQ_DRINKS = [
-  { id: 'ame', name: '아메리카노', price: 30, c: '#5a3018' }, { id: 'latte', name: '카페 라테', price: 40, c: '#c79a6b' },
-  { id: 'straw', name: '딸기 라테', price: 50, c: '#ff9ab5' }, { id: 'choco', name: '핫초코', price: 40, c: '#7a4524' }, { id: 'smoothie', name: '딸기 스무디', price: 60, c: '#ff5c7a' },
+  { id: 'ame', name: '아메리카노', price: 300, c: '#5a3018' }, { id: 'latte', name: '카페 라테', price: 400, c: '#c79a6b' },
+  { id: 'straw', name: '딸기 라테', price: 500, c: '#ff9ab5' }, { id: 'choco', name: '핫초코', price: 400, c: '#7a4524' }, { id: 'smoothie', name: '딸기 스무디', price: 600, c: '#ff5c7a' },
 ];
 const sqCup = c => `<g transform="translate(150,196)"><path d="M-13,-14 h26 l-3,30 h-20z" fill="#fff" stroke="#3a2a22" stroke-width="3" stroke-linejoin="round"/><ellipse cy="-14" rx="13" ry="4" fill="${c}" stroke="#3a2a22" stroke-width="2.4"/><path d="M-12,-2 h24" stroke="${c}" stroke-width="7"/></g>`;
 const sqCupIcon = (c, s = 46) => `<svg viewBox="110 170 80 60" width="${s}" height="${s * .75}">${sqCup(c)}</svg>`;
@@ -8726,12 +8773,12 @@ function sqArrived() {
 
 // ---------- 카페 주문 ----------
 function sqCafeMenu() {
-  modal(`<button class="s-mclose" data-x aria-label="닫기">×</button><h3>딸기 카페 메뉴판</h3><p class="sqnote">게임 속 음료예요. 캐시로 주문하면 아바타가 들고 다녀요.</p><div class="sqmenu">${SQ_DRINKS.map(d => `<button data-dr="${d.id}"><span>${sqCupIcon(d.c)}</span><b>${d.name}</b><em>캐시 ${d.price}</em></button>`).join('')}</div><p class="sqnote">내 캐시 ${fmt(S.coins)}</p>`, c => {
+  modal(`<button class="s-mclose" data-x aria-label="닫기">×</button><h3>딸기 카페 메뉴판</h3><p class="sqnote">게임 속 음료예요. 젬으로 주문하면 아바타가 들고 다녀요.</p><div class="sqmenu">${SQ_DRINKS.map(d => `<button data-dr="${d.id}"><span>${sqCupIcon(d.c)}</span><b>${d.name}</b><em><i class="s-mi16">${IC.gem}</i>${fmt(d.price)}</em></button>`).join('')}</div><p class="sqnote">내 젬 ${fmt(S.gems || 0)}</p>`, c => {
     c.querySelector('[data-x]').onclick = closeModal;
     c.querySelectorAll('[data-dr]').forEach(b => b.onclick = () => {
       const d = SQ_DRINKS.find(x => x.id === b.dataset.dr);
-      if ((S.coins || 0) < d.price) { toast(`캐시가 ${d.price} 필요해요`); return; }
-      S.coins -= d.price; saveSoc(); typeof hud === 'function' && hud(); closeModal();
+      if ((S.gems || 0) < d.price) { toast(`젬이 ${fmt(d.price)}개 필요해요`); return; }
+      S.gems -= d.price; saveSoc(); typeof hud === 'function' && hud(); closeModal();
       const st = SQ; if (!st) return;
       const ba = st.walkers.find(w => w.name.includes('라라')) || st.walkers[1];
       sqSay(ba, `${d.name} 만들어 드릴게요!`);
@@ -8744,14 +8791,14 @@ function sqCafeMenu() {
 function sqFishShop() {
   const draw = c => {
     c.innerHTML = `<button class="s-mclose" data-x aria-label="닫기">×</button><h3>낚시 가게</h3><div class="sqshop">
-      <div class="sqsi"><span>${`<svg viewBox="-30 60 120 200" width="54" height="80">${NPC_HOLD.rod}</svg>`}</span><div><b>낚싯대</b><small>한 번 사면 계속 쓸 수 있어요</small></div>${S.sqRod ? '<em class="own">가지고 있어요</em>' : '<button data-buy="rod">캐시 500</button>'}</div>
-      <div class="sqsi"><span><svg viewBox="-20 -20 40 40" width="50" height="50"><path d="M-10,8 q-6,-14 4,-18 q12,-4 14,8 q2,10 -8,12" stroke="#c96a7a" stroke-width="6" fill="none" stroke-linecap="round"/></svg></span><div><b>물고기 미끼 10개</b><small>낚시 한 번에 1개를 써요 · 지금 ${S.sqBait || 0}개</small></div><button data-buy="bait">캐시 100</button></div>
-    </div><p class="sqnote">내 캐시 ${fmt(S.coins)}</p>`;
+      <div class="sqsi"><span>${`<svg viewBox="-30 60 120 200" width="54" height="80">${NPC_HOLD.rod}</svg>`}</span><div><b>낚싯대</b><small>한 번 사면 계속 쓸 수 있어요</small></div>${S.sqRod ? '<em class="own">가지고 있어요</em>' : `<button data-buy="rod"><i class="s-mi16">${IC.gem}</i>${fmt(5000)}</button>`}</div>
+      <div class="sqsi"><span><svg viewBox="-20 -20 40 40" width="50" height="50"><path d="M-10,8 q-6,-14 4,-18 q12,-4 14,8 q2,10 -8,12" stroke="#c96a7a" stroke-width="6" fill="none" stroke-linecap="round"/></svg></span><div><b>물고기 미끼 10개</b><small>낚시 한 번에 1개를 써요 · 지금 ${S.sqBait || 0}개</small></div><button data-buy="bait"><i class="s-mi16">${IC.gem}</i>${fmt(1000)}</button></div>
+    </div><p class="sqnote">내 젬 ${fmt(S.gems || 0)}</p>`;
     c.querySelector('[data-x]').onclick = closeModal;
     c.querySelectorAll('[data-buy]').forEach(b => b.onclick = () => {
-      const k = b.dataset.buy, cost = k === 'rod' ? 500 : 100;
-      if ((S.coins || 0) < cost) { toast(`캐시가 ${cost} 필요해요`); return; }
-      S.coins -= cost; if (k === 'rod') S.sqRod = true; else S.sqBait = (S.sqBait || 0) + 10;
+      const k = b.dataset.buy, cost = k === 'rod' ? 5000 : 1000; // 젬
+      if ((S.gems || 0) < cost) { toast(`젬이 ${fmt(cost)}개 필요해요`); return; }
+      S.gems -= cost; if (k === 'rod') S.sqRod = true; else S.sqBait = (S.sqBait || 0) + 10;
       saveSoc(); typeof hud === 'function' && hud(); toast(k === 'rod' ? '낚싯대를 샀어요!' : '미끼 10개를 샀어요!'); draw(c);
     });
   };
@@ -8894,7 +8941,7 @@ function sqComeBack(awayMs, a, live) {
 document.addEventListener('visibilitychange', () => {
   const st = SQ; if (!st || !st.alive) return;
   if (document.visibilityState === 'hidden') { st.awayAt = Date.now(); sqRemember(st.a); }
-  else if (st.awayAt) { const ms = Date.now() - st.awayAt; st.awayAt = 0; st.last = performance.now() + 1e9; sqComeBack(ms, st.a, true); }
+  else if (st.awayAt) { const ms = Date.now() - st.awayAt; st.awayAt = 0; st.last = performance.now() + 1e9; sqComeBack(ms, st.a); } // 다른 앱에 갔다 오면 예전처럼 스퀘어 이동 화면
 });
 // 앱을 완전히 껐다 켰을 때: 가든을 열면서 확인
 function sqBootCheck() {
@@ -11274,7 +11321,7 @@ async function netSearch(tab, q) {
 
 // ---------- 내 프로필 · 게임 저장 올리기 ----------
 const netPub = () => ({ id: NET.uid, name: (S.name || '').slice(0, 40), code: (S.prof && S.prof.code) || null, status: ((S.prof && S.prof.status) || '').slice(0, 120), look: S.my || null,
-  ppic: S.ppic ? { bg: S.ppic.bg, look: S.ppic.look } : null, room: S.room ? { wall: S.room.wall, floor: S.room.floor, items: S.room.items || [], pets: S.room.pets || [] } : null, extra: { planet: S.planet || null, atl: typeof atlLv === 'function' ? atlLv() : 1, foot: S.foot || 0 } });
+  ppic: S.ppic ? { bg: S.ppic.bg, look: S.ppic.look } : null, room: S.room ? { wall: S.room.wall, floor: S.room.floor, items: S.room.items || [], pets: S.room.pets || [] } : null, extra: { planet: S.planet || null, atl: typeof atlLv === 'function' ? atlLv() : 1, foot: (S.diary && S.diary.total) || 0 } });
 async function netSync() {
   if (!netOn() || !S.my || window.__noSave) return;
   const p = netPub(), js = JSON.stringify(p);
