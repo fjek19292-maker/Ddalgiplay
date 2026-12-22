@@ -371,9 +371,17 @@ button{font-family:'Jua',sans-serif;border:0;cursor:pointer;color:inherit;backgr
 #gcv{position:absolute;inset:0;width:100%;height:100%;background:#4d4c4f;pointer-events:none}
 .cloud{position:absolute;opacity:.85;animation:drift 40s linear infinite}
 @keyframes drift{from{transform:translateX(-30vw)}to{transform:translateX(130vw)}}
-#gvBar{position:absolute;left:0;right:0;top:calc(98px + env(safe-area-inset-top));display:flex;flex-direction:column;align-items:center;gap:6px;z-index:11;pointer-events:none}
-#gvBar .gv-name{background:rgba(50,50,70,.82);color:#fff;font-size:18px;font-weight:400;padding:7px 20px;border-radius:20px;max-width:80%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#gvBar .gv-home{pointer-events:auto;position:absolute;left:10px;top:0;display:flex;align-items:center;gap:2px;border:0;border-radius:16px;padding:7px 12px 7px 6px;background:#fff;color:#3a3a50;font-size:15px;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+#gvBar{position:absolute;left:0;right:0;top:0;pointer-events:none;z-index:11}
+body.gvisit #hProf{visibility:hidden}
+#gvBar .gv-side{position:absolute;left:10px;top:calc(10px + env(safe-area-inset-top));display:flex;flex-direction:column;align-items:center;gap:26px;pointer-events:auto}
+#gvBar .gv-prof{position:relative;width:70px;height:70px;border:0;border-radius:20px;background:linear-gradient(#ffb36b,#ff8a3d);padding:4px;box-shadow:0 3px 0 #d0631d}
+#gvBar .gv-prof .face{width:100%;height:100%;border-radius:16px;background:#ffd1e0;overflow:hidden;display:flex;justify-content:center;align-items:flex-start}
+#gvBar .gv-prof .face svg{width:100%;height:100%}
+#gvBar .gv-ft{position:absolute;left:50%;bottom:-13px;transform:translateX(-50%);display:flex;align-items:center;gap:3px;background:#ff7b3a;color:#fff;font:15px Jua;padding:2px 10px;border-radius:12px;border:2px solid #ffd0a6;white-space:nowrap}
+#gvBar .gv-ft svg{width:15px;height:15px}#gvBar .gv-ft svg *{fill:#fff}#gvBar .gv-ft b{font-weight:400}
+#gvBar .gv-home{border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;filter:drop-shadow(0 2px 2px rgba(0,0,0,.2))}#gvBar .gv-home svg{width:66px;height:62px}
+#gvBar .gv-home span{margin-top:-10px;background:linear-gradient(#ffd25a,#f5a623);color:#fff;font-size:15px;padding:3px 12px;border-radius:8px;-webkit-text-stroke:.4px #b06a00;text-shadow:0 1px 0 #b06a00;box-shadow:0 2px 0 #c47a10}
+#gvBar .gv-name{position:absolute;left:50%;transform:translateX(-50%);top:calc(98px + env(safe-area-inset-top));background:rgba(50,50,70,.82);color:#fff;font-size:18px;font-weight:400;padding:7px 20px;border-radius:20px;max-width:56%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #garden.gvfade{transition:opacity .3s;opacity:0}
 .hud{position:absolute;left:0;right:0;top:calc(10px + env(safe-area-inset-top));display:flex;align-items:flex-start;gap:8px;padding:0 10px;z-index:10}
 .prof{position:relative;width:70px;height:70px;border-radius:20px;background:linear-gradient(#ffb36b,#ff8a3d);padding:4px;box-shadow:0 3px 0 #d0631d}
@@ -4288,6 +4296,7 @@ function gHit(gx, gy, wx, wy) {
   const inR = r => wx >= r[0] && wx <= r[0] + r[2] && wy >= r[1] && wy <= r[1] + r[3];
   const [mx, my] = iso(me.gx, me.gy);
   if (inR([mx - AW / 2 + AW * .22, my - FOOT + AH * .08, AW * .56, FOOT * .9])) return { me: true };
+  if (FOL && GVIS) { const [fx, fy] = iso(FOL.gx, FOL.gy); if (inR([fx - AW / 2 + AW * .22, fy - FOOT + AH * .08, AW * .56, FOOT * .9])) return { fol: true }; } // 놀러 간 가든의 주인 AI
   const ps = G.props.filter(p => p.act).sort((p, q) => q.d - p.d);
   for (const p of ps) if (p.d > me.gx + me.gy && inR(p.hit)) return { act: p.act };
   for (const n of G.npcs) if (inR(n.hit)) return { npc: n.id };
@@ -4326,7 +4335,7 @@ function gRender(now) {
   if (G.bgKey === bgKey) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(G.bgc, 0, 0); ctx.setTransform(sc, 0, 0, sc, ox - v[0] * sc, oy - v[1] * sc); }
   else { img(G.base[0]); G.base[0] && gTexts(ctx, G.base[0].texts); G.npcs.forEach(n => { img(n); gTexts(ctx, n.texts); }); img(G.base[1]); G.base[1] && gTexts(ctx, G.base[1].texts); }
   if (G.readyAt === now) { cv.style.visibility = ''; const st = $('gstatic'); st && requestAnimationFrame(() => st.remove()); }
-  folStep(Math.min(.05, (now - (G.folT || now)) / 1000)); G.folT = now;
+  folStep(Math.min(.05, (now - (G.folT || now)) / 1000)); G.folT = now; G.gvT = t;
   const md = me.gx + me.gy, items = G.props.map(p => ({ d: p.d, p })); items.push({ d: md, me: true }); if (FOL && GVIS) items.push({ d: FOL.gx + FOL.gy, fol: true }); items.sort((a, b) => a.d - b.d);
   for (const it of items) {
     if (it.p) {
@@ -4355,6 +4364,7 @@ function gRender(now) {
     ctx.restore();
     gTexts(ctx, [{ x, y: y - FOOT + FOOT + 22, t: S.name, fs: 17, fill: '#fff', stroke: OL, sw: 3.5, anchor: 'middle' }]);
   }
+  gvFootBubble(ctx, t); // 놀러 간 가든: 발자국 판 위 말풍선
 }
 function buildGarden() {
   if (!S.my) return;
@@ -4441,14 +4451,15 @@ const endPtr = e => {
     const npc = h.npc ? { dataset: { npc: h.npc } } : null, act = h.act ? { dataset: { act: h.act } } : null;
     // 같은 터치의 click이 새로 열린 창의 버튼까지 누르지 않게, 창은 터치가 끝난 뒤에 연다
     const meHit = h.me;
-    if (meHit && !busy && !me.walking) setTimeout(() => nav('mycard'), 120); // 내 아바타를 누르면 내 정보 카드
+    if (h.fol) setTimeout(gvProfile, 120); // 주인 AI를 누르면 그 사람 프로필
+    else if (GVIS && act && (act.dataset.act === 'mail' || act.dataset.act === 'atelier')) toast(`${GVIS.name}님의 ${act.dataset.act === 'mail' ? '우체통' : '아뜰리에'}이에요. 내 가든에서 써 주세요.`, 2000);
+    else if (meHit && !busy && !me.walking) setTimeout(() => nav('mycard'), 120); // 내 아바타를 누르면 내 정보 카드
     else if (npc) { const id = npc.dataset.npc; setTimeout(() => npcQuest(id), 120); }
     else if (act && act.dataset.act === 'mail') setTimeout(() => nav('mail'), 120); // 우체통
     else if (act && act.dataset.act === 'square') setTimeout(() => nav('square'), 120); // 노란 보석 → 스퀘어
     else if (act && act.dataset.act === 'fam') setTimeout(() => nav(S.fam ? 'famload' : 'fam'), 120); // 별 모빌 → 팸 (팸이 있으면 로딩 → 팸 룸)
     else if (act && act.dataset.act === 'portal') { if (!busy) walkGrid(9.8, 13.0, () => setTimeout(gvGo, 80)); } // 무지개 포털 → 다른 사람의 가든
     else if (act && act.dataset.act === 'house') { if (!busy) walkGrid(5.55, 7.3, () => setTimeout(() => GVIS ? nav('visitroom', GVIS.v) : nav('myroom'), 80)); } // 집 문 → 룸 (남의 가든이면 그 사람의 룸)
-    else if (GVIS && act && (act.dataset.act === 'mail' || act.dataset.act === 'atelier')) toast(`${GVIS.name}님의 ${act.dataset.act === 'mail' ? '우체통' : '아뜰리에'}이에요. 내 가든에서 써 주세요.`, 2000);
     else if (act && act.dataset.act === 'foot') stampFoot(); // 발자국 찍기
     else if (act) act.dataset.act === 'atelier' ? setTimeout(openAtelier, 120) : doAction(act.dataset.act, gx, gy);
     else if (inPoly(gx, gy, POND)) doAction('pond', gx, gy);
@@ -4650,7 +4661,7 @@ function stampFoot() {
     me.dir = faceTo(12.4, 10.0); placeMe(); bumpMe();
     const [x, y] = iso(12.4, 10.0);
     fx(`<g transform="translate(${x},${y - 4}) scale(1,.5)"><g class="popup">${FOOT_ART}</g></g><g transform="translate(${x},${y - 60})"><g class="popup"><text text-anchor="middle" font-family="Jua" font-size="22" fill="#fff" stroke="${OL}" stroke-width="4" paint-order="stroke">발자국 +1</text></g></g>`, 1800);
-    const host = GVIS; S.footTo[key] = today; Object.keys(S.footTo).forEach(k => { if (S.footTo[k] !== today) delete S.footTo[k]; }); save(); window.addVipStars && window.addVipStars(1);
+    const host = GVIS; S.footTo[key] = today; if (host) { host.popT = performance.now(); if (host.p && host.p.net) host.feet = (host.feet || 0) + 1; else { S.footN = S.footN || {}; S.footN[key] = (S.footN[key] || 0) + 1; } const fe = $('gvFeet'); if (fe) fe.textContent = fmt(gvFootN()); } Object.keys(S.footTo).forEach(k => { if (S.footTo[k] !== today) delete S.footTo[k]; }); save(); window.addVipStars && window.addVipStars(1);
     if (host && host.p && host.p.net && typeof netVisit === 'function') netVisit(host.p); // 그 사람 프로필의 발자국 +1 (서버)
     toast(`${host ? host.name : ''}님의 가든에 발자국을 꾹! 찍었어요`, 2200);
     busy = false;
@@ -4665,41 +4676,69 @@ async function gvPick() {
   if (typeof netOn === 'function' && netOn()) {
     try { const r = await sbProfiles('order=updated_at.desc&limit=40'); (r || []).map(netPlayer).filter(p => p && p.uid !== NET.uid && !(S.blocked || []).includes(p.id) && (!GVIS || GVIS.key !== p.id)).forEach(p => pool.push(p)); } catch (e) { }
   }
-  if (pool.length) { const p = pool[Math.floor(Math.random() * pool.length)], v = Object.assign(rmVisitOf(p), { follow: true }); return { name: p.name, key: p.id, p, v, look: p.look }; }
+  if (pool.length) { const p = pool[Math.floor(Math.random() * pool.length)], v = Object.assign(rmVisitOf(p), { follow: true, pid: p.id }); return { name: p.name, key: p.id, p, v, look: p.look }; }
   const v = Object.assign(rmRandom(), { follow: true }); v.look = sqHuman(v.seed * 7 + 3); return { name: v.name, key: 'o' + v.seed, v, look: v.look }; // follow: 룸에서도 주인 AI가 따라다님 // 서버에 아무도 없으면 공식 아바타의 가든
 }
+// 놀러 간 가든: 왼쪽 위에 내 프로필 대신 그 사람 프로필(발자국 수) + 그 밑에 내 가든으로 바로 가는 집 아이콘
+const GV_HOME_IC = `<svg viewBox="0 0 64 60" width="58" height="54" aria-hidden="true"><path d="M8 28L32 8l24 20" fill="none" stroke="#c9402e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 27L32 12l18 15v20H14z" fill="#ffe9c4" stroke="#b77a3e" stroke-width="2"/><rect x="42" y="12" width="6" height="10" fill="#b77a3e"/><path d="M9 29L32 9l23 20" fill="none" stroke="#ef5a45" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="27" y="32" width="10" height="15" rx="2" fill="#c98a4a"/><circle cx="34.5" cy="40" r="1.2" fill="#7a4a1e"/></svg>`;
+function gvFootN() { return GVIS ? (GVIS.p && GVIS.p.net ? (GVIS.feet || 0) : ((S.footN || {})[GVIS.key] || 0)) : 0; }
 function gvSetBar() {
   let b = $('gvBar');
   if (!GVIS) { if (b) b.remove(); document.body.classList.remove('gvisit'); return; }
   if (!b) { b = document.createElement('div'); b.id = 'gvBar'; $('garden').appendChild(b); }
   document.body.classList.add('gvisit');
-  b.innerHTML = `<button class="gv-home jua" aria-label="뒤로" data-gvhome>${'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>'}내 가든</button><b class="gv-name jua">${esc(GVIS.name)}님의 가든</b>`;
+  b.innerHTML = `<div class="gv-side"><button class="gv-prof" data-gvprof aria-label="${esc(GVIS.name)}님의 프로필"><div class="face">${GVIS.look ? av(GVIS.look, { vb: GVIS.look.type === 'a' ? '-4 30 208 208' : '-6 -4 212 212' }) : ''}</div><span class="gv-ft">${IC.feet}<b id="gvFeet">${fmt(gvFootN())}</b></span></button>
+    <button class="gv-home" data-gvhome aria-label="내 가든으로">${GV_HOME_IC}<span class="jua">내 가든</span></button></div><b class="gv-name jua">${esc(GVIS.name)}님의 가든</b>`;
   b.querySelector('[data-gvhome]').onclick = gvHome;
+  b.querySelector('[data-gvprof]').onclick = gvProfile;
+  if (GVIS.p && GVIS.p.net && typeof netStats === 'function') { const h = GVIS; netStats(h.p).then(r => { if (r && GVIS === h) { h.feet = +r.visits || 0; const e = $('gvFeet'); if (e) e.textContent = fmt(h.feet); } }).catch(() => { }); }
 }
-// 가든 주인 AI: 말없이 나를 따라다님 (내가 지나간 길을 따라 걸어서 장애물을 피함)
+function gvProfile() { // 그 사람 프로필
+  if (!GVIS) return;
+  if (GVIS.p && PLX(GVIS.p.id)) nav('pcard', GVIS.p.id);
+  else toast(`${GVIS.name}님은 공식 아바타예요`, 1600);
+}
+// 발자국 판 위 말풍선 (오늘 아직 안 찍었으면 보임, 찍으면 톡 튀고 사라짐)
+function gvFootBubble(ctx, t) {
+  if (!GVIS) return; const today = new Date().toDateString(), done = (S.footTo || {})[GVIS.key] === today, pop = GVIS.popT ? (performance.now() - GVIS.popT) / 1000 : -1;
+  if (done && (pop < 0 || pop > .6)) return;
+  const p = G.props.find(x => x.act === 'foot'); if (!p) return;
+  const sc = pop >= 0 ? 1 + pop * .8 : 1, al = pop >= 0 ? Math.max(0, 1 - pop / .6) : 1;
+  const cx = p.hit[0] + p.hit[2] / 2, cy = p.hit[1] - 34 + Math.sin(t * 2.6) * 4;
+  ctx.save(); ctx.globalAlpha = al; ctx.translate(cx, cy); ctx.scale(sc, sc);
+  ctx.shadowColor = 'rgba(0,0,0,.18)'; ctx.shadowBlur = 8; ctx.shadowOffsetY = 2;
+  ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(0, 0, 30, 0, 6.283); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(-8, 26); ctx.lineTo(0, 38); ctx.lineTo(8, 26); ctx.closePath(); ctx.fill();
+  ctx.shadowColor = 'transparent';
+  const foot = (x, y, flip) => { ctx.save(); ctx.translate(x, y); if (flip) ctx.scale(-1, 1); ctx.rotate(-.12);
+    const gr = ctx.createLinearGradient(0, -12, 0, 12); gr.addColorStop(0, '#ffa23a'); gr.addColorStop(1, '#f36a12'); ctx.fillStyle = gr;
+    ctx.beginPath(); ctx.ellipse(0, -3, 6.2, 9, 0, 0, 6.283); ctx.fill(); ctx.beginPath(); ctx.ellipse(.6, 11, 4.6, 3.8, 0, 0, 6.283); ctx.fill(); ctx.restore(); };
+  foot(-8, -3, false); foot(8, -3, true);
+  ctx.restore();
+}
 let FOL = null;
-function folStart() { FOL = GVIS && GVIS.look ? { gx: me.gx + .9, gy: me.gy + .4, dir: 'f', walking: false, trail: [] } : null; if (FOL && blocked(FOL.gx, FOL.gy)) { FOL.gx = me.gx; FOL.gy = me.gy; } }
+// 평소엔 내 근처를 이리저리 걷거나 멈춰서 구경하고, 내가 멀어지면 그때 따라옴
+function folStart() { FOL = GVIS && GVIS.look ? { gx: me.gx + 1.2, gy: me.gy - 1.2, dir: 'f', walking: false, path: null, sp: 1.5, next: performance.now() + 1500 } : null; if (FOL && blocked(FOL.gx, FOL.gy)) { FOL.gx = me.gx + .9; FOL.gy = me.gy + .4; if (blocked(FOL.gx, FOL.gy)) { FOL.gx = me.gx; FOL.gy = me.gy; } } }
+function folGo(tx, ty, sp) { const p = findPath(FOL.gx, FOL.gy, tx, ty); if (p && p.length) { FOL.path = p; FOL.sp = sp; return true; } return false; }
 function folStep(dt) {
-  if (!FOL) return; const T = FOL.trail, last = T[T.length - 1];
-  if (!last || Math.hypot(last[0] - me.gx, last[1] - me.gy) > .15) T.push([me.gx, me.gy]);
-  const dMe = Math.hypot(me.gx - FOL.gx, me.gy - FOL.gy);
-  if (FOL.side) { // 멈춘 뒤 내 옆으로 살짝 비켜 섬 (나를 가리지 않게)
-    const [sx0, sy0] = FOL.side, dx = sx0 - FOL.gx, dy = sy0 - FOL.gy, d = Math.hypot(dx, dy), sp = 2.4 * dt;
-    if (dMe > 2.6 || me.walking) FOL.side = null; // 내가 다시 움직이면 따라가기로
-    else if (d <= sp) { FOL.gx = sx0; FOL.gy = sy0; FOL.side = null; FOL.walking = false; FOL.dir = 'f'; T.length = 0; return; }
-    else { FOL.gx += dx / d * sp; FOL.gy += dy / d * sp; const sx = dx - dy, sy = (dx + dy) * .5; FOL.dir = Math.abs(sx) > Math.abs(sy) ? (sx > 0 ? 'r' : 'l') : sy < 0 ? 'b' : 'f'; FOL.walking = true; return; }
+  if (!FOL) return; const now = performance.now(), dMe = Math.hypot(me.gx - FOL.gx, me.gy - FOL.gy);
+  if (dMe > 4.2 && (!FOL.path || FOL.sp < 3 || now > (FOL.re || 0))) { // 멀어졌으면 따라감 (가끔 길을 다시 찾음)
+    FOL.re = now + 700; const a = Math.atan2(FOL.gy - me.gy, FOL.gx - me.gx);
+    for (const k of [0, .7, -.7, 1.4, -1.4, 3.1]) { const tx = me.gx + Math.cos(a + k) * 1.8, ty = me.gy + Math.sin(a + k) * 1.8; if (!blocked(tx, ty) && folGo(tx, ty, dMe > 7 ? 4.4 : 3.4)) break; }
+    FOL.next = now + 1800 + Math.random() * 1500;
+  } else if (!FOL.path && now > FOL.next) { // 혼자 할 일: 멈춰서 두리번거리거나 근처를 걸어 다님
+    FOL.next = now + 2500 + Math.random() * 3500;
+    if (Math.random() < .38) FOL.dir = ['f', 'l', 'r', 'f'][Math.floor(Math.random() * 4)];
+    else for (let k = 0; k < 10; k++) { const r = 1.8 + Math.random() * 1.6, a = Math.random() * 6.283, tx = me.gx + Math.cos(a) * r, ty = me.gy + Math.sin(a) * r;
+      if (tx > .5 && ty > .5 && !blocked(tx, ty) && folGo(tx, ty, 1.4)) break; }
   }
-  if (dMe < 1.9 || !T.length) {
-    if (FOL.walking && !me.walking) { // 막 멈췄으면 내 오른쪽이나 왼쪽 빈자리 (화면에서 옆)
-      const c = [[me.gx + 1.25, me.gy - 1.25], [me.gx - 1.25, me.gy + 1.25]].sort((p, q) => Math.hypot(p[0] - FOL.gx, p[1] - FOL.gy) - Math.hypot(q[0] - FOL.gx, q[1] - FOL.gy)).find(p => !blocked(p[0], p[1]) && lineFree([FOL.gx, FOL.gy], p));
-      if (c) { FOL.side = c; return; }
-    }
-    FOL.walking = false; if (T.length > 40) T.splice(0, T.length - 40); return; }
-  let sp = (dMe > 3.5 ? 4.2 : 3.0) * dt; // 멀어지면 조금 빨리
-  while (sp > 0 && T.length) { const t = T[0], dx = t[0] - FOL.gx, dy = t[1] - FOL.gy, d = Math.hypot(dx, dy);
-    if (d <= sp) { FOL.gx = t[0]; FOL.gy = t[1]; T.shift(); sp -= d; continue; }
-    FOL.gx += dx / d * sp; FOL.gy += dy / d * sp; const [sx, sy] = [(dx - dy), (dx + dy) * .5]; FOL.dir = sy < -Math.abs(sx) * .3 ? 'b' : Math.abs(sx) > Math.abs(sy) * 1.2 ? (sx > 0 ? 'r' : 'l') : 'f'; sp = 0; }
-  FOL.walking = true;
+  if (!FOL.path) { FOL.walking = false; return; }
+  let sp = FOL.sp * dt;
+  while (sp > 0 && FOL.path.length) { const t = FOL.path[0], dx = t[0] - FOL.gx, dy = t[1] - FOL.gy, d = Math.hypot(dx, dy);
+    if (d > .01) { const sx = dx - dy, sy = (dx + dy) * .5; FOL.dir = sy < -Math.abs(sx) * .3 ? 'b' : Math.abs(sx) > Math.abs(sy) * 1.2 ? (sx > 0 ? 'r' : 'l') : 'f'; }
+    if (d <= sp) { FOL.gx = t[0]; FOL.gy = t[1]; FOL.path.shift(); sp -= d; continue; }
+    FOL.gx += dx / d * sp; FOL.gy += dy / d * sp; sp = 0; }
+  if (!FOL.path.length) { FOL.path = null; FOL.walking = false; if (FOL.dir === 'b') FOL.dir = 'f'; } else FOL.walking = true;
 }
 function folPose(dir, walking, f) {
   const L = GVIS.look, d = dir === 'r' ? 'l' : dir, key = `fol|${GVIS.key}|${d}|${walking ? 1 : 0}|${f}`; G.fol = G.fol || {};
@@ -4726,8 +4765,8 @@ function gvHome() {
   if (!GVIS) return; const sc = $('garden'); sc.classList.add('gvfade');
   setTimeout(() => { GVIS = null; FOL = null; gvSetBar(); gvArrive(); sc.classList.remove('gvfade'); toast('내 가든으로 돌아왔어요', 1400); }, 300);
 }
-window.folTest = () => FOL && { gx: +FOL.gx.toFixed(2), gy: +FOL.gy.toFixed(2), walking: FOL.walking, me: [+me.gx.toFixed(2), +me.gy.toFixed(2)] };
-window.gdvTest = { door: () => GVIS ? nav('visitroom', GVIS.v) : nav('myroom'), go: gvGo, home: gvHome, cur: () => GVIS && { name: GVIS.name, key: GVIS.key, net: !!(GVIS.p && GVIS.p.net) }, foot: () => S.footTo || {} }; // 테스트용
+window.folTest = () => FOL && { scr: (() => { const [x, y] = iso(FOL.gx, FOL.gy), r = $('gsvg').getBoundingClientRect(); return [r.left + (x - VB[0]) / VB[2] * r.width, r.top + (y - FOOT * .5 - VB[1]) / VB[3] * r.height]; })(), gx: +FOL.gx.toFixed(2), gy: +FOL.gy.toFixed(2), walking: FOL.walking, path: FOL.path && FOL.path.length, next: Math.round(FOL.next - performance.now()), cur, sq: document.body.classList.contains('sqopen'), son: $('soc').classList.contains('on'), hid: document.hidden, fp: (() => { try { const p = findPath(FOL.gx, FOL.gy, me.gx + 2, me.gy); return p ? p.length : null; } catch (e) { return e.message; } })(), blk: blocked(FOL.gx, FOL.gy), me: [+me.gx.toFixed(2), +me.gy.toFixed(2)] };
+window.gdvTest = { lookFoot: () => { const p = G.props.find(x => x.act === 'foot'); setVB(vbFor(p.hit[0] + p.hit[2] / 2, p.hit[1], VB[2])); }, door: () => GVIS ? nav('visitroom', GVIS.v) : nav('myroom'), go: gvGo, home: gvHome, cur: () => GVIS && { name: GVIS.name, key: GVIS.key, net: !!(GVIS.p && GVIS.p.net) }, foot: () => S.footTo || {} }; // 테스트용
 
 // NPC 대화
 function talk(npc, lines) {
@@ -5766,7 +5805,7 @@ PAGES.delav = {
 };
 PAGES.notice = { html: () => `${head('공지사항')}<div class="s-body s-white s-notice">${typeof NEWS !== 'undefined' && NEWS.length ? NEWS.map(([t, d]) => `<div class="s-nitem"><b>${esc(t)}</b><p>${esc(d)}</p></div>`).join('') : '<div class="s-empty"><p>새 공지사항이 없어요.</p></div>'}</div>` };
 PAGES.about = { html: () => `${head('딸기 Play 정보')}<div class="s-body s-white s-doc s-about"><div class="s-logo">${av(S.mascot || MASCOT, { pose: 'wave', expr: 'happy' })}</div><b class="jua">딸기 Play</b><p>버전 ${APP_VER}</p></div>` };
-const APP_VER = '0.50.1';
+const APP_VER = '0.50.2';
 function storageInfo() {
   const raw = (() => { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } })();
   const dPh = S.diary.posts.filter(p => p.img), cPh = Object.values(S.chats).flat().filter(m => m.i), prof = (S.prof.photos || []).filter(Boolean);
@@ -8610,7 +8649,8 @@ function sqStart(el, a) {
       if (st.deco) { const [gx, gy] = toGrid(e.clientX, e.clientY); st.deco(h, gx, gy); } // 룸 꾸미기 중: 누른 가구를 고르거나 옮김
       else if (h && h.act) { const f = st.M.acts[h.act]; if (f) setTimeout(f, 120); }
       else if (h && h.who && h.who.net) sqProfile(h.who.id); // 진짜 유저를 누르면 작은 프로필 창
-      else if (h && h.who) sqSay(h.who, h.who.lines[Math.floor(Math.random() * h.who.lines.length)]);
+      else if (h && h.who && h.who.follow) { if (h.who.pid && PLX(h.who.pid)) setTimeout(() => nav('pcard', h.who.pid), 120); else toast(`${h.who.name}님은 공식 아바타예요`, 1600); } // 따라다니는 주인 AI → 그 사람 프로필
+      else if (h && h.who && h.who.lines && h.who.lines.length) sqSay(h.who, h.who.lines[Math.floor(Math.random() * h.who.lines.length)]);
       else { const [gx, gy] = toGrid(e.clientX, e.clientY); sqWalk(st.me, gx, gy); }
     }
     if (ptrs.size === 1 && gest) { const [p] = [...ptrs.values()]; gest = { tap: false, pinch: false, last: p, x: p[0], y: p[1] }; }
@@ -8779,17 +8819,20 @@ function sqWalk(w, tx, ty, onArrive) {
   w.path = p; w.onArrive = onArrive || null;
   if (w.me) netSqMove(SQ, p[p.length - 1][0], p[p.length - 1][1]); // 내가 가는 곳을 같은 방 유저에게 알림
 }
-// 따라다니는 AI: 나와 멀어지면 내 옆까지 걸어옴 (말풍선 없음)
+// 따라다니는 AI: 평소엔 근처를 돌아다니거나 멈춰 있다가, 나와 멀어지면 따라옴 (말풍선 없음)
 function sqFollow(st, w, now) {
-  const m = st.me; if (!m || (w.nextF || 0) > now) return; w.nextF = now + 450;
-  const d = Math.hypot(m.gx - w.gx, m.gy - w.gy); if (d < 1.5) return;
-  const N0 = st.M.N || 16, ang = Math.atan2(w.gy - m.gy, w.gx - m.gx); // 내 뒤쪽(지금 AI가 있는 쪽)으로 한 칸 떨어진 곳
-  for (const k of [0, .6, -.6, 1.2, -1.2, 2.4]) { const tx = m.gx + Math.cos(ang + k) * 1.1, ty = m.gy + Math.sin(ang + k) * 1.1;
-    if (tx > .3 && ty > .3 && tx < N0 - .3 && ty < N0 - .3 && !st.M.block(Math.floor(tx), Math.floor(ty))) { const p = sqPath(st.M, w.gx, w.gy, tx, ty); if (p) { w.path = p; w.onArrive = null; return; } } }
+  const m = st.me; if (!m || (w.nextF || 0) > now) return; w.nextF = now + 500;
+  const N0 = st.M.N || 16, d = Math.hypot(m.gx - w.gx, m.gy - w.gy), ok = (x, y) => x > .3 && y > .3 && x < N0 - .3 && y < N0 - .3 && !st.M.block(Math.floor(x), Math.floor(y));
+  const go = (tx, ty, fast) => { if (!ok(tx, ty)) return false; const p = sqPath(st.M, w.gx, w.gy, tx, ty); if (!p) return false; w.path = p; w.onArrive = null; w.fast = fast; return true; };
+  if (d > 4) { if (w.path && w.fast) return; const a = Math.atan2(w.gy - m.gy, w.gx - m.gx); for (const k of [0, .7, -.7, 1.4, -1.4, 3.1]) if (go(m.gx + Math.cos(a + k) * 1.7, m.gy + Math.sin(a + k) * 1.7, true)) break; w.idleT = now + 1500 + Math.random() * 1500; return; }
+  if (w.path || now < (w.idleT || 0)) return;
+  w.idleT = now + 2500 + Math.random() * 3500; // 혼자 할 일: 두리번거리거나 근처를 걸어 다님
+  if (Math.random() < .4) { w.dir = ['f', 'l', 'r', 'f'][Math.floor(Math.random() * 4)]; return; }
+  for (let k = 0; k < 10; k++) { const r = 1.6 + Math.random() * 1.6, a = Math.random() * 6.283; if (go(m.gx + Math.cos(a) * r, m.gy + Math.sin(a) * r, false)) break; }
 }
 function sqStep(w, dt) {
   if (!w.path) return;
-  const t = w.path[0], dx = t[0] - w.gx, dy = t[1] - w.gy, d = Math.hypot(dx, dy), sp = (w.me ? 3.4 : w.follow ? 3.1 : 1.6) * dt / SQ_K;
+  const t = w.path[0], dx = t[0] - w.gx, dy = t[1] - w.gy, d = Math.hypot(dx, dy), sp = (w.me ? 3.4 : w.follow ? (w.fast ? 3.2 : 1.4) : 1.6) * dt / SQ_K;
   const sx = (dx - dy) * SQ_TW, sy = (dx + dy) * SQ_TH, nd = sy < -Math.abs(sx) * .3 ? 'b' : Math.abs(sx) > Math.abs(sy) * 1.2 ? (sx > 0 ? 'r' : 'l') : 'f'; // 위로 가면 뒷모습, 옆으로 가면 옆모습, 아래로 가면 앞모습
   if (d > .02) { if (!w.walking) { w.dir = nd; w.walking = true; w.pend = 0; } else if (nd !== w.dir) { w.pend = (w.pend || 0) + dt; if (w.pend > .14) { w.dir = nd; w.pend = 0; } } else w.pend = 0; }
   if (d <= sp) { w.gx = t[0]; w.gy = t[1]; w.path.shift(); if (!w.path.length) { w.path = null; w.walking = false; if (w.dir === 'b' && !w.onArrive) w.dir = 'f'; const f = w.onArrive; w.onArrive = null; if (w.me) { sqArrived(); SQ && SQ.netPos && SQ.netPos(); } f && f(); } }
@@ -9297,7 +9340,7 @@ function rmBuild(v, lay) {
   L.items.forEach(it => RM_FURN[it.id] && rmFurn(it, { objs, B, acts, seats, mine: !v, deco: !!lay }));
   if (!v || v.lay) (L.pets || []).forEach(pp => rmPetObj(pp, objs, B, !!lay)); // 공유받은 룸은 펫도 그대로
   // 방 주인 (공식 아바타)
-  const npcs = v && v.follow ? [{ name: v.name, look: v.look || sqHuman(v.seed * 7 + 3), official: !!v.official, gx: 7.5, gy: 4.5, lines: null, follow: true, fixed: true }] // 가든에서 놀러 온 룸: 주인 AI가 말없이 나를 따라다님
+  const npcs = v && v.follow ? [{ name: v.name, look: v.look || sqHuman(v.seed * 7 + 3), official: !!v.official, gx: 7.5, gy: 4.5, lines: null, follow: true, fixed: true, pid: v.pid }] // 가든에서 놀러 온 룸: 주인 AI가 말없이 나를 따라다님
     : v && !v.away ? [{ name: v.name, look: v.look || sqHuman(v.seed * 7 + 3), official: !!v.official, gx: 7.5, gy: 4.5, lines: RM_HI }] : [];
   return { N, home: true, bg: 'linear-gradient(#ffe9f0,#fff6ec)', base, objs, block: (x, y) => B.has(x + ',' + y), npcs, start: [6.5, 7.0], title: v ? `${v.name}${v.official ? '(공식)' : ''}의 룸` : `${S.name || '나'}${S.devOfficial ? '(공식)' : ''}의 룸`, acts, seats };
 }
@@ -10395,7 +10438,7 @@ function evStart() {
     nav('evpop', EV_Q[0]);
   }, 700);
 }
-window.evTest = { q: () => EV_Q && EV_Q.slice(), list: () => EVENTS.map(e => e.id), start: () => evStart() }; // 테스트용
+window.evTest = { clear: () => { if (EV_Q) EV_Q.length = 0; }, q: () => EV_Q && EV_Q.slice(), list: () => EVENTS.map(e => e.id), start: () => evStart() }; // 테스트용
 
 // ---------- 앱 업데이트 알림 (APK에서만) ----------
 // 깃허브(웹 버전 올리는 곳)에 올린 version.json 의 버전이 지금 앱보다 높으면 업데이트 창을 띄움.
