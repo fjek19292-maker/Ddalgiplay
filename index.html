@@ -1934,6 +1934,13 @@ body.sqopen #garden{visibility:hidden}
 .s-fambar.inv{background:#4a5070}.s-fambar.inv span{display:flex;flex-direction:column;align-items:flex-start;line-height:1.2}
 .s-fambar.inv small{color:#5fd8ff;font-size:16px;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .s-fambar.inv span b{max-width:none;overflow:visible}
+.s-mi{display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px 22px 40px}
+.s-miart svg{width:130px;height:120px}.s-mih{margin:10px 0 4px;font:24px Jua,sans-serif;color:#3a3a46;font-weight:400}
+.s-mitot{font:30px Jua,sans-serif;color:#3a3a46;font-weight:400}.s-misub{margin:6px 0 0;color:#9a9aa8;font-size:16px}.s-misub b{color:#555;font-weight:700}.s-misub i{font-style:normal;margin:0 10px}
+.s-mihr{width:100%;border:0;border-top:1px solid #ddd;margin:26px 0 24px}.s-midesc{margin:4px 0 22px;color:#9a9aa8;font-size:15px;line-height:1.6}
+.s-mibtn{width:86%;border:0;border-radius:26px;padding:14px 0;margin-top:10px;color:#fff;font-size:20px}
+.s-mibtn.f{background:#ff8a2a;box-shadow:0 3px 0 #e06a10}.s-mibtn.r{background:#f6605a;box-shadow:0 3px 0 #d8403a}
+.s-misub b{font-family:inherit}
 
 </style>
 </head>
@@ -5560,7 +5567,7 @@ function myItems() {
 const setRow = (label, right = '', key = '', chev = true) => `<button class="s-card s-set" ${key ? `data-s="${key}"` : 'disabled'}><span>${label}</span>${right ? `<em>${right}</em>` : ''}${chev && key ? ic('chev', 'chev') : ''}</button>`;
 PAGES.settings = {
   html: () => {
-    const items = myItems().reduce((a, b) => a + b.n, 0);
+    const items = myItemCount().all; // 패션 + 인테리어
     return `${head('설정')}<div class="s-body"><div class="s-gap"></div>
       ${setRow('프로필', '', 'profile')}<div class="s-gap"></div>
       ${setRow('내 젬', `<i class="s-mi16">${IC.gem}</i>${fmt(S.gems)}`, '', false)}
@@ -5600,8 +5607,24 @@ PAGES.settings = {
     nav(k);
   }),
 };
+// 내 아이템: 패션 · 인테리어 아이템 수 + 옷장 되팔기 · 인테리어 재활용으로 가기
+const myItemCount = () => { const f = ownedClothes().reduce((a, x) => a + (x.n || 1), 0), r = rdOwned().reduce((a, id) => a + rdN(id), 0); return { f, r, all: f + r }; };
+const MI_BAG = `<svg viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="110" rx="44" ry="6" fill="#000" opacity=".08"/><rect x="18" y="34" width="84" height="72" rx="14" fill="#27b45a"/><rect x="18" y="34" width="84" height="30" rx="14" fill="#36c96b"/>
+  <path d="M30 18h22l-6 16H36z" fill="#ffd54a" stroke="#c99a1e" stroke-width="2"/><rect x="40" y="34" width="2.5" height="16" fill="#8a6a3a"/>
+  <path d="M30 70c0-12 8-18 18-18h14c10 0 18 6 18 18v8H30z" fill="#ef4b4b"/><rect x="26" y="66" width="10" height="16" rx="5" fill="#d93a3a"/><rect x="74" y="66" width="10" height="16" rx="5" fill="#d93a3a"/>
+  <path d="M74 44l10-8 12 6-2 30H78z" fill="#fff" stroke="#f0b6c6" stroke-width="2"/><path d="M86 30c0-4 4-4 4-1" stroke="#a5773a" stroke-width="2" fill="none"/>
+  <path d="M18 80h84v12c0 8-6 14-14 14H32c-8 0-14-6-14-14z" fill="#21a04f"/><path d="M48 86c0 10 24 10 24 0" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`;
+const MI_FOLDER = `<svg viewBox="0 0 120 110" aria-hidden="true"><ellipse cx="60" cy="102" rx="44" ry="6" fill="#000" opacity=".08"/><path d="M14 22c0-4 3-7 7-7h24l8 8h46c4 0 7 3 7 7v6H14z" fill="#e0a95a"/><rect x="20" y="24" width="80" height="16" rx="3" fill="#fff"/>
+  <rect x="12" y="32" width="96" height="66" rx="10" fill="#f5c470" stroke="#d99a3e" stroke-width="2.5"/>
+  <path d="M46 60a14 14 0 0 1 24-8M74 66a14 14 0 0 1-24 8" stroke="#c98a3a" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M70 44v9h-9M50 82v-9h9" stroke="#c98a3a" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 PAGES.items = {
-  html: () => { const it = myItems(); return `${head('내 아이템')}<div class="s-body s-white">${it.length ? it.map(x => `<div class="s-card s-set"><span>${esc(x.name)}</span><em>${fmt(x.n)}개</em></div>`).join('') : '<div class="s-empty"><p>아직 모은 아이템이 없어요.<br>퀘스트로 재료를 모아 보세요.</p></div>'}</div>`; },
+  html: () => { const c = myItemCount(); return `${head('내 아이템')}<div class="s-body s-white s-mi">
+    <div class="s-miart">${MI_BAG}</div><h3 class="s-mih">총 아이템 수</h3><b class="s-mitot" id="miAll">${fmt(c.all)}</b>
+    <p class="s-misub">패션 아이템 <b id="miF">${fmt(c.f)}</b><i>·</i>인테리어 아이템 <b id="miR">${fmt(c.r)}</b></p>
+    <hr class="s-mihr"><div class="s-miart">${MI_FOLDER}</div><h3 class="s-mih">아이템 관리하기</h3>
+    <p class="s-midesc">필요 없는 패션 아이템과 인테리어 아이템을<br>젬으로 바꿀 수 있어요.</p>
+    <button class="s-mibtn f jua" data-mf>패션 아이템 되팔기</button><button class="s-mibtn r jua" data-mr>인테리어 아이템 재활용</button></div>`; },
+  bind: el => { el.querySelector('[data-mf]').onclick = () => nav('resell'); el.querySelector('[data-mr]').onclick = () => nav('rmresell'); },
 };
 PAGES.fmanage = {
   html: () => { const fr = S.friends.map(PL).filter(Boolean); return `${head('친구 관리')}<div class="s-body s-white"><div class="s-sec">친구 ${fr.length}</div>${fr.length ? fr.map(p => pRow(p, `<button class="s-del" data-del="${p.id}">삭제</button>`)).join('') : '<div class="s-empty sm"><p>친구가 없어요.</p></div>'}</div>`; },
@@ -5652,7 +5675,7 @@ PAGES.delav = {
 };
 PAGES.notice = { html: () => `${head('공지사항')}<div class="s-body s-white s-notice">${typeof NEWS !== 'undefined' && NEWS.length ? NEWS.map(([t, d]) => `<div class="s-nitem"><b>${esc(t)}</b><p>${esc(d)}</p></div>`).join('') : '<div class="s-empty"><p>새 공지사항이 없어요.</p></div>'}</div>` };
 PAGES.about = { html: () => `${head('딸기 Play 정보')}<div class="s-body s-white s-doc s-about"><div class="s-logo">${av(S.mascot || MASCOT, { pose: 'wave', expr: 'happy' })}</div><b class="jua">딸기 Play</b><p>버전 ${APP_VER}</p></div>` };
-const APP_VER = '0.49.4';
+const APP_VER = '0.49.5';
 function storageInfo() {
   const raw = (() => { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } })();
   const dPh = S.diary.posts.filter(p => p.img), cPh = Object.values(S.chats).flat().filter(m => m.i), prof = (S.prof.photos || []).filter(Boolean);
