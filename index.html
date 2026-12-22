@@ -5019,13 +5019,31 @@ function nav(key, arg) { NAV.push({ key, arg }); showPage(); }
 function navBack() { NAV.pop(); showPage(); }
 function navReplace(key, arg) { NAV.pop(); NAV.push({ key, arg }); showPage(); }
 function closeAll() { NAV.length = 0; showPage(); }
+// 스퀘어 · 팸 룸 위에 다른 창(퀘스트 · 출석 · 프로필 · 팸 메뉴 등)을 열어도 스퀘어는 뒤에 그대로 살아 있게 숨겨 둠
+// → 멀티 연결이 끊기지 않고, 창을 닫으면 그 자리로 바로 돌아옴
+const keepSq = t => !!t && (t.key === 'famroom' || (t.key === 'sqroom' && !!t.arg && !/^(myroom|visit)$/.test(t.arg.id)));
 function showPage() {
   const so = $('soc'), top = NAV[NAV.length - 1];
-  if (!top) { so.classList.remove('on'); so.innerHTML = ''; refreshMailBadge(); return; }
+  let K = so._kept;
+  if (K && (!top || !NAV.includes(K.entry))) { K.el.remove(); so._kept = K = null; } // 스퀘어에서 완전히 나감
+  if (!top) { so.classList.remove('on'); so.innerHTML = ''; so._cur = null; refreshMailBadge(); return; }
   soc(); so.classList.add('on');
   const P = PAGES[top.key];
-  so.innerHTML = `<div class="s-pg p-${top.key}">${P.html(top.arg)}</div>`;
-  const el = so.firstElementChild;
+  if (K && K.entry === top) { // 숨겨 둔 스퀘어로 돌아옴
+    so._kept = null;
+    if (!(P.stale && P.stale()) && document.contains(K.el.querySelector('#sqCv'))) {
+      [...so.children].forEach(c => c !== K.el && c.remove()); K.el.style.display = ''; so.style.background = K.bg; document.body.classList.add('sqopen'); so._cur = top; if (P.resume) P.resume(K.el);
+      if (typeof netWake === 'function') netWake(); return;
+    }
+    K.el.remove(); K = null;
+  }
+  const was = so._cur, first = so.firstElementChild;
+  if (!K && was && was !== top && keepSq(was) && !/^(sqroom|famroom|myroom|visitroom)$/.test(top.key) && NAV.includes(was) && first && first.querySelector('#sqCv')) { // 다른 룸으로 가면 예전처럼 나감
+    K = so._kept = { el: first, entry: was, bg: so.style.background }; first.style.display = 'none'; so.style.background = '';
+  }
+  [...so.children].forEach(c => { if (!K || c !== K.el) c.remove(); });
+  so.insertAdjacentHTML('beforeend', `<div class="s-pg p-${top.key}">${P.html(top.arg)}</div>`); so._cur = top;
+  const el = so.lastElementChild;
   el.querySelectorAll('[data-back]').forEach(b => b.onclick = navBack);
   P.bind && P.bind(el, top.arg);
 }
@@ -5488,10 +5506,11 @@ PAGES.mycard = {
   html: () => `<button class="s-mx dark" data-back aria-label="닫기">${ic('close')}</button>
     <div class="s-mcwrap"><div class="s-mcav"><div class="s-glow"></div>${av(S.my, { pose: 'stand', expr: 'normal', dir: 'f' })}</div>
     <b class="s-mcname">${myBadge()}${esc(S.name)}</b>${S.prof.status ? `<p class="s-mcst">${esc(S.prof.status)}</p>` : ''}
-    <div class="s-mcstat"><span title="받은 하트">${IC.heart}${fmt(S.hearts || 0)}</span><span title="친구">${ic('invite')}${S.friends.length}</span>${lvBadge(S.planet, atlLv())}<span title="발자국">${IC.feet}${fmt(S.foot || 0)}</span></div>
+    <div class="s-mcstat"><span title="받은 하트">${IC.heart}${fmt(S.hearts || 0)}</span><span title="친구">${ic('invite')}<b id="mcF">${S.friends.length}</b></span>${lvBadge(S.planet, atlLv())}<span title="발자국">${IC.feet}${fmt(S.foot || 0)}</span></div>
     <div class="s-mcbd">${IC.cake}아바타 생일 ${md(S.prof.birth)}</div></div>
     <nav class="s-mcbar">${[['garden', '마이 가든'], ['friends', '친구'], ['diary', '다이어리'], ['style', '스타일 매거진'], ['settings', '설정']].map(([k, n]) => `<button data-go="${k}" class="${k === 'garden' ? 'cur' : ''}">${IC['m_' + k]}<span>${n}</span></button>`).join('')}</nav>`,
-  bind: el => el.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { const k = b.dataset.go; if (k === 'garden') return closeAll(); nav(k, k === 'friends' ? 'all' : undefined); }),
+  bind: el => { el.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { const k = b.dataset.go; if (k === 'garden') return closeAll(); nav(k, k === 'friends' ? 'all' : undefined); });
+    if (netOn()) netPullFriends().then(() => { const e = el.querySelector('#mcF'); if (e) e.textContent = S.friends.length; }); }, // 친구 수를 서버에서 다시 받아 바로 바꿈
 };
 Object.assign(IC, {
   feet: '<svg viewBox="0 0 24 24"><ellipse cx="8" cy="9" rx="3.4" ry="5" fill="#8a94b8"/><ellipse cx="16" cy="13" rx="3.4" ry="5" fill="#b8c0dc"/><circle cx="8" cy="16.5" r="1.8" fill="#8a94b8"/><circle cx="16" cy="20.5" r="1.8" fill="#b8c0dc"/></svg>',
@@ -5619,7 +5638,7 @@ PAGES.delav = {
 };
 PAGES.notice = { html: () => `${head('공지사항')}<div class="s-body s-white s-notice">${typeof NEWS !== 'undefined' && NEWS.length ? NEWS.map(([t, d]) => `<div class="s-nitem"><b>${esc(t)}</b><p>${esc(d)}</p></div>`).join('') : '<div class="s-empty"><p>새 공지사항이 없어요.</p></div>'}</div>` };
 PAGES.about = { html: () => `${head('딸기 Play 정보')}<div class="s-body s-white s-doc s-about"><div class="s-logo">${av(S.mascot || MASCOT, { pose: 'wave', expr: 'happy' })}</div><b class="jua">딸기 Play</b><p>버전 ${APP_VER}</p></div>` };
-const APP_VER = '0.49.1';
+const APP_VER = '0.49.2';
 function storageInfo() {
   const raw = (() => { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } })();
   const dPh = S.diary.posts.filter(p => p.img), cPh = Object.values(S.chats).flat().filter(m => m.i), prof = (S.prof.photos || []).filter(Boolean);
@@ -6086,14 +6105,14 @@ PAGES.pcard = {
     return `<span class="s-onl ${on ? 'on' : ''}">${on ? '온라인' : '오프라인'}</span><button class="s-mx dark" data-back aria-label="닫기">${ic('close')}</button>
       <div class="s-mcwrap"><div class="s-mcav"><div class="s-glow"></div>${av(p.look, { pose: 'stand', expr: 'normal', dir: 'f' })}${blocked ? '' : `<button class="s-hbub" data-heart aria-label="하트 보내기">${IC.heart}</button>`}</div>
       <b class="s-mcname">${p.official ? `<i class="s-badge">${IC.shield}</i>` : ''}${esc(p.name)}</b>${fr && p.status ? `<p class="s-mcst">${esc(p.status)}</p>` : ''}
-      <div class="s-mcstat"><span title="받은 하트">${IC.heart}<b id="pcH">${fmt(st.hearts)}</b></span><span title="친구">${ic('invite')}${st.friends}</span>${lvBadge(pPlanet(p).planet, pPlanet(p).lv)}<span title="발자국">${IC.feet}${st.visits}</span></div>
+      <div class="s-mcstat"><span title="받은 하트">${IC.heart}<b id="pcH">${fmt(st.hearts)}</b></span><span title="친구">${ic('invite')}<b id="pcF">${fmt(st.friends)}</b></span>${lvBadge(pPlanet(p).planet, pPlanet(p).lv)}<span title="발자국">${IC.feet}<b id="pcV">${fmt(st.visits)}</b></span></div>
       <div class="s-chips">${fr ? `<button data-fav class="${fav ? 'on' : ''}">${fav ? IC.starOn : IC.star}즐겨찾기</button>` : ''}<button data-block class="${blocked ? 'on' : ''}">${IC.block}${blocked ? '차단 해제' : '차단'}</button>${p.net ? `<button data-report>${IC.report}신고</button>` : ''}${fr ? '' : '<button data-worn>착용 아이템</button>'}</div>
       <div class="s-mcbd">${IC.cake}아바타 생일 ${md(st.birth)}</div></div>
       <nav class="s-mcbar">${btns.map(([k, n]) => `<button data-b="${k}" class="${ready[k] && !blocked ? '' : 'cur'}">${IC['b_' + k]}<span>${n}</span></button>`).join('')}</nav>`;
   },
   bind: (el, id) => {
     const p = PLX(id); if (!p) return;
-    if (p.net && netOn() && !el.dataset.st) { el.dataset.st = 1; netStats(p.uid).then(r => { if (!r) return; const t = NAV.length && NAV[NAV.length - 1]; if (t && t.key === 'pcard' && t.arg === id && !document.querySelector('.modal.on')) { const e = document.querySelector('#pcH'); if (e) e.textContent = fmt(+r.hearts || 0); } }); }
+    if (p.net && netOn() && !el.dataset.st) { el.dataset.st = 1; netStats(p.uid).then(r => { if (!r) return; const t = NAV.length && NAV[NAV.length - 1]; if (t && t.key === 'pcard' && t.arg === id && !document.querySelector('.modal.on')) { [['#pcH', r.hearts], ['#pcF', r.friends], ['#pcV', r.visits]].forEach(([q, v]) => { const e = el.querySelector(q); if (e) e.textContent = fmt(+v || 0); }); } }); } // 서버 숫자가 오면 하트 · 친구 · 발자국 모두 바로 바꿈
     const h = el.querySelector('[data-heart]');
     if (h) h.onclick = () => {
       S.heartDay = S.heartDay || {};
@@ -8474,7 +8493,7 @@ function sqStart(el, a) {
     if (!document.contains(cv)) { if (!document.querySelector('#sqCv')) { document.body.classList.remove('sqopen'); $('soc').style.background = ''; if (!document.hidden) sqForget(); } st.alive = false; clearInterval(st.talkT); clearInterval(st.wanderT); netSqLeave(st); if (SQ === st) SQ = null; return; }
     // 화면이 3초 넘게 멈춰 있었으면(앱을 잠시 나갔다 옴) 돌아왔을 때 물어봄
     if (st.last > now) st.last = now; // 방금 돌아와서 이미 물어봤음
-    if (now - st.last > 3000 && !st.awayAt && !st.M.home && document.visibilityState !== 'hidden') { const ms = now - st.last; st.last = now; sqComeBack(ms, st.a); }
+    if (now - st.last > 3000 && !st.awayAt && !st.M.home && document.visibilityState !== 'hidden') { const ms = now - st.last; st.last = now; sqComeBack(ms, st.a, true); }
     const dt = Math.min(.05, (now - st.last) / 1000); st.last = now;
     st.walkers.forEach(w => sqStep(w, dt));
     // 걸어가면 화면이 나를 따라옴 (손으로 화면을 잡고 있을 땐 따라가지 않음)
@@ -8786,7 +8805,9 @@ function sqGo(a, replace) {
 function sqRemember(a) { S.lastSq = { id: a.id, room: a.room, t: Date.now() }; saveSoc(); }
 function sqForget() { if (S.lastSq) { delete S.lastSq; saveSoc(); } }
 // 잠시 나갔다 돌아왔을 때
-function sqComeBack(awayMs, a) {
+const SQ_AWAY_QUIET = 2 * 60 * 1000; // 이만큼 안에 돌아오면(캡처 · 알림 확인 등) 묻지 않고 그대로 이어서 놂
+function sqComeBack(awayMs, a, live) {
+  if (live && awayMs < SQ_AWAY_QUIET) { if (typeof netWake === 'function') netWake(); return; }
   if (awayMs >= SQ_AWAY_MAX) {
     sqForget(); sqGoScreen('lost');
     setTimeout(() => { closeAll(); sqGoClose(true); toast('스퀘어 연결이 끊겨서 가든으로 돌아왔어요', 2400); }, 1800);
@@ -8801,7 +8822,7 @@ function sqComeBack(awayMs, a) {
 document.addEventListener('visibilitychange', () => {
   const st = SQ; if (!st || !st.alive) return;
   if (document.visibilityState === 'hidden') { st.awayAt = Date.now(); sqRemember(st.a); }
-  else if (st.awayAt) { const ms = Date.now() - st.awayAt; st.awayAt = 0; st.last = performance.now() + 1e9; sqComeBack(ms, st.a); }
+  else if (st.awayAt) { const ms = Date.now() - st.awayAt; st.awayAt = 0; st.last = performance.now() + 1e9; sqComeBack(ms, st.a, true); }
 });
 // 앱을 완전히 껐다 켰을 때: 가든을 열면서 확인
 function sqBootCheck() {
@@ -10522,6 +10543,8 @@ const FR_HUD = () => `<div class="fr-hud">
   <div class="fr-log" id="frLogBox"><button class="fr-up" data-frlog aria-label="대화 기록 펼치기"><svg viewBox="0 0 24 12" width="34" height="17"><path d="M3 10 12 3l9 7" fill="none" stroke="#bbb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="fr-lines" id="frLines"></div><p id="frLog"></p></div>
 </div>`;
 PAGES.famroom = {
+  resume: el => frMenuClose(el), // 메뉴에서 다른 창을 열었다 돌아오면 메뉴는 닫힌 채로
+  stale: () => !SQ || !SQ.M || SQ.M.skin !== (S.fam && S.fam.skin || 'cozy'), // 숨겨 둔 사이 스킨이 바뀌었으면 새로 그림
   html: () => PAGES.sqroom.html({ id: 'famroom' }).replace(/<\/div>$/, FR_HUD() + '</div>'),
   bind: el => {
     if (netOn() && S.fam && S.fam.netId) { netFamJoinCh(); netFamPullMsgs(); }
