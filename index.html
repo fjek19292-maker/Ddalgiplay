@@ -5822,7 +5822,7 @@ PAGES.delav = {
 };
 PAGES.notice = { html: () => `${head('공지사항')}<div class="s-body s-white s-notice">${typeof NEWS !== 'undefined' && NEWS.length ? NEWS.map(([t, d]) => `<div class="s-nitem"><b>${esc(t)}</b><p>${esc(d)}</p></div>`).join('') : '<div class="s-empty"><p>새 공지사항이 없어요.</p></div>'}</div>` };
 PAGES.about = { html: () => `${head('딸기 Play 정보')}<div class="s-body s-white s-doc s-about"><div class="s-logo">${av(S.mascot || MASCOT, { pose: 'wave', expr: 'happy' })}</div><b class="jua">딸기 Play</b><p>버전 ${APP_VER}</p></div>` };
-const APP_VER = '0.51.1';
+const APP_VER = '0.51.2';
 function storageInfo() {
   const raw = (() => { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } })();
   const dPh = S.diary.posts.filter(p => p.img), cPh = Object.values(S.chats).flat().filter(m => m.i), prof = (S.prof.photos || []).filter(Boolean);
@@ -9103,13 +9103,15 @@ function sqComeBack(awayMs, a, live) {
 }
 // 앱이 백그라운드로 갔다가 돌아옴 (화면이 안 보이는 동안엔 그리기도 멈춤)
 document.addEventListener('visibilitychange', () => {
-  const st = SQ; if (!st || !st.alive) return;
+  const st = SQ; if (!st || !st.alive || st.M.home) return; // 룸(내 룸 · 남의 룸 · 팸 룸)은 스퀘어가 아니라서 묻지 않음
   if (document.visibilityState === 'hidden') { st.awayAt = Date.now(); sqRemember(st.a); }
   else if (st.awayAt) { const ms = Date.now() - st.awayAt; st.awayAt = 0; st.last = performance.now() + 1e9; sqComeBack(ms, st.a); } // 다른 앱에 갔다 오면 예전처럼 스퀘어 이동 화면
 });
 // 앱을 완전히 껐다 켰을 때: 가든을 열면서 확인
+const SQ_ROOM_IDS = /^(myroom|visit|famroom)$/;
 function sqBootCheck() {
   const L = S.lastSq; if (!L || !S.my) return;
+  if (SQ_ROOM_IDS.test(L.id)) { sqForget(); return; } // 예전 버전이 룸을 스퀘어로 잘못 기억해 둔 것은 지움
   const ms = Date.now() - (L.t || 0);
   sqComeBack(ms, { id: L.id, room: L.room });
 }
