@@ -6202,7 +6202,7 @@ PAGES.delav = {
 };
 PAGES.notice = { html: () => `${head('공지사항')}<div class="s-body s-white s-notice">${typeof NEWS !== 'undefined' && NEWS.length ? NEWS.map(([t, d]) => `<div class="s-nitem"><b>${esc(t)}</b><p>${esc(d)}</p></div>`).join('') : '<div class="s-empty"><p>새 공지사항이 없어요.</p></div>'}</div>` };
 PAGES.about = { html: () => `${head('딸기 Play 정보')}<div class="s-body s-white s-doc s-about"><div class="s-logo">${av(S.mascot || MASCOT, { pose: 'wave', expr: 'happy' })}</div><b class="jua">딸기 Play</b><p>버전 ${APP_VER}</p></div>` };
-const APP_VER = '0.60.1';
+const APP_VER = '0.61.0';
 function storageInfo() {
   const raw = (() => { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } })();
   const dPh = S.diary.posts.filter(p => p.img), cPh = Object.values(S.chats).flat().filter(m => m.i), prof = (S.prof.photos || []).filter(Boolean);
@@ -6301,8 +6301,8 @@ function sendMail(m) { mail().push(Object.assign({ id: 'm' + Date.now() + Math.f
 const mailTitle = m => m.kind === 'coins' ? `${fmt(m.n)} 캐시` : m.kind === 'gems' ? `${fmt(m.n)} 젬` : m.name;
 function receiveMail(m) {
   if (m.got) return;
-  if (m.kind === 'coins') S.coins = (S.coins || 0) + m.n;
-  if (m.kind === 'gems') S.gems = (S.gems || 0) + m.n;
+  if (m.kind === 'coins' && !m.paid) S.coins = (S.coins || 0) + m.n; // paid: 서버가 이미 지갑에 넣어 준 보상
+  if (m.kind === 'gems' && !m.paid) S.gems = (S.gems || 0) + m.n;
   if (m.kind === 'item') { S.items = S.items || []; S.items.push({ id: m.item, name: m.name, t: Date.now() }); wearInv(); const w = REWARD_WEAR[m.item]; if (w) addWear(w.id, w.rar); } // 옷이면 받는 즉시 옷장으로
   if (m.kind === 'makeup') addMk(m.item, m.rar || 'normal');
   if (m.kind === 'wear') { wearInv(); addWear(m.item, m.rar || 'normal'); }
@@ -7059,9 +7059,10 @@ function virtualPay(c) {
   modal(`<div class="s-vpay"><i>가상 결제</i><h3>${fmt(c.n)} ${CUNIT[c.kind]}</h3><b>₩${fmt(c.price)}</b><p>실제로 돈이 나가지 않는 테스트 결제예요.\n결제하면 VIP 별 ${fmt(stars)}개도 함께 받아요.</p></div>
     <div class="row"><button class="no">취소</button><button class="yes">결제하기</button></div>`, m => {
     m.querySelector('.no').onclick = closeModal;
-    m.querySelector('.yes').onclick = () => {
-      if (c.kind === 'cash') S.coins = (S.coins || 0) + c.n;
-      if (c.kind === 'gem') S.gems = (S.gems || 0) + c.n;
+    m.querySelector('.yes').onclick = async () => {
+      if (ecoOn()) { await ecoSync(); try { const r = await ecoRpc('eco_pay', { idx: CHARGE.indexOf(c) }); ecoApply(r.state); } catch (e) { closeModal(); return toast(ecoErr(e)); } } // 서버 지갑에 넣음 (+ 팸 포인트)
+      else { if (c.kind === 'cash') S.coins = (S.coins || 0) + c.n;
+      if (c.kind === 'gem') S.gems = (S.gems || 0) + c.n; }
       if (c.kind === 'heart') { hearts(); S.heart.extra = (S.heart.extra || 0) + c.n; }
       S.buys = S.buys || []; S.buys.push({ t: Date.now(), kind: c.kind, n: c.n, price: c.price, virtual: true });
       saveSoc(); closeModal(); if ($('mCoin')) hud();
@@ -7868,11 +7869,13 @@ PAGES.gbox = {
       const gem = g.cur === 'gem', have = gem ? (S.gems || 0) : (S.coins || 0), unit = gem ? '젬' : '캐시', ga = gem ? '이' : '가', ro = gem ? '으로' : '로';
       if (have < T.price) return modal(`<h3>${unit}${ga} 부족해요</h3><p>${fmt(T.price)} ${unit}${ga} 필요해요.<br>지금 가진 ${unit}: ${fmt(have)}</p><div class="row"><button class="no">닫기</button><button class="yes">충전소</button></div>`, c => { c.querySelector('.no').onclick = closeModal; c.querySelector('.yes').onclick = () => { closeModal(); nav('charge', gem ? 'gem' : 'cash'); }; });
       if (!(await ask(`${GC_TYPE[g.type]} 10회 뽑기`, `${fmt(T.price)} ${unit}${ro} '${esc(g.name)}'<br>${GC_TYPE[g.type]}를 10번 뽑을까요?<br><small>최소 ${gcStars(T.min)} 아이템 1개 보장</small>`, '뽑기', '아니요'))) return;
-      const picks = Array.from({ length: 10 }, () => gcPick(g));
-      if (!picks.some(x => GC_ITEMS[x].stars >= T.min)) { // 보장: 마지막 한 번은 ★3 이상 중에서 (확률 비율 그대로)
+      let picks;
+      if (ecoOn()) { await ecoSync(); let r; try { r = await ecoRpc('eco_draw', { gid: g.id, cnt: 10, use_tix: false }); } catch (e) { toast(ecoErr(e)); return showPage(); } picks = r.picks; ecoApply(r.state); } // 서버가 10번 뽑음 (보장 포함)
+      else picks = Array.from({ length: 10 }, () => gcPick(g));
+      if (!ecoOn() && !picks.some(x => GC_ITEMS[x].stars >= T.min)) { // 보장: 마지막 한 번은 ★3 이상 중에서 (확률 비율 그대로)
         const W = gcWeights(g).filter(w => GC_ITEMS[w.id].stars >= T.min), sum = W.reduce((a, w) => a + w.p, 0); let r = Math.random() * sum, pk = W[W.length - 1].id;
         for (const w of W) { r -= w.p; if (r < 0) { pk = w.id; break; } } picks[9] = pk; }
-      if (gem) S.gems -= T.price; else S.coins -= T.price; if (typeof famPt === 'function') famPt('gacha', 10); /* 팸 포인트 */
+      if (!ecoOn()) { if (gem) S.gems -= T.price; else S.coins -= T.price; if (typeof famPt === 'function') famPt('gacha', 10); /* 팸 포인트 */ }
       st.n = (st.n || 0) + 10; st.cnt = st.cnt || {};
       const fresh = picks.map(pk => { const isNew = !st.got.includes(pk); st.cnt[pk] = (st.cnt[pk] || 0) + 1; st.sp = (st.sp || 0) + gcSupPts(g, pk); if (isNew) st.got.push(pk); gcGive(pk); return isNew; });
       const bonusNow = gcBonusDone(g, st) && !st.bonus;
@@ -7895,7 +7898,12 @@ PAGES.gbox = {
       const gem = g.cur === 'gem', have = gem ? (S.gems || 0) : (S.coins || 0), unit = gem ? '젬' : '캐시', ga = gem ? '이' : '가', ro = gem ? '으로' : '로';
       if (have < g.price) return modal(`<h3>${unit}${ga} 부족해요</h3><p>${fmt(g.price)} ${unit}${ga} 필요해요.<br>지금 가진 ${unit}: ${fmt(have)}</p><div class="row"><button class="no">닫기</button><button class="yes">충전소</button></div>`, c => { c.querySelector('.no').onclick = closeModal; c.querySelector('.yes').onclick = () => { closeModal(); nav('charge', gem ? 'gem' : 'cash'); }; });
       if (!(await ask(`${GC_TYPE[g.type]} 뽑기`, `${fmt(g.price)} ${unit}${ro} '${esc(g.name)}'<br>${GC_TYPE[g.type]}를 뽑을까요?`, '뽑기', '아니요'))) return; }
-      const gem = g.cur === 'gem', pick = gcPick(g), had = st.got.includes(pick); if (tix) S.famTix.n--; else if (gem) S.gems -= g.price; else S.coins -= g.price; if (typeof famPt === 'function') famPt('gacha'); /* 팸 포인트 +10P */ st.n = (st.n || 0) + 1; st.sp = (st.sp || 0) + gcSupPts(g, pick); st.cnt = st.cnt || {}; st.cnt[pick] = (st.cnt[pick] || 0) + 1; if (!had) st.got.push(pick); gcGive(pick);
+      const gem = g.cur === 'gem'; let pick;
+      if (ecoOn()) { // 서버가 뽑고 · 캐시(젬/티켓)를 빼고 · 팸 포인트를 더함
+        await ecoSync(); let r; try { r = await ecoRpc('eco_draw', { gid: g.id, cnt: 1, use_tix: !!tix }); } catch (e) { toast(ecoErr(e)); return showPage(); }
+        pick = r.picks[0]; ecoApply(r.state);
+      } else { pick = gcPick(g); if (tix) S.famTix.n--; else if (gem) S.gems -= g.price; else S.coins -= g.price; if (typeof famPt === 'function') famPt('gacha'); /* 팸 포인트 +10P */ }
+      const had = st.got.includes(pick); st.n = (st.n || 0) + 1; st.sp = (st.sp || 0) + gcSupPts(g, pick); st.cnt = st.cnt || {}; st.cnt[pick] = (st.cnt[pick] || 0) + 1; if (!had) st.got.push(pick); gcGive(pick);
       const bonusNow = gcBonusDone(g, st) && !st.bonus;
       if (bonusNow) { st.bonus = true; sendMail({ kind: 'makeup', item: g.bonus, art: 'mk_' + g.bonus, name: GC_ITEMS[g.bonus].name, rar: gcRar(g.bonus), from: 'momo', fromName: '딸기 Play', msg: g.box ? `매직박스 '${g.name}' 아이템을 모두 모은 보너스 보상이에요!` : `'${g.name}' 가챠를 ${g.bonusAt}번 뽑은 보너스 보상이에요!` }); }
       save(); saveSoc(); hud(); secretHint('gacha'); // 비밀 옷장 힌트
@@ -8604,6 +8612,11 @@ async function slBuy(sh, id) {
   modal(`<div class="sl-bm"><div class="sl-bart">${gcItemArt(id)}</div><p>${msg}</p></div><div class="row"><button class="yes">확인</button></div>`, c => { c.querySelector('.yes').onclick = closeModal; });
 }
 window.slTest = { page: () => NAV.length ? NAV[NAV.length - 1].key : '', guide: () => slGuide(), st: id => selSt(id), counts: () => SL_COUNT, money: (c, g) => { if (c != null) S.coins = c; if (g != null) S.gems = g; return [S.coins, S.gems]; }, reset: () => { S.selShop = {}; }, mail: () => mail(), recv: () => receiveMail(mail().slice(-1)[0]), has: k => JSON.stringify(S).includes(k) }; // 테스트용
+// 서버 가챠 표 만들 때 쓰는 자료 (server/economy_data.sql 을 만들 때만 씀)
+window.ecoDump = () => ({ gachas: [...GACHAS, ...FAM_GACHAS].map(g => { const R = gcRates(g), cnt = {}; g.items.forEach(id => { const r = gcRar(id); cnt[r] = (cnt[r] || 0) + 1; });
+  return { id: g.id, cur: g.cur === 'gem' ? 'gem' : 'cash', price: g.price, ten: g.ten ? { price: g.ten.price, min: g.ten.min } : null, box: !!g.box, fam: !!g.fam, until: g.until || null,
+    items: g.items.map(id => ({ id, stars: GC_ITEMS[id].stars, w: R[gcRar(id)] / cnt[gcRar(id)] })) }; }),
+  charge: CHARGE.map((c, i) => ({ i, kind: c.kind, n: c.n, price: c.price })), starPerWon: STAR_PER_WON });
 
 
 // ===================== 스퀘어 =====================
@@ -11151,7 +11164,8 @@ const FP_GAIN = { gacha: 10, vip: 1, quest: 5, skin: 30 }; // 가챠 1번 · VIP
 const fpSeason = () => (typeof FAM_GACHAS !== 'undefined' && FAM_GACHAS.find(g => !gcEnded(g))) || null;
 const fpFamKey = () => S.fam ? (S.fam.netId || 'local') : null;
 const fpMine = () => { const s = fpSeason(), m = S.famPt; return s && m && m.s === s.id && m.f === fpFamKey() ? m.p : 0; };
-function fpOf(id) { // 멤버 한 명의 이번 시즌 포인트 (다른 사람은 서버 프로필에 올린 숫자)
+function fpOf(id) { // 멤버 한 명의 이번 시즌 포인트 (서버 경제가 켜져 있으면 서버 표 · 아니면 프로필에 올린 숫자)
+  if (typeof ecoOn === 'function' && ecoOn() && S.fam && S.fam.netId) { const s = fpSeason(), uid = id === FM_ME ? NET.uid : String(id).replace(/^u:/, ''); return s ? (NET.fpts[uid + '|' + s.id] || 0) : 0; }
   if (id === FM_ME) return fpMine();
   const s = fpSeason(), p = typeof PLX === 'function' ? PLX(id) : null, x = p && p.extra && p.extra.fp;
   return s && x && x.s === s.id && S.fam && x.f === S.fam.netId ? (+x.p || 0) : 0;
@@ -11171,6 +11185,11 @@ function fpHud() {
 // 포인트 받기 (팸에 들어 있고 시즌 중일 때만)
 window.famPt = (k, n = 1) => {
   const s = fpSeason(), key = fpFamKey(); if (!s || !key || !FP_GAIN[k]) return;
+  if (typeof ecoOn === 'function' && ecoOn() && S.fam && S.fam.netId) { // 서버가 계산: 가챠 · VIP 별은 서버가 이미 더함, 퀘스트 · 스킨은 서버에 요청 (하루 횟수 제한)
+    if (k === 'quest' || k === 'skin') ecoRpc('eco_fam_pt', { kind: k }).then(() => fpRefresh()).catch(() => { });
+    else setTimeout(() => fpRefresh(), 300);
+    return;
+  }
   if (!S.famPt || S.famPt.s !== s.id || S.famPt.f !== key) S.famPt = { s: s.id, f: key, p: 0 };
   S.famPt.p += FP_GAIN[k] * n; S.famPt.t = Date.now();
   if (!S.famPtAll || S.famPtAll.f !== key) S.famPtAll = { f: key, p: 0 }; S.famPtAll.p += FP_GAIN[k] * n; save(); // 시즌 상관없이 모은 포인트 (전체 랭킹)
@@ -11182,6 +11201,7 @@ async function fpRefresh() {
   const uids = fpIds().filter(id => id !== FM_ME && /^u:/.test(id)).map(id => id.slice(2));
   if (uids.length && typeof netOn === 'function' && netOn()) { try { await netProfiles(uids); } catch (e) { } }
   if (S.fam.netId && typeof netFamPull === 'function' && netOn()) { try { await netFamPull(); } catch (e) { } }
+  if (typeof ecoOn === 'function' && S.fam.netId) { await ecoSync(); if (ecoOn()) await ecoLoadFamPts(S.fam.netId); } // 서버 팸 포인트
   fpCheck();
 }
 // 4단계에서 1,000P → 이번 시즌 무료 팸 가챠 티켓 1장 (한 번만)
@@ -11190,6 +11210,11 @@ function fpCheck() {
   if (!fpState().max) return;
   S.famTix = S.famTix && S.famTix.s === s.id ? S.famTix : { s: s.id, n: 0, got: false };
   if (S.famTix.got) return;
+  if (typeof ecoOn === 'function' && ecoOn() && S.fam.netId) { // 서버가 팸 합계를 확인하고 줌 (한 시즌에 한 번)
+    if (NET.eco.tried['tix:' + s.id]) return; NET.eco.tried['tix:' + s.id] = 1;
+    ecoRpc('eco_fam_ticket').then(r => { ecoApply(r.state); S.famTix.got = true; save(); if (r.ok) toast('팸 포인트를 다 모았어요!\n무료 팸 가챠 티켓 1장을 받았어요', 2600); }).catch(() => { NET.eco.tried['tix:' + s.id] = 0; });
+    return;
+  }
   S.famTix.got = true; S.famTix.n++; save();
   toast('팸 포인트를 다 모았어요!\n무료 팸 가챠 티켓 1장을 받았어요', 2600);
 }
@@ -11241,7 +11266,8 @@ function rkList(all, sid) {
   const fams = (RK.data || []).slice();
   if (S.fam && !fams.some(f => f.netId && f.netId === S.fam.netId)) fams.push(Object.assign({}, S.fam, { netId: S.fam.netId || 'local' })); // 서버에 없으면 내 팸만이라도
   return fams.map(f => { const ids = [f.leader || FM_ME, ...(f.subs || []), ...(f.members || [])];
-    return { f, mine: !!(S.fam && (f.netId === (S.fam.netId || 'local'))), p: ids.reduce((a, id) => a + rkPts(id, f.netId, all, sid), 0) }; })
+    const srv = typeof ecoOn === 'function' && ecoOn() && f.netId !== 'local' ? (NET.fpFam[all ? 'all' : (sid || (fpSeason() || {}).id)] || {}) : null; // 서버 경제: 서버가 센 팸 합계
+    return { f, mine: !!(S.fam && (f.netId === (S.fam.netId || 'local'))), p: srv ? (srv[f.netId] || 0) : ids.reduce((a, id) => a + rkPts(id, f.netId, all, sid), 0) }; })
     .sort((a, b) => b.p - a.p || String(a.f.name).localeCompare(String(b.f.name))).map((r, i) => Object.assign(r, { rank: i + 1 }));
 }
 async function rkLoad() {
@@ -11255,6 +11281,11 @@ async function rkSeasonEnd() {
   if (typeof FAM_GACHAS === 'undefined' || !S.fam || !S.fam.netId || typeof netOn !== 'function' || !netOn()) return;
   S.rkGot = S.rkGot || {};
   for (const g of FAM_GACHAS.filter(g => gcEnded(g) && !S.rkGot[g.id])) {
+    if (typeof ecoOn === 'function') await ecoSync();
+    if (ecoOn()) { let r; try { r = await ecoRpc('eco_rank_reward', { season: g.id }); } catch (e) { return; }
+      if (r.why === 'not ended') return; S.rkGot[g.id] = { rank: r.rank || 0, t: Date.now() }; save();
+      if (r.ok) { ecoApply(r.state); sendMail({ kind: r.kind, n: r.n, paid: true, from: 'momo', fromName: '모모', msg: `'${g.name}' 시즌 팸 랭킹 ${r.rank}등 보상이에요! 팸 친구들과 함께 고생 많았어요.` }); toast(`팸 랭킹 ${r.rank}등! 보상을 우체통으로 보냈어요`, 2600); }
+      continue; }
     let data; try { data = await netFamRank(); } catch (e) { return; } if (!data) return; // 서버에서 못 불러오면 다음에 다시
     RK.data = data; RK.at = Date.now();
     const me = rkList(false, g.id).find(r => r.mine), P = me && me.p > 0 && RK_PRIZE[me.rank];
@@ -11289,7 +11320,7 @@ window.rkTest = { mails: () => mail().filter(m => /랭킹/.test(m.msg || '')).ma
 // ---------- 팸 미션: 시즌 동안 팸 2단계 달성 → 스페셜 선물 (우체통) ----------
 const FM_MIS = { stage: 2, gift: 'ge_icgift' };
 const fmMisSt = () => { const s = fpSeason(), m = S.famMis; return s && m && m.s === s.id ? m : null; };
-const fmMisDone = () => fpStage() >= FM_MIS.stage;
+const fmMisDone = () => fpStage() >= FM_MIS.stage; // 서버 경제면 서버가 팸 포인트 250P 이상인지 한 번 더 확인
 const fmEnd = () => { const s = fpSeason(); if (!s) return ''; const d = new Date(s.until); return `${d.getMonth() + 1}월 ${d.getDate()}일 ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')} 종료`; };
 PAGES.frmis = {
   html: () => {
@@ -11312,9 +11343,13 @@ PAGES.frmis = {
   bind: el => {
     el.querySelector('[data-miq]').onclick = () => el.querySelector('.mi-notes').scrollIntoView({ behavior: 'smooth' });
     el.querySelector('.mi-ball').onclick = () => gcTryModal(FM_MIS.gift); // 착용샷
-    const g = el.querySelector('[data-migot]'); if (g) g.onclick = () => {
+    const g = el.querySelector('[data-migot]'); if (g) g.onclick = async () => {
       const s = fpSeason(); if (!s || !fmMisDone() || fmMisSt()) return showPage();
-      const G = GC_ITEMS[FM_MIS.gift]; S.famMis = { s: s.id, t: Date.now() }; save();
+      const G = GC_ITEMS[FM_MIS.gift];
+      if (ecoOn() && S.fam.netId) { g.disabled = true; let r; try { r = await ecoRpc('eco_fam_mission'); } catch (e) { g.disabled = false; return toast(ecoErr(e)); } // 서버가 팸 포인트를 확인
+        if (!r.ok && !r.already) { g.disabled = false; return toast('아직 미션을 깨지 못했어요'); }
+        if (r.already) { S.famMis = { s: s.id, t: Date.now() }; save(); toast('이미 받은 보상이에요'); return showPage(); } }
+      S.famMis = { s: s.id, t: Date.now() }; save();
       sendMail({ kind: 'makeup', item: FM_MIS.gift, art: 'mk_' + FM_MIS.gift, name: G.name, rar: gcRar(FM_MIS.gift), from: 'momo', fromName: '모모', msg: `팸 미션 스페셜 선물이에요! 받으면 옷장의 메이크업에 들어가요.` });
       toast('스페셜 선물을 우체통으로 보냈어요!', 2200); showPage();
     };
@@ -12123,11 +12158,64 @@ async function netSync() {
     catch (e) { netLog('profile ' + e.message); if (!NET.oldCols && /extra|column|PGRST204|42703/i.test(e.raw || '')) { NET.oldCols = true; NET.lastPub = ''; delete body.extra;
       try { await sbFetch('/rest/v1/profiles', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=minimal' }, body }); NET.lastPub = js; } catch (e2) { netLog('profile ' + e2.message); } } } } // 서버에 새 칸이 없으면 다음엔 빼고 올림
   if (window.__noSave) return;
+  await ecoSync(); // 캐시 · 젬은 서버 지갑과 맞춤
   const d = JSON.stringify(S);
   netSyncPosts(); netFamPush();
   if (window.__noSave) return; // 아바타 삭제 중: 지운 아바타를 다시 올리지 않음
   if (d !== NET.lastSave) { try { await sbFetch('/rest/v1/saves', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=minimal' }, body: { id: NET.uid, data: S, updated_at: new Date().toISOString() } }); NET.lastSave = d; } catch (e) { netLog('save ' + e.message); } }
 }
+
+// ---------- 서버 경제 (server/economy.sql): 캐시 · 젬 · 가챠 · 팸 포인트를 서버가 직접 계산 ----------
+// 서버에 SQL이 아직 없으면(함수 없음) 예전처럼 앱 안에서만 계산함
+NET.eco = { on: null, ready: false, uid: null, c: 0, g: 0, busy: null, tried: {} };
+const ecoReset = () => { if (NET.eco.uid !== NET.uid) NET.eco = { on: NET.eco.on === false ? null : NET.eco.on, ready: false, uid: NET.uid, c: 0, g: 0, busy: null, tried: {} }; };
+const ecoOn = () => { ecoReset(); return !!(netOn() && NET.uid && NET.eco.on === true && NET.eco.ready); };
+async function ecoRpc(fn, body) {
+  try { return await sbFetch('/rest/v1/rpc/' + fn, { method: 'POST', body: body || {} }); }
+  catch (e) { if (/PGRST202|42883|Could not find the function|does not exist/i.test((e.raw || '') + ' ' + e.message) && !/no such|no wallet|no ticket|not enough|ended|bad draw|nothing left|too many/.test((e.raw || '') + e.message)) NET.eco.on = false; throw e; }
+}
+// 서버 지갑 숫자로 맞춤 (서버에 보낸 뒤에 앱에서 또 바뀐 만큼은 그대로 둠)
+function ecoApply(st, sentC = NET.eco.c, sentG = NET.eco.g) {
+  if (!st || st.coins == null) return;
+  S.coins = Math.max(0, st.coins + ((S.coins || 0) - sentC)); S.gems = Math.max(0, st.gems + ((S.gems || 0) - sentG));
+  NET.eco.c = st.coins; NET.eco.g = st.gems;
+  const s = typeof fpSeason === 'function' ? fpSeason() : null;
+  if (s && st.tix) { const old = S.famTix && S.famTix.s === s.id ? S.famTix : {}; S.famTix = { s: s.id, n: st.tix[s.id] || 0, got: !!old.got }; }
+  save(); if (typeof hud === 'function' && document.getElementById('mCoin')) hud();
+}
+const ecoOwned = () => [...new Set(Object.values(S.gacha || {}).flatMap(st => (st && st.got) || []))]; // 지금 가진 가챠 아이템 (처음 한 번만 서버에 등록)
+async function ecoSync() {
+  ecoReset();
+  if (!netOn() || !NET.uid || NET.eco.on === false) return;
+  if (NET.eco.busy) return NET.eco.busy;
+  const run = (async () => {
+    try {
+      const sentC = S.coins || 0, sentG = S.gems || 0;
+      if (!NET.eco.ready) {
+        const r = await ecoRpc('eco_sync', { dc: 0, dg: 0, init_c: sentC, init_g: sentG, owned: ecoOwned() });
+        NET.eco.on = true; NET.eco.ready = true; NET.eco.c = sentC; NET.eco.g = sentG; ecoApply(r, sentC, sentG);
+      } else {
+        const dc = sentC - NET.eco.c, dg = sentG - NET.eco.g; if (!dc && !dg) return;
+        ecoApply(await ecoRpc('eco_sync', { dc, dg }), sentC, sentG);
+      }
+    } catch (e) { netLog('eco ' + e.message); }
+  })();
+  NET.eco.busy = run; run.finally(() => { if (NET.eco.busy === run) NET.eco.busy = null; }); // 바로 끝나도 '하는 중' 표시가 남지 않게
+  return run;
+}
+// 서버 오류를 알아듣기 쉬운 말로
+const ecoErr = e => { const m = (e && ((e.raw || '') + ' ' + e.message)) || ''; return /not enough coins/.test(m) ? '캐시가 부족해요' : /not enough gems/.test(m) ? '젬이 부족해요' : /ended/.test(m) ? '기간이 끝난 가챠예요' : /no ticket/.test(m) ? '무료 팸 가챠 티켓이 없어요' : /nothing left/.test(m) ? '이미 모두 뽑았어요' : /too many pays/.test(m) ? '오늘은 더 결제할 수 없어요' : '서버와 연결이 잠깐 끊겼어요. 다시 해 주세요'; };
+// 팸 포인트 (서버 표): 내 팸 멤버별 · 랭킹용 팸별 합계
+NET.fpts = {}; NET.fpFam = {};
+async function ecoLoadFamPts(famId) {
+  if (!ecoOn() || !famId) return;
+  try { const r = await sbFetch(`/rest/v1/eco_fam_pts?fam_id=eq.${famId}&select=user_id,season,p`); NET.fpts = {}; (r || []).forEach(x => { NET.fpts[x.user_id + '|' + x.season] = x.p; }); } catch (e) { }
+}
+async function ecoLoadRank(season) {
+  if (!ecoOn()) return;
+  try { const r = await sbFetch(`/rest/v1/eco_fam_pts?season=in.(${encodeURIComponent(season)},all)&select=fam_id,season,p&limit=20000`); const F = {}; (r || []).forEach(x => { F[x.season] = F[x.season] || {}; F[x.season][x.fam_id] = (F[x.season][x.fam_id] || 0) + x.p; }); NET.fpFam = F; } catch (e) { }
+}
+window.ecoTest = { on: () => ecoOn(), st: () => ({ on: NET.eco.on, ready: NET.eco.ready, c: NET.eco.c, g: NET.eco.g }), sync: () => ecoSync() }; // 테스트용
 
 // ---------- 실시간 연결 (Realtime) ----------
 function netConnect() {
@@ -12416,6 +12504,7 @@ async function netFamRank() {
   const fams = (fs || []).filter(f => ((f.data && f.data.srv) || 'ko') === LANG).map(f => netFamEntry(f, ms || []));
   const ids = new Set(fams.map(f => f.netId)), uids = [...new Set((ms || []).filter(m => ids.has(m.fam_id)).map(m => m.user_id))].filter(u => u !== NET.uid);
   for (let i = 0; i < uids.length; i += 80) await netProfiles(uids.slice(i, i + 80)).catch(() => { });
+  const s = typeof fpSeason === 'function' && fpSeason(); await ecoLoadRank(s ? s.id : (typeof FAM_GACHAS !== 'undefined' && FAM_GACHAS[0] ? FAM_GACHAS[0].id : 'all'));
   return fams;
 }
 async function netFamCreate() { // 팸을 만들면 서버에도
