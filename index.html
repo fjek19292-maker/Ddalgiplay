@@ -2001,6 +2001,101 @@ html:not([lang=ko]) .ft-sale{font-size:11px;letter-spacing:-.3px}
 .gb-ban.icatch .gb-tag{background:#3a7ad8;color:#fff}
 .gb-ban.icatch h1{color:#ff5c7a;-webkit-text-stroke:1.5px #fff;text-shadow:0 3px 0 #fff,0 0 10px rgba(255,255,255,.9);z-index:3}
 .gb-until{color:#ff3fa0!important;margin:2px 0 4px!important;font-size:15px}
+/* 팸 단계 바: 레벨업 시키기 · Max */
+.fr-bar{position:relative}
+.fr-bar.lvup{background:linear-gradient(#ffd23f,#ffa21a);display:flex;align-items:center;justify-content:center;animation:frLv 1.1s ease-in-out infinite}
+.fr-bar.lvup span{font:15px Jua;color:#fff;text-shadow:0 1px 0 #c8700a;white-space:nowrap}
+@keyframes frLv{0%,100%{filter:brightness(1)}50%{filter:brightness(1.12)}}
+.fr-bar.max span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:16px Jua;color:#ff5c8a;text-shadow:0 0 3px #fff,0 0 3px #fff}
+/* 팸 포인트 화면 */
+.fp2{height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#fff}
+.fp2-top{position:relative;background:radial-gradient(circle at 50% 45%,#7ff0ff 0,#22c8f0 55%,#10b4e8 100%);padding:calc(16px + env(safe-area-inset-top)) 16px 22px;text-align:center;overflow:hidden}
+.fp2-back{position:absolute;left:12px;top:calc(12px + env(safe-area-inset-top))}
+.fp2-time{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.55);border-radius:20px;padding:8px 18px;font:15px Jua;color:#0a7aa8;margin-top:2px}
+.fp2-q{position:absolute;right:10px;top:calc(8px + env(safe-area-inset-top));border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center}
+.fp2-qf{border-radius:50%;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.2);overflow:hidden;display:block}
+.fp2-q b{position:relative;z-index:1;margin-top:-8px;font:14px Jua;color:#ff7a1a;-webkit-text-stroke:.6px #fff;text-shadow:0 0 2px #fff,0 0 2px #fff}
+.fp2-top h2{margin:16px 0 4px;font:27px/1.3 Jua;font-weight:400;color:#fff;text-shadow:0 2px 0 rgba(0,90,140,.35)}
+.fp2-art{position:relative;height:230px}.fp2-tix{position:absolute;left:50%;top:6px;width:220px;margin-left:-110px}
+.fp2-bub{position:absolute;width:62px;height:62px;border-radius:50%;background:rgba(255,255,255,.35);border:2px solid rgba(255,255,255,.8);display:grid;place-items:center;animation:fpBob 3s ease-in-out infinite}.fp2-bub svg{width:42px;height:42px}
+@keyframes fpBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.fp2-tot{margin:4px 0 8px;font:19px Jua;color:#0a5a7a}.fp2-tot b{color:#fff36a;font-weight:400;text-shadow:0 1px 0 rgba(0,0,0,.2)}
+.fp2-bar{display:block;height:24px;margin:0 22px;border-radius:14px;background:rgba(255,255,255,.55);border:3px solid #fff;overflow:hidden}.fp2-bar em{display:block;height:100%;border-radius:10px;background:linear-gradient(90deg,#b84ad8,#ff8a5a,#ffe23a)}
+.fp2-rw{margin-top:16px;border:0;background:none;font:20px Jua;color:#fff;text-shadow:0 1px 0 rgba(0,90,140,.35)}
+.fp2-sec{padding:14px 20px;font:18px Jua;color:#666;border-bottom:1.5px solid #888}
+.fp2-row{display:flex;align-items:center;gap:14px;padding:12px 18px;border-bottom:1px solid #e8e8e8}.fp2-f{flex:none;border-radius:50%;overflow:hidden}
+.fp2-t{flex:1;min-width:0}.fp2-t small{display:block;font-size:14px;color:#777}.fp2-t b{display:block;font:20px Jua;font-weight:400;color:#222;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fp2-t em{font-style:normal;font-size:13px;color:#999}
+.fp2-p{font:18px Jua;color:#333}
+/* 팸 포인트란? */
+.fpi{position:relative;height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;background:linear-gradient(#22c0f0 0,#7ad8f0 22%,#ffe36a 40%,#ffd23f 100%)}
+.fpi-h{position:sticky;top:0;z-index:3;background:#10b4e8;padding:calc(14px + env(safe-area-inset-top)) 64px 14px;text-align:center}.fpi-h h2{margin:0;font:26px Jua;font-weight:400;color:#fff}
+.fpi-x{position:absolute;right:12px;top:calc(8px + env(safe-area-inset-top));width:46px;height:46px;border-radius:14px;background:#fff;border:0;padding:10px;color:#555;box-shadow:0 2px 6px rgba(0,0,0,.2)}.fpi-x .s-ic,.fpi-x svg{width:100%;height:100%;display:block}
+.fpi-sc{padding:10px 14px 30px}.fpi-sub{margin:4px 0 0;text-align:center;font:17px/1.45 Jua;color:#fff;text-shadow:0 1px 0 rgba(0,80,120,.3)}
+.fpi-art{position:relative;height:220px}.fpi-av{position:absolute;left:50%;top:6px;width:150px;margin-left:-75px}.fpi-av svg{width:100%;height:auto;display:block}
+.fpi-st{position:absolute;width:56px;height:56px;animation:fpBob 3.2s ease-in-out infinite}.fpi-st svg{width:100%;height:100%}
+.fpi-card{background:#fffdf0;border:6px solid #7ad8f0;border-radius:16px;padding:18px 14px;text-align:center;box-shadow:0 0 0 3px #fff inset}
+.fpi-lead{margin:0;color:#c8701a;font-size:14.5px;line-height:1.55}
+.fpi-hr{display:flex;justify-content:center;gap:2px;margin:14px 0;border-top:1.5px dashed #e0d8c0;height:0}.fpi-hr span{width:36px;height:36px;margin-top:-18px}.fpi-hr svg{width:100%;height:100%}
+.fpi-card h3{margin:18px 0 8px;font:18px Jua;font-weight:400;color:#14a8e0}.fpi-card p{margin:0;font-size:14.5px;line-height:1.6;color:#777}
+.fpi-more{margin:22px 0 10px;text-align:center;font:15px Jua;color:#a8781a}
+.fpi-btn{display:block;width:80%;margin:0 auto;height:58px;border:0;border-radius:30px;background:linear-gradient(#ffa23a,#ff7a1a);color:#fff;font:21px Jua;box-shadow:0 4px 0 #c8580a}
+.gb-buy.tix{margin-top:8px;background:linear-gradient(#c060f0,#8a2ad0)!important;box-shadow:0 3px 0 #5a1a9a!important;font-size:19px}
+/* 팸 랭킹 */
+.rk{position:relative;height:100%;display:flex;flex-direction:column;background:#fff}
+.rk-h{position:relative;background:#10b4e0;padding:calc(14px + env(safe-area-inset-top)) 70px 14px;text-align:center}.rk-h h2{margin:0;font:28px Jua;font-weight:400;color:#fff}
+.rk-back{position:absolute;left:12px;top:calc(8px + env(safe-area-inset-top))}.rk-cup{position:absolute;right:14px;top:calc(8px + env(safe-area-inset-top))}
+.rk-tabs{display:flex;border-bottom:2.5px solid #ccc}.rk-tabs button{flex:1;border:0;background:none;padding:14px 0 12px;font:19px Jua;color:#999;border-bottom:4px solid transparent;margin-bottom:-2.5px}.rk-tabs button.on{color:#10b4e0;border-color:#10b4e0}
+.rk-sc{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:96px}
+.rk-ban{position:relative;padding:26px 22px 24px;background:radial-gradient(circle at 80% 40%,#fff 0,transparent 40%),linear-gradient(#22c0f0,#8ae0f0 55%,#ffe36a 85%,#ffd23f);overflow:hidden}
+.rk-ban small{display:block;font:16px Jua;color:#fff}.rk-ban h3{margin:4px 0 6px;font:30px Jua;font-weight:400;color:#fff;text-shadow:0 2px 0 rgba(0,90,140,.3)}.rk-ban p{margin:0 0 16px;font:14px Jua;color:#1a7a8a}
+.rk-rw{border:0;border-radius:12px;background:#fffbe6;padding:10px 18px;font:16px Jua;color:#555;box-shadow:0 3px 0 #e0d0a0}
+.rk-row{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid #e8e8e8;background:#fff}
+.rk-n{flex:none;width:34px;text-align:center;font:20px Jua;font-weight:400;color:#222}.rk-n.r1{color:#ff3030}.rk-n.r2{color:#3a7a9a}.rk-n.r3{color:#e8946a}
+.rk-ic{flex:none}.rk-t{flex:1;min-width:0}.rk-t b{display:block;font:19px Jua;font-weight:400;color:#222;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rk-t small{font-size:14px;color:#999}
+.rk-p{flex:none;font:17px Jua;color:#333}
+.rk-mine{position:absolute;left:0;right:0;bottom:0;box-shadow:0 -2px 8px rgba(0,0,0,.08)}.rk-mine .rk-row{background:#c8f0fc;border:0;padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+.rk-none{text-align:center;color:#999;padding:40px 0}
+#mcard:has(.rk-m){width:min(92%,420px);padding:0;background:none;box-shadow:none}
+.rk-m{position:relative;background:#fbf8ec;border:6px solid #7ad8f0;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.3);text-align:center;padding-bottom:18px}
+.rk-mx{position:absolute;right:8px;top:8px;z-index:2;width:42px;height:42px;border:0;background:none;color:#fff;padding:6px}.rk-mx .s-ic,.rk-mx svg{width:100%;height:100%;display:block}
+.rk-mart{position:relative;height:190px;background:linear-gradient(#22c0f0,#8ae0f0 60%,#ffe36a)}
+.rk-mav{position:absolute;left:4%;bottom:-6px;width:124px}.rk-mav svg{width:100%;height:auto;display:block}
+.rk-medal{position:absolute;left:50%;top:26px;width:130px;height:130px;margin-left:-20px;border-radius:50%;background:#3a3440;border:5px solid #fff;display:grid;place-items:center;box-shadow:0 4px 10px rgba(0,0,0,.25)}.rk-medal svg{width:80px;height:70px}
+.rk-medal b{position:absolute;bottom:18px;font:24px Jua;font-weight:400;color:#a8640a;background:#ffd23f;border-radius:12px;padding:0 12px}
+.rk-m h3{margin:16px 0 8px;font:26px Jua;font-weight:400;color:#a8641a}
+.rk-mlead{margin:0 14px;color:#c8781a;font-size:15px;line-height:1.5}
+.rk-mtx{margin:14px 14px 0;padding-top:14px;border-top:1.5px dashed #e0d0a8;color:#777;font-size:14.5px;line-height:1.55}
+.rk-prize{display:flex;justify-content:center;gap:8px;margin:12px 12px 0}.rk-prize p{margin:0;flex:1;background:#fff;border-radius:12px;padding:8px 4px;box-shadow:0 2px 0 #e8dcb8;font:15px Jua;color:#555}.rk-prize b{display:block;font-weight:400;font-size:18px}.rk-prize .r1{color:#ff3030}.rk-prize .r2{color:#3a7a9a}.rk-prize .r3{color:#e8946a}
+.rk-mtx2{margin:12px 14px 0;color:#999;font-size:13.5px;line-height:1.5}
+/* 팸 미션 */
+.mi{position:relative;height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;background:repeating-linear-gradient(90deg,#f6dfb8 0 36px,#f2d8ae 36px 38px);padding-bottom:30px}
+.mi-x{position:absolute;right:14px;top:calc(12px + env(safe-area-inset-top));z-index:3;width:44px;height:44px;border:0;background:none;color:#7a5a3a;padding:6px}.mi-x .s-ic,.mi-x svg{width:100%;height:100%;display:block}
+.mi-top{position:relative;height:300px}
+.mi-shelf{position:absolute;left:24px;top:calc(40px + env(safe-area-inset-top));width:150px;height:60px;border-bottom:10px solid #b8743a;display:flex;align-items:flex-end;gap:6px;padding:0 8px}
+.mi-plant{width:26px;height:40px;background:radial-gradient(circle at 50% 30%,#6ac060 0 14px,transparent 15px),linear-gradient(transparent 22px,#fff 22px);border-radius:0 0 6px 6px}.mi-plant.b{width:20px;height:32px;background:radial-gradient(circle at 50% 30%,#8ad070 0 10px,transparent 11px),linear-gradient(transparent 16px,#d88a5a 16px)}
+.mi-frame{width:28px;height:32px;background:#8a3a3a;border:4px solid #6a2a2a}.mi-glass{width:16px;height:34px;background:linear-gradient(#f0d8a0 0 40%,#fff 40% 60%,#f0d8a0 60%);border-top:4px solid #8a5a3a;border-bottom:4px solid #8a5a3a}
+.mi-say{position:absolute;left:30px;top:calc(120px + env(safe-area-inset-top));margin:0;padding:20px 22px;border-radius:50%;background:radial-gradient(#fffbe8,#fff4c8 70%,transparent);font:19px/1.35 Jua;color:#5a3a2a;text-align:center}
+.mi-star{position:absolute;left:24px;top:calc(210px + env(safe-area-inset-top));width:84px;height:84px}.mi-star svg{width:100%;height:100%}
+.mi-av{position:absolute;right:16px;top:calc(46px + env(safe-area-inset-top));width:170px}.mi-av svg{width:100%;height:auto;display:block}
+.mi-board{position:relative;margin:0 12px;background:#3a6e64;border:10px solid #f0962a;border-radius:18px;box-shadow:0 6px 0 #c8701a}
+.mi-title{margin:-10px -10px 0;padding:16px 0 18px;background:repeating-linear-gradient(#f0a03a 0 8px,#e8902a 8px 16px);border-radius:12px 12px 0 0;text-align:center;font:30px Jua;color:#fff6d8;text-shadow:0 2px 0 #b8641a}
+.mi-star2{position:absolute;right:-24px;top:40px;width:70px;height:70px;transform:rotate(12deg)}.mi-star2 svg{width:100%;height:100%}
+.mi-in{padding:16px 16px 20px}.mi-row1{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:2px dashed rgba(255,255,255,.35)}
+.mi-q{flex:none;width:38px;height:38px;border-radius:50%;border:3px dashed #d8e8e4;background:none;color:#e8f4f0;font:20px Jua}
+.mi-end{flex:1;text-align:center;border:2px solid #9ac8bc;border-radius:20px;padding:6px 10px;font:16px Jua;color:#fff36a}
+.mi-mis{display:flex;align-items:center;gap:16px;padding-top:18px}
+.mi-badge{position:relative;flex:none;width:84px;height:84px}.mi-badge svg{width:100%;height:100%;opacity:.9}.mi-badge b{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%) rotate(-10deg);font:22px Jua;font-weight:400;color:#fff;-webkit-text-stroke:1px #2f6a9a}
+.mi-badge.done b{white-space:nowrap;background:#ffe23a;color:#c8341a;-webkit-text-stroke:0;border:3px solid #fff;border-radius:14px;padding:2px 10px;font-size:20px}.mi-badge b.n{font-size:30px;transform:translate(-50%,-50%)}
+.mi-t{flex:1;min-width:0}.mi-t p{margin:0 0 12px;font:19px/1.35 Jua;color:#fff}.mi-t em{font-style:normal;color:#fff36a}
+.mi-bar{display:block;height:24px;border-radius:14px;background:#2a564e;border:3px solid #9ac8bc;overflow:hidden}.mi-bar em{display:block;height:100%;border-radius:10px;background:linear-gradient(#fff36a,#ffc81a)}
+.mi-gift{position:relative;margin-top:40px;text-align:center}
+.mi-rib{position:relative;z-index:2;display:inline-block;padding:10px 40px 14px;background:linear-gradient(#ff6a4a,#e8402a);color:#fff6e8;font:24px Jua;border-radius:6px;transform:rotate(-2deg);box-shadow:0 4px 0 #b8301a}
+.mi-ball{position:relative;width:250px;height:250px;margin:-20px auto 0;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fff6c8,#ffd24a 50%,#ff8a3a 100%);box-shadow:0 0 0 6px rgba(255,230,140,.7),0 0 40px rgba(255,190,60,.8);display:grid;place-items:center;cursor:pointer}
+.mi-face{width:200px}.mi-face svg{width:100%;height:auto;display:block}
+.mi-gn{display:block;margin-top:14px;font:21px Jua;font-weight:400;color:#7a4a1a}.mi-gk{display:block;font-size:14px;color:#a8784a;margin-top:2px}
+.mi-btn{display:block;width:76%;margin:14px auto 0;height:62px;border:0;border-radius:18px;background:linear-gradient(#fff6e8,#e8dcc8);color:#ff5a1a;font:24px Jua;box-shadow:0 5px 0 #b8a890}
+.mi-btn.off{color:#b8a890;font-size:18px}
+.mi-notes{margin:24px 18px 0;padding:0;list-style:none;color:#6a5a4a;font-size:14.5px;line-height:1.55;text-align:center}.mi-notes li{margin-bottom:6px}.mi-notes li:before{content:'- '}
 
 </style>
 </head>
@@ -2191,6 +2286,10 @@ Object.assign(I18N_D, { // 팸 가챠 '아이스 캐치'
   '기간이 끝났어요': ['Event has ended', '期間が終了しました', '活动已结束'],
   '기간이 끝난 가챠예요': ['This gacha has ended', '期間が終了したガチャです', '这个扭蛋已结束'],
 });
+Object.assign(I18N_D, {"레벨업 시키기": ["Level Up", "レベルアップ", "升级"], "시즌 종료까지": ["Season ends in", "シーズン終了まで", "赛季结束还有"], "지금은 시즌이 아니에요": ["No season right now", "今はシーズン外です", "现在不是赛季期间"], "포인트?": ["Points?", "ポイント？", "积分？"], "팸 포인트란?": ["What are Fam Points?", "ファムポイントとは？", "什么是家族积分？"], "이번 시즌 보상을": ["You got all the rewards", "今シーズンの報酬を", "本赛季的奖励"], "모두 받았어요!": ["for this season!", "すべて受け取りました！", "已全部领取！"], "팸 포인트 1,000P를 모으면": ["Collect 1,000 Fam Points", "ファムポイントを1,000P集めると", "集满1,000家族积分"], "무료 팸 가챠 티켓을 받아요!": ["to get a free Fam Gacha Ticket!", "無料ファムガチャチケットがもらえる！", "就能获得免费家族扭蛋券！"], "시즌 보상 확인 ›": ["Check Season Rewards ›", "シーズン報酬を確認 ›", "查看赛季奖励 ›"], "멤버 포인트": ["Member Points", "メンバーポイント", "成员积分"], "팸 멤버들이 딸기 Play에서": ["Points your fam members get", "ファムのメンバーが Ddalgi Play で", "家族成员在 Ddalgi Play 中"], "여러 가지 활동을 하면 모이는 포인트예요!": ["by doing all kinds of things in Ddalgi Play!", "いろいろな活動をすると集まるポイントです！", "参加各种活动就能获得的积分！"], "팸 포인트로 매일의 딸기 Play가 더 특별해져요!": ["Fam Points make every day in Ddalgi Play more special!", "ファムポイントで毎日の Ddalgi Play がもっと特別に！", "有了家族积分，每天的 Ddalgi Play 更特别！"], "포인트를 모으면 우리 팸에서만 뽑을 수 있는": ["Collect points to get free tickets", "ポイントを集めると、自分のファムだけで引ける", "收集积分，就能获得只有本家族才能抽的"], "팸 가챠의 무료 티켓을 받을 수 있어요!": ["for the Fam Gacha only your fam can play!", "ファムガチャの無料チケットがもらえます！", "家族扭蛋免费券！"], "팸 포인트를 모으면 어떤 점이 좋나요?": ["What do Fam Points get you?", "ファムポイントを集めるといいことは？", "收集家族积分有什么好处？"], "멤버들이 모은 포인트로 팸 단계가 올라가요. (1~4단계)": ["Points your members collect raise your fam's stage. (Stage 1–4)", "メンバーが集めたポイントでファムのステージが上がります。（1〜4ステージ）", "成员收集的积分会提升家族阶段。（1~4阶段）"], "단계 바가 다 차면 팸 룸에서 '레벨업 시키기'를 눌러": ["When the stage bar is full, tap 'Level Up' in the fam room", "ステージバーがいっぱいになったら、ファムルームで「レベルアップ」を押して", "阶段条满了以后，在家族房间点击「升级」"], "다음 단계로 올릴 수 있어요. (팸 리더만)": ["to move to the next stage. (Fam leader only)", "次のステージに上げられます。（ファムリーダーのみ）", "就能升到下一阶段。（仅限家族族长）"], "4단계에서 1,000P를 다 모으면": ["When you reach 1,000P at Stage 4,", "ステージ4で1,000Pを集めると", "在第4阶段集满1,000P后"], "멤버 모두 무료 팸 가챠 티켓 1장을 받아요!": ["every member gets 1 free Fam Gacha Ticket!", "メンバー全員が無料ファムガチャチケットを1枚もらえます！", "所有成员都能获得1张免费家族扭蛋券！"], "팸 포인트는 어떻게 모으나요?": ["How do I get Fam Points?", "ファムポイントはどうやって集めるの？", "怎样获得家族积分？"], "가챠를 1번 뽑으면 +10P": ["Play a gacha once: +10P", "ガチャを1回引くと +10P", "抽1次扭蛋 +10P"], "VIP 별을 1개 받으면 +1P": ["Get 1 VIP star: +1P", "VIPスターを1個もらうと +1P", "获得1颗VIP星星 +1P"], "퀘스트 보상을 받으면 +5P": ["Claim a quest reward: +5P", "クエスト報酬をもらうと +5P", "领取任务奖励 +5P"], "팸 스킨을 사면 +30P": ["Buy a fam skin: +30P", "ファムスキンを買うと +30P", "购买家族皮肤 +30P"], "시즌이 뭐예요?": ["What are seasons?", "シーズンって何？", "什么是赛季？"], "팸 포인트는 시즌마다 새로 모아요.": ["Fam Points are collected fresh each season.", "ファムポイントはシーズンごとに新しく集めます。", "家族积分每个赛季重新收集。"], "시즌이 끝나면 포인트와 단계가 처음부터 다시 시작돼요.": ["When a season ends, points and stages start over.", "シーズンが終わるとポイントとステージは最初からになります。", "赛季结束后，积分和阶段都会重新开始。"], "팸 가챠는 그 시즌에만 뽑을 수 있으니 놓치지 마세요!": ["The Fam Gacha is only for that season, so don't miss it!", "ファムガチャはそのシーズンだけなのでお見逃しなく！", "家族扭蛋只限该赛季，别错过哦！"], "누가 포인트를 모을 수 있나요?": ["Who can collect points?", "誰がポイントを集められるの？", "谁可以收集积分？"], "팸에 들어 있는 멤버라면 누구나 모을 수 있어요!": ["Any member of a fam can collect them!", "ファムに入っているメンバーなら誰でも集められます！", "只要是家族成员都可以收集！"], "팸에 들어가기 전에 한 활동은 포인트가 되지 않아요.": ["Things you did before joining a fam don't count.", "ファムに入る前の活動はポイントになりません。", "加入家族之前的活动不计入积分。"], "더 자세한 내용은 도움말에서 확인해 주세요!": ["For more details, check the Help screen!", "くわしくはヘルプを見てね！", "更多详情请查看帮助！"], "팸 포인트 더 알아보기": ["More on Fam Points", "ファムポイントをもっと知る", "了解更多家族积分"], "팸 포인트": ["Fam Points", "ファムポイント", "家族积分"], "무료 티켓": ["Free tickets", "無料チケット", "免费券"], "티켓으로 뽑기": ["Draw with ticket", "チケットで引く", "用券抽取"], "무료 팸 가챠 티켓": ["Free Fam Gacha Ticket", "無料ファムガチャチケット", "免费家族扭蛋券"], "무료 팸 가챠 티켓 1장으로": ["Use 1 free Fam Gacha Ticket", "無料ファムガチャチケット1枚で", "使用1张免费家族扭蛋券"], "'아이스 캐치'를 뽑을까요?": ["to draw 'Ice Catch'?", "「アイスキャッチ」を引きますか？", "抽取「冰冰抓抓乐」吗？"], "레벨업은 팸 리더만 시킬 수 있어요": ["Only the fam leader can level up", "レベルアップはファムリーダーだけができます", "只有家族族长可以升级"], "팸이 2단계가 됐어요!": ["Your fam reached Stage 2!", "ファムがステージ2になりました！", "家族升到第2阶段了！"], "팸이 3단계가 됐어요!": ["Your fam reached Stage 3!", "ファムがステージ3になりました！", "家族升到第3阶段了！"], "팸이 4단계가 됐어요!": ["Your fam reached Stage 4!", "ファムがステージ4になりました！", "家族升到第4阶段了！"], "팸 포인트를 다 모았어요!": ["You collected all the Fam Points!", "ファムポイントを全部集めました！", "家族积分已集满！"], "무료 팸 가챠 티켓 1장을 받았어요": ["You got 1 free Fam Gacha Ticket", "無料ファムガチャチケットを1枚もらいました", "获得了1张免费家族扭蛋券"], "팸 단계": ["Fam stage", "ファムステージ", "家族阶段"], "기간이 끝난 가챠예요": ["This gacha has ended", "期間が終了したガチャです", "这个扭蛋已结束"], "팸 룸 위쪽의 단계 바를 누르면 이번 시즌에 멤버들이 모은 포인트를 볼 수 있어요. 가챠 뽑기 +10P, VIP 별 1개 +1P, 퀘스트 보상 +5P, 팸 스킨 구매 +30P를 받아요. 한 단계에 250P씩, 4단계에서 1,000P가 되면 멤버 모두 무료 팸 가챠 티켓 1장을 받아요. 바가 다 차면 리더가 '레벨업 시키기'로 다음 단계로 올려요. 시즌이 끝나면 포인트와 단계는 처음부터 다시 시작해요.": ["Tap the stage bar at the top of the fam room to see the points your members collected this season. You get +10P for a gacha draw, +1P per VIP star, +5P for a quest reward and +30P for buying a fam skin. Each stage takes 250P, and when you reach 1,000P at Stage 4, every member gets 1 free Fam Gacha Ticket. When the bar is full, the leader moves the fam to the next stage with 'Level Up'. When a season ends, points and stages start over.", "ファムルーム上のステージバーを押すと、今シーズンにメンバーが集めたポイントが見られます。ガチャを引くと+10P、VIPスター1個で+1P、クエスト報酬で+5P、ファムスキン購入で+30Pもらえます。1ステージ250Pずつで、ステージ4で1,000Pになるとメンバー全員が無料ファムガチャチケットを1枚もらえます。バーがいっぱいになったら、リーダーが「レベルアップ」で次のステージに上げます。シーズンが終わるとポイントとステージは最初からになります。", "点击家族房间上方的阶段条，可以查看本赛季成员收集的积分。抽扭蛋 +10P，每颗VIP星星 +1P，任务奖励 +5P，购买家族皮肤 +30P。每个阶段需要250P，在第4阶段达到1,000P后，所有成员都能获得1张免费家族扭蛋券。阶段条满了以后，由族长点击「升级」升到下一阶段。赛季结束后，积分和阶段会重新开始。"]}); // 팸 포인트
+Object.assign(I18N_D, {"이번 시즌": ["Current Season", "今シーズン", "本赛季"], "전체": ["All", "すべて", "全部"], "지금 팸 가챠": ["Current Fam Gacha", "今のファムガチャ", "当前家族扭蛋"], "랭킹 보상": ["Ranking Reward", "ランキング報酬", "排名奖励"], "랭킹": ["Ranking", "ランキング", "排名"], "팸 랭킹": ["Fam Ranking", "ファムランキング", "家族排名"], "팸 포인트 랭킹은 같은 언어 서버의 팸끼리 겨뤄요.": ["Fam Point rankings are between fams on the same language server.", "ファムポイントランキングは同じ言語サーバーのファム同士で競います。", "家族积分排名在同一语言服务器的家族之间比拼。"], "이번 시즌 랭킹은 이번 시즌에 모은 포인트로,": ["The current season ranking uses points from this season,", "今シーズンのランキングは今シーズンに集めたポイントで、", "本赛季排名按本赛季收集的积分，"], "전체 랭킹은 지금까지 모은 포인트로 정해져요.": ["and the overall ranking uses all points so far.", "全体ランキングはこれまでに集めたポイントで決まります。", "总排名按至今收集的全部积分决定。"], "랭킹은 50등까지 보여 주고,": ["Rankings show the top 50,", "ランキングは50位まで表示され、", "排名显示前50名，"], "우리 팸 순위는 맨 아래에 늘 나와요.": ["and your fam's rank is always shown at the bottom.", "自分のファムの順位はいつも一番下に出ます。", "我的家族排名总是显示在最下方。"], "1·2·3등 팸이 받을 랭킹 보상은 아직 준비 중이에요.": ["Ranking rewards for 1st, 2nd and 3rd place are still being prepared.", "1・2・3位のファムがもらえるランキング報酬はまだ準備中です。", "第1、2、3名家族的排名奖励还在准备中。"], "보상이 정해지면 여기에서 알려 드릴게요!": ["We'll let you know here once they're decided!", "報酬が決まったらここでお知らせします！", "奖励确定后会在这里通知大家！"], "다 같이 힘을 모아 1등에 도전해 봐요!": ["Work together and go for 1st place!", "みんなで力を合わせて1位を目指そう！", "大家齐心协力冲击第一名吧！"], "아직 팸이 없어요.": ["No fams yet.", "まだファムがありません。", "还没有家族。"]}); // 팸 랭킹
+Object.assign(I18N_D, {"시즌이 끝나면 이번 시즌 랭킹 1·2·3등 팸의": ["When the season ends, every member of the fams", "シーズンが終わると、今シーズンのランキング1・2・3位のファムの", "赛季结束后，本赛季排名第1、2、3名家族的"], "멤버 모두에게 우체통으로 보상을 보내 드려요!": ["ranked 1st, 2nd and 3rd gets a reward in the mailbox!", "メンバー全員にポストで報酬を送ります！", "所有成员都会通过信箱收到奖励！"], "1등": ["1st", "1位", "第1名"], "2등": ["2nd", "2位", "第2名"], "3등": ["3rd", "3位", "第3名"], "100 캐시": ["100 Cash", "100キャッシュ", "100现金"], "10,000 젬": ["10,000 Gems", "10,000ジェム", "10,000宝石"], "5,000 젬": ["5,000 Gems", "5,000ジェム", "5,000宝石"], "팸 포인트가 0P인 팸은 보상을 받을 수 없어요.": ["Fams with 0 Fam Points get no reward.", "ファムポイントが0Pのファムは報酬をもらえません。", "家族积分为0P的家族无法获得奖励。"], "다 같이 힘을 모아 1등에 도전해 봐요!": ["Work together and go for 1st place!", "みんなで力を合わせて1位を目指そう！", "大家齐心协力冲击第一名吧！"], "'아이스 캐치' 시즌 팸 랭킹 1등 보상이에요! 팸 친구들과 함께 고생 많았어요.": ["Your reward for 1st place in the 'Ice Catch' season fam ranking! Great job with your fam friends.", "「アイスキャッチ」シーズンのファムランキング1位の報酬です！ファムのみんなとおつかれさま。", "这是「冰冰抓抓乐」赛季家族排名第1名的奖励！和家族朋友们辛苦啦。"], "'아이스 캐치' 시즌 팸 랭킹 2등 보상이에요! 팸 친구들과 함께 고생 많았어요.": ["Your reward for 2nd place in the 'Ice Catch' season fam ranking! Great job with your fam friends.", "「アイスキャッチ」シーズンのファムランキング2位の報酬です！ファムのみんなとおつかれさま。", "这是「冰冰抓抓乐」赛季家族排名第2名的奖励！和家族朋友们辛苦啦。"], "'아이스 캐치' 시즌 팸 랭킹 3등 보상이에요! 팸 친구들과 함께 고생 많았어요.": ["Your reward for 3rd place in the 'Ice Catch' season fam ranking! Great job with your fam friends.", "「アイスキャッチ」シーズンのファムランキング3位の報酬です！ファムのみんなとおつかれさま。", "这是「冰冰抓抓乐」赛季家族排名第3名的奖励！和家族朋友们辛苦啦。"], "팸 랭킹 1등! 보상을 우체통으로 보냈어요": ["Fam ranking 1st! Your reward is in the mailbox", "ファムランキング1位！報酬をポストに送りました", "家族排名第1名！奖励已发送到信箱"], "팸 랭킹 2등! 보상을 우체통으로 보냈어요": ["Fam ranking 2nd! Your reward is in the mailbox", "ファムランキング2位！報酬をポストに送りました", "家族排名第2名！奖励已发送到信箱"], "팸 랭킹 3등! 보상을 우체통으로 보냈어요": ["Fam ranking 3rd! Your reward is in the mailbox", "ファムランキング3位！報酬をポストに送りました", "家族排名第3名！奖励已发送到信箱"]}); // 랭킹 보상
+Object.assign(I18N_D, {"다 같이 힘을 모아": ["Work together to", "みんなで力を合わせて", "大家齐心协力"], "멋진 보상을 받아요!": ["get great rewards!", "すてきな報酬をもらおう！", "获得超棒的奖励！"], "팸 미션": ["Fam Missions", "ファムミッション", "家族任务"], "팸 미션 안내": ["About Fam Missions", "ファムミッションの案内", "家族任务说明"], "완료!": ["Done!", "完了！", "完成！"], "를 달성해서": ["", "を達成して", ""], "팸 2단계": ["Reach Fam Stage 2", "ファムステージ2", "达到家族第2阶段，"], "스페셜 선물을 받아요!": ["to get a Special Gift!", "スペシャルギフトをもらおう！", "领取特别礼物！"], "스페셜 선물": ["Special Gift", "スペシャルギフト", "特别礼物"], "펭귄 눈꽃 눈": ["Penguin Snowflake Eyes", "ペンギン雪の結晶の目", "企鹅雪花眼"], "메이크업": ["Makeup", "メイク", "妆容"], "보상 받기": ["Claim Reward", "報酬を受け取る", "领取奖励"], "보상을 받았어요": ["Reward Claimed", "受け取り済み", "已领取奖励"], "미션을 깨면 받을 수 있어요": ["Clear the mission to claim", "ミッションをクリアするともらえます", "完成任务后即可领取"], "팸 미션은 팸에 들어 있는 멤버라면 누구나 할 수 있어요.": ["Any member of a fam can take on Fam Missions.", "ファムミッションはファムのメンバーなら誰でも挑戦できます。", "只要是家族成员都可以挑战家族任务。"], "팸이 2단계가 되면 미션을 깬 거예요. 팸 단계는 팸 포인트를 모아 팸 리더가 '레벨업 시키기'로 올려요.": ["The mission is cleared when your fam reaches Stage 2. The fam leader raises the stage with 'Level Up' after collecting Fam Points.", "ファムがステージ2になるとミッションクリアです。ファムポイントを集めて、ファムリーダーが「レベルアップ」でステージを上げます。", "家族达到第2阶段即完成任务。收集家族积分后，由族长点击「升级」提升阶段。"], "보상은 시즌 동안 이 화면에서 받아야 해요. 시즌이 끝나면 받을 수 없으니 꼭 기간 안에 받아 주세요.": ["Claim your reward on this screen during the season. It can't be claimed after the season ends, so be sure to claim it in time.", "シーズン中にこの画面で報酬を受け取ってください。シーズン終了後は受け取れないので期間内に受け取ってね。", "请在赛季期间在此页面领取奖励。赛季结束后将无法领取，请务必在期间内领取。"], "받은 보상은 우체통으로 보내 드려요. 우체통에서 받으면 옷장의 메이크업에 들어가요.": ["Rewards are sent to your mailbox. Once you accept it there, it goes into Makeup in your closet.", "受け取った報酬はポストに届きます。ポストで受け取るとクローゼットのメイクに入ります。", "奖励会发送到信箱。在信箱领取后会放进衣橱的妆容里。"], "보상은 시즌마다 한 사람당 한 번만 받을 수 있어요.": ["Each person can claim the reward once per season.", "報酬はシーズンごとに1人1回だけ受け取れます。", "每个赛季每人只能领取一次奖励。"], "팸 미션 스페셜 선물이에요! 받으면 옷장의 메이크업에 들어가요.": ["Your Fam Mission Special Gift! It goes into Makeup in your closet.", "ファムミッションのスペシャルギフトです！受け取るとクローゼットのメイクに入ります。", "这是家族任务特别礼物！领取后会放进衣橱的妆容里。"], "스페셜 선물을 우체통으로 보냈어요!": ["Special Gift sent to your mailbox!", "スペシャルギフトをポストに送りました！", "特别礼物已发送到信箱！"], "기간이 끝났어요": ["Event has ended", "期間が終了しました", "活动已结束"]}); // 팸 미션
 const I18N_IX = { en: 0, ja: 1, zh: 2 }, I18N_HAN = /[가-힣]/;
 const I18N_UNIT = {
   en: { 개: '', 명: '', 마리: '', 번: 'x', 회: 'x', 장: '', 벌: '', 일: 'd', 시간: 'h', 분: 'm', 초: 's' },
@@ -2229,9 +2328,9 @@ function tr(s) {
       .replace(/(\d{1,2})월(?![가-힣])/g, (m, mo) => LANG === 'en' ? MON[mo - 1] : mo + '月');
     r = r.replace(I18N_RE, m => I18N_D[m][i]);
     if (I18N_RE1) r = r.replace(I18N_RE1, m => I18N_D[m][i]);
+    if (LANG === 'en') r = r.replace(/(\d)([A-Za-z])/g, '$1 $2');
     r = r.replace(/([\d,]+)\s?(개|명|마리|번|회|장|벌|일|시간|분|초)(?![가-힣])/g, (m, n, u) => n + I18N_UNIT[LANG][u]);
     r = r.replace(/님(?=[\s!?.,~:)」』]|$)/g, LANG === 'ja' ? 'さん' : '');
-    if (LANG === 'en') r = r.replace(/(\d)([A-Za-z])/g, '$1 $2');
     if (NM.length) r = r.replace(/\u0001(\d+)\u0002/g, (m, j) => NM[j]);
   }
   if (s.length < 2000) { if (I18N_C.size > 6000) I18N_C.clear(); I18N_C.set(s, r); }
@@ -2267,7 +2366,7 @@ function i18nStart() {
 // 그림(SVG)을 이미지로 바꿔 쓰는 곳 (가든 표지판 등)
 (() => { const d = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src'); if (!d || !d.set) return;
   Object.defineProperty(HTMLImageElement.prototype, 'src', { configurable: true, enumerable: d.enumerable, get() { return d.get.call(this); }, set(v) {
-    if (LANG !== 'ko' && typeof v === 'string' && v.startsWith('data:image/svg+xml')) { try { const c = v.indexOf(','), head = v.slice(0, c + 1), body = v.slice(c + 1), raw = head.includes('base64') ? null : decodeURIComponent(body); if (raw && I18N_HAN.test(raw)) v = head + encodeURIComponent(tr(raw)); } catch (e) { } }
+    if (LANG !== 'ko' && typeof v === 'string' && v.startsWith('data:image/svg+xml')) { try { const c = v.indexOf(','), head = v.slice(0, c + 1), body = v.slice(c + 1), raw = head.includes('base64') ? null : decodeURIComponent(body); if (raw && I18N_HAN.test(raw)) v = head + encodeURIComponent(raw.replace(/>([^<]*[가-힣][^<]*)</g, (m, t) => '>' + tr(t) + '<')); } catch (e) { } }
     d.set.call(this, v);
   } }); })();
 function setLang(l) { if (!LANG_NAMES[l]) return; LANG = l; try { localStorage.setItem('ddalgi_lang', l); } catch (e) { } I18N_C.clear(); i18nStart(); }
@@ -2563,6 +2662,7 @@ Object.assign(ITEMS, {
 });
 // ===== 팸 가챠 '아이스 캐치' (펭귄 · 북극곰 인형 옷) =====
 GEYE.ge_icstar = { shape: 'round', ec: '#3f8fe8', shadow: '#cfe8ff', star: '#ffffff', name: '반짝 얼음별 눈' };
+GEYE.ge_icgift = { shape: 'puppy', ec: '#4aa8f0', shadow: '#dff4ff', name: '펭귄 눈꽃 눈' }; // 팸 미션 스페셜 선물
 GMOUTH.gm_iccat = { name: '냠냠 고양이 입' };
 GCHEEK.gc_icpink = { name: '말랑 분홍 볼' };
 Object.assign(ITEMS, {
@@ -3155,6 +3255,7 @@ function hEye(x, y, t, ec, expr, s, male, narrow) {
     if (t === 'ge_agrose' && expr !== 'sleepy') front += vRose(x + s * (rx + 9), y + 6, 4.4, '#ff6f9a');
     if (t === 'ge_agstar' && expr !== 'sleepy') front += `<path d="M${x - rx},${y + ry0 + 3} Q${x},${y + ry0 + 7} ${x + rx},${y + ry0 + 3}" stroke="#c9b8ff" stroke-width="2" fill="none"/>` + agSpark(x + s * (rx + 10), y - 12, 4, '#fff6c0');
     front += nmEyeX(t, x, y, s, rx, ry0, expr);
+    if (t === 'ge_icgift' && expr !== 'sleepy') front += `<path d="M${x - rx},${y + ry0 + 3} Q${x},${y + ry0 + 7} ${x + rx},${y + ry0 + 3}" stroke="#9ad4ff" stroke-width="2" fill="none"/>` + `<g transform="translate(${x + s * (rx + 9)},${y - 13})" stroke="#8fd0ff" stroke-width="1.8" stroke-linecap="round"><path d="M0,-5V5M-4.3,-2.5L4.3,2.5M-4.3,2.5L4.3,-2.5"/></g>`; // 눈꽃 반짝
     if (t === 'ge_azure') front += `<path d="M${x - rx},${y + ry0 + 2} Q${x},${y + ry0 + 6} ${x + rx},${y + ry0 + 2}" stroke="#bcd6ff" stroke-width="2" fill="none"/>`;
     return back + hEye(x, y, GE.shape, GE.ec, expr, s, male, narrow) + front;
   }
@@ -6100,7 +6201,7 @@ PAGES.delav = {
 };
 PAGES.notice = { html: () => `${head('공지사항')}<div class="s-body s-white s-notice">${typeof NEWS !== 'undefined' && NEWS.length ? NEWS.map(([t, d]) => `<div class="s-nitem"><b>${esc(t)}</b><p>${esc(d)}</p></div>`).join('') : '<div class="s-empty"><p>새 공지사항이 없어요.</p></div>'}</div>` };
 PAGES.about = { html: () => `${head('딸기 Play 정보')}<div class="s-body s-white s-doc s-about"><div class="s-logo">${av(S.mascot || MASCOT, { pose: 'wave', expr: 'happy' })}</div><b class="jua">딸기 Play</b><p>버전 ${APP_VER}</p></div>` };
-const APP_VER = '0.55.0';
+const APP_VER = '0.59.0';
 function storageInfo() {
   const raw = (() => { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } })();
   const dPh = S.diary.posts.filter(p => p.img), cPh = Object.values(S.chats).flat().filter(m => m.i), prof = (S.prof.photos || []).filter(Boolean);
@@ -6991,6 +7092,7 @@ const vipNext = (n = vipStars()) => VIP_T.find(x => n < x.at);
 function vipMedal(t, s = 34) { const c = t ? t.col : '#c9cbd3', d = t ? t.dk : '#8a8fa0'; return `<svg viewBox="-20 -20 40 40" width="${s}" height="${s}"><path d="M-14,-14h28v14q0,12-14,18q-14-6-14-18z" fill="${c}" stroke="${d}" stroke-width="2.5"/><path d="M0,-8l2.6,5.2 5.8.8-4.2,4 1,5.8L0,5l-5.2,2.8 1-5.8-4.2-4 5.8-.8z" fill="#fff" opacity=".9"/></svg>`; }
 // 다른 파일(게임)에서 부르는 별 지급 함수
 window.addVipStars = function (n, why) {
+  if (n > 0 && typeof famPt === 'function') famPt('vip', n); // 팸 포인트: VIP 별 1개 +1P
   const before = vipStars(); S.vipStars = before + n; S.vipGot = S.vipGot || [];
   VIP_T.forEach(t => { if (before < t.at && S.vipStars >= t.at) {
     notify(`VIP ${t.name} 등급이 되었어요!`);
@@ -7458,6 +7560,7 @@ const GC_ITEMS = {
   gs_icsky: { kind: 'wear', cat: 'set', stars: 1, name: '하늘 구름 우주복' },
   ga_icmitt: { kind: 'wear', cat: 'acc', stars: 1, name: '폭신 털장갑' },
   sh_icpaw: { kind: 'wear', cat: 'shoes', stars: 1, name: '발바닥 슬리퍼' },
+  ge_icgift: { kind: 'mk', part: 'eye', stars: 4, name: '펭귄 눈꽃 눈' }, // 팸 미션 스페셜 선물 (가챠에서는 안 나옴)
   // 셀렉트샵 '꾸벅꾸벅 하우스' 상품 (가챠 아님: 가게에서 하나씩 삼)
   gi_dzlaptop: { kind: 'room', stars: 3, name: '반짝 노트북', anim: true },
   ga_dzbubble: { kind: 'wear', cat: 'acc', stars: 3, name: '생각 말풍선', anim: true },
@@ -7522,6 +7625,7 @@ const FAM_GACHAS = [
     look: { acc: 'ga_ichpeng', set: 'gs_icplush', top: null, bottom: null, shoes: 'sh_icpaw', eye: 'ge_icstar', mouth: 'gm_iccat', cheek: 'gc_icpink', accB: 'ga_iccap', accL: 'ga_icmitt', accR: null },
     look2: { acc: 'ga_ichbear', set: 'gs_icbear', top: null, bottom: null, shoes: 'sh_icpaw', cheek: 'gc_icpink', accB: null, accL: null, accR: null } },
 ];
+const GC_TIX_IC = '<svg viewBox="0 0 30 24" width="30" height="24"><rect x="2" y="3" width="26" height="18" rx="3" fill="#c04ae8" stroke="#fff" stroke-width="1.6"/><circle cx="15" cy="12" r="5" fill="#fff6b0"/></svg>'; // 무료 팸 가챠 티켓
 const gcEnded = g => !!(g.until && Date.now() >= Date.parse(g.until)); // 기간이 끝난 가챠
 const gcUntil = g => { const d = new Date(g.until); return `~ ${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
 const GC_CATS = [['vip', 'VIP 가챠', 'VIP만 뽑을 수 있는 특별한 가챠'], ['magic', '매직박스', '무엇이 나올지 모르는 신비한 상자'], ['gem', '젬가챠', '젬으로 뽑는 가챠'], ['cash', '캐시가챠', '캐시로 뽑는 가챠'], ['chara', '캐릭터', '캐릭터 아이템 가챠']];
@@ -7714,6 +7818,7 @@ PAGES.gbox = {
       <div class="gb-info"><h2>${esc(g.name)}</h2>${g.until ? `<p class="gb-until">${gcUntil(g)}</p>` : ''}<p>${esc(tr(g.desc)).replace(/\n/g, '<br>')}</p>
         <div class="gb-left">${prog}<button class="gb-rate" data-rate>확률 보기</button></div>
         <button class="gb-buy" data-buy ${done ? 'disabled' : ''}>${done ? (ended ? '기간이 끝났어요' : '모두 뽑았어요!') : `${gcCur(g)}<b>${fmt(g.price)}</b><span>뽑기</span>`}</button>
+        ${g.fam && !done && typeof fpTix === 'function' && fpTix() > 0 ? `<button class="gb-buy tix" data-buytix>${GC_TIX_IC}<b>무료 티켓 ${fpTix()}장</b><span>티켓으로 뽑기</span></button>` : ''}
         ${g.ten ? `<p class="gb-tenq">10회를 한 번에! <em>최소 ${gcStars(g.ten.min)} 아이템 1개 보장</em></p><button class="gb-buy ten" data-buy10>${gcCur(g)}<b>${fmt(g.ten.price)}</b><s>${fmt(g.ten.list)}</s><span>10회 뽑기</span></button>` : ''}</div>
       ${g.upgrade ? gcUpHtml(g, st) : ''}${g.superUp ? gcSupHtml(g, st) : ''}
       ${B ? `<div class="gb-bonus" data-try="${g.bonus}"><div class="gb-ribbon">보너스 이벤트</div><div class="gb-bface"><div class="gb-bglow"></div>${av(Lb, { vb: S.my.type === 'a' ? '30 80 140 120' : '20 40 160 120' })}</div>
@@ -7779,14 +7884,17 @@ PAGES.gbox = {
         c => { c.querySelector('.yes').onclick = () => { closeModal(); showPage(); }; c.querySelectorAll('[data-try]').forEach(t => t.onclick = () => gcTryModal(t.dataset.try)); });
     };
     const b = el.querySelector('[data-buy]'); if (b.disabled) return;
-    b.onclick = async () => {
+    const bt = el.querySelector('[data-buytix]'); if (bt) bt.onclick = () => b.onclick(true); // 무료 팸 가챠 티켓으로 뽑기
+    b.onclick = async tix => {
+      tix = tix === true && g.fam && typeof fpTix === 'function' && fpTix() > 0;
       const st = gcState(id); if (g.box && st.got.length >= g.items.length) return;
       if (gcEnded(g)) { toast('기간이 끝난 가챠예요'); return showPage(); }
+      if (tix) { if (!(await ask('무료 팸 가챠 티켓', `무료 팸 가챠 티켓 1장으로<br>'${esc(g.name)}'를 뽑을까요?`, '뽑기', '아니요'))) return; } else {
       if ((g.cats || []).includes('vip') && !vipTier()) return modal(`<h3>VIP 회원 전용 가챠예요</h3><p>VIP 가챠는 VIP 회원만 뽑을 수 있어요.<br>별 ${VIP_T[0].at}개를 모으면 VIP ${VIP_T[0].name} 회원이 돼요.<br>지금 모은 별: ${fmt(vipStars())}개</p><div class="row"><button class="no">닫기</button><button class="yes">VIP 안내</button></div>`, c => { c.querySelector('.no').onclick = closeModal; c.querySelector('.yes').onclick = () => { closeModal(); nav('vip'); }; });
       const gem = g.cur === 'gem', have = gem ? (S.gems || 0) : (S.coins || 0), unit = gem ? '젬' : '캐시', ga = gem ? '이' : '가', ro = gem ? '으로' : '로';
       if (have < g.price) return modal(`<h3>${unit}${ga} 부족해요</h3><p>${fmt(g.price)} ${unit}${ga} 필요해요.<br>지금 가진 ${unit}: ${fmt(have)}</p><div class="row"><button class="no">닫기</button><button class="yes">충전소</button></div>`, c => { c.querySelector('.no').onclick = closeModal; c.querySelector('.yes').onclick = () => { closeModal(); nav('charge', gem ? 'gem' : 'cash'); }; });
-      if (!(await ask(`${GC_TYPE[g.type]} 뽑기`, `${fmt(g.price)} ${unit}${ro} '${esc(g.name)}'<br>${GC_TYPE[g.type]}를 뽑을까요?`, '뽑기', '아니요'))) return;
-      const pick = gcPick(g), had = st.got.includes(pick); if (gem) S.gems -= g.price; else S.coins -= g.price; st.n = (st.n || 0) + 1; st.sp = (st.sp || 0) + gcSupPts(g, pick); st.cnt = st.cnt || {}; st.cnt[pick] = (st.cnt[pick] || 0) + 1; if (!had) st.got.push(pick); gcGive(pick);
+      if (!(await ask(`${GC_TYPE[g.type]} 뽑기`, `${fmt(g.price)} ${unit}${ro} '${esc(g.name)}'<br>${GC_TYPE[g.type]}를 뽑을까요?`, '뽑기', '아니요'))) return; }
+      const gem = g.cur === 'gem', pick = gcPick(g), had = st.got.includes(pick); if (tix) S.famTix.n--; else if (gem) S.gems -= g.price; else S.coins -= g.price; if (typeof famPt === 'function') famPt('gacha'); // 팸 포인트 +10P st.n = (st.n || 0) + 1; st.sp = (st.sp || 0) + gcSupPts(g, pick); st.cnt = st.cnt || {}; st.cnt[pick] = (st.cnt[pick] || 0) + 1; if (!had) st.got.push(pick); gcGive(pick);
       const bonusNow = gcBonusDone(g, st) && !st.bonus;
       if (bonusNow) { st.bonus = true; sendMail({ kind: 'makeup', item: g.bonus, art: 'mk_' + g.bonus, name: GC_ITEMS[g.bonus].name, rar: gcRar(g.bonus), from: 'momo', fromName: '딸기 Play', msg: g.box ? `매직박스 '${g.name}' 아이템을 모두 모은 보너스 보상이에요!` : `'${g.name}' 가챠를 ${g.bonusAt}번 뽑은 보너스 보상이에요!` }); }
       save(); saveSoc(); hud(); secretHint('gacha'); // 비밀 옷장 힌트
@@ -10642,12 +10750,12 @@ PAGES.quests = {
     const at = el.querySelector('[data-att]'); if (at) at.onclick = () => { const o = document.getElementById('qOver'); if (o) o.remove(); nav('attend'); };
     el.querySelectorAll('[data-sqq]').forEach(b => b.onclick = () => {
       const q = SQ_QUESTS.find(x => x.id === b.dataset.sqq); if (!q || !sqqReady(q)) return;
-      sqqState().got[q.id] = true; S.gems += q.gem; save(); saveSoc(); hud(); sqqDot();
+      sqqState().got[q.id] = true; S.gems += q.gem; save(); saveSoc(); hud(); sqqDot(); if (typeof famPt === 'function') famPt('quest'); // 팸 포인트 +5P
       toast(`젬 ${fmt(q.gem)}을 받았어요!`); re();
     });
     el.querySelectorAll('[data-q]').forEach(b => b.onclick = () => {
       const q = QUESTS.find(x => x.id === b.dataset.q); if (!q || !questReady(q)) return;
-      S.quests[q.id] = q.id === 'daily' ? today() : true; S.gems += q.gem; save(); hud(); sqqDot();
+      S.quests[q.id] = q.id === 'daily' ? today() : true; S.gems += q.gem; save(); hud(); sqqDot(); if (typeof famPt === 'function') famPt('quest'); // 팸 포인트 +5P
       toast(`젬 ${fmt(q.gem)}을 받았어요!`); re();
     });
   },
@@ -11030,6 +11138,197 @@ document.addEventListener('visibilitychange', () => {
   FAM_AWAY.home = gone >= (window.famAwayMs || FAM_AWAY_MAX);
   navReplace('famload');
 });
+// ---------- 팸 포인트 · 단계 (시즌 = 지금 팸 가챠의 기간) ----------
+// 4단계 · 한 단계에 250P · 4단계에서 1,000P가 되면 끝(Max) → 멤버 모두 무료 팸 가챠 티켓 1장
+const FP_MAX = 1000, FP_STEP = 250, FP_LAST = 4;
+const FP_GAIN = { gacha: 10, vip: 1, quest: 5, skin: 30 }; // 가챠 1번 · VIP 별 1개 · 퀘스트 보상 · 팸 스킨 구매
+const fpSeason = () => (typeof FAM_GACHAS !== 'undefined' && FAM_GACHAS.find(g => !gcEnded(g))) || null;
+const fpFamKey = () => S.fam ? (S.fam.netId || 'local') : null;
+const fpMine = () => { const s = fpSeason(), m = S.famPt; return s && m && m.s === s.id && m.f === fpFamKey() ? m.p : 0; };
+function fpOf(id) { // 멤버 한 명의 이번 시즌 포인트 (다른 사람은 서버 프로필에 올린 숫자)
+  if (id === FM_ME) return fpMine();
+  const s = fpSeason(), p = typeof PLX === 'function' ? PLX(id) : null, x = p && p.extra && p.extra.fp;
+  return s && x && x.s === s.id && S.fam && x.f === S.fam.netId ? (+x.p || 0) : 0;
+}
+const fpIds = () => S.fam ? [fmLeader(), ...fmSubs(), ...fmMems()] : [];
+const fpSum = () => fpIds().reduce((a, id) => a + fpOf(id), 0); // 이번 시즌 합계 (1,000P 넘어도 계속 셈 · 랭킹용)
+const fpTotal = () => Math.min(FP_MAX, fpSum());
+const fpStage = () => { const s = fpSeason(), st = S.fam && S.fam.stage; return s && st && st.s === s.id ? Math.min(FP_LAST, Math.max(1, st.n)) : 1; };
+function fpState() {
+  const n = fpStage(), t = fpTotal(), prog = Math.max(0, Math.min(1, (t - (n - 1) * FP_STEP) / FP_STEP));
+  return { n, t, prog, full: prog >= 1 && n < FP_LAST, max: prog >= 1 && n >= FP_LAST };
+}
+function fpHud() {
+  const h = fpState();
+  return `<span class="fr-st"><small>단계</small><b>${h.n}</b></span>` + (h.full ? `<i class="fr-bar lvup"><span>레벨업 시키기</span></i>` : `<i class="fr-bar${h.max ? ' max' : ''}"><em style="width:${(h.prog * 100).toFixed(1)}%"></em>${h.max ? '<span>Max</span>' : ''}</i>`);
+}
+// 포인트 받기 (팸에 들어 있고 시즌 중일 때만)
+window.famPt = (k, n = 1) => {
+  const s = fpSeason(), key = fpFamKey(); if (!s || !key || !FP_GAIN[k]) return;
+  if (!S.famPt || S.famPt.s !== s.id || S.famPt.f !== key) S.famPt = { s: s.id, f: key, p: 0 };
+  S.famPt.p += FP_GAIN[k] * n; S.famPt.t = Date.now();
+  if (!S.famPtAll || S.famPtAll.f !== key) S.famPtAll = { f: key, p: 0 }; S.famPtAll.p += FP_GAIN[k] * n; save(); // 시즌 상관없이 모은 포인트 (전체 랭킹)
+  if (typeof netSync === 'function') netSync(); fpCheck();
+};
+// 멤버들 포인트 다시 불러오기 (서버 프로필)
+async function fpRefresh() {
+  if (!S.fam) return;
+  const uids = fpIds().filter(id => id !== FM_ME && /^u:/.test(id)).map(id => id.slice(2));
+  if (uids.length && typeof netOn === 'function' && netOn()) { try { await netProfiles(uids); } catch (e) { } }
+  if (S.fam.netId && typeof netFamPull === 'function' && netOn()) { try { await netFamPull(); } catch (e) { } }
+  fpCheck();
+}
+// 4단계에서 1,000P → 이번 시즌 무료 팸 가챠 티켓 1장 (한 번만)
+function fpCheck() {
+  const s = fpSeason(); if (!s || !S.fam) return;
+  if (!fpState().max) return;
+  S.famTix = S.famTix && S.famTix.s === s.id ? S.famTix : { s: s.id, n: 0, got: false };
+  if (S.famTix.got) return;
+  S.famTix.got = true; S.famTix.n++; save();
+  toast('팸 포인트를 다 모았어요!\n무료 팸 가챠 티켓 1장을 받았어요', 2600);
+}
+const fpTix = () => { const s = fpSeason(), t = S.famTix; return s && t && t.s === s.id ? t.n : 0; };
+function fpLevelUp() { // 단계 바가 다 차면: 레벨업 시키기 (서버의 팸 정보는 리더만 바꿀 수 있음)
+  const h = fpState(); if (!h.full) return;
+  if (S.fam.netId && S.fam.leader) return toast('레벨업은 팸 리더만 시킬 수 있어요', 2200);
+  const s = fpSeason(); S.fam.stage = { s: s.id, n: h.n + 1 }; saveSoc(); save();
+  if (typeof netFamPush === 'function') netFamPush();
+  toast(`팸이 ${h.n + 1}단계가 됐어요!`, 2000); fpCheck();
+  const el = document.querySelector('#soc > .s-pg:last-child'); if (el && el._fpSync) el._fpSync(); else showPage();
+}
+const fpLeft = () => { const s = fpSeason(); if (!s) return null; const ms = Math.max(0, Date.parse(s.until) - Date.now()), d = Math.floor(ms / 864e5), hr = Math.floor(ms % 864e5 / 36e5); return d ? `${d}일 ${hr}시간` : `${hr}시간 ${Math.floor(ms % 36e5 / 6e4)}분`; };
+const FP_TIX_ART = `<svg viewBox="0 0 200 200" class="fp2-tix"><defs><radialGradient id="fpg" cx=".5" cy=".45" r=".55"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".7" stop-color="#e8ffd8" stop-opacity=".6"/><stop offset="1" stop-color="#bff0ff" stop-opacity=".2"/></radialGradient></defs>
+  <circle cx="100" cy="100" r="92" fill="url(#fpg)" stroke="#fff" stroke-width="3" opacity=".95"/><g transform="translate(100,104) rotate(8)"><rect x="-34" y="-50" width="76" height="98" rx="6" fill="#9a3ad8" transform="translate(12,6) rotate(10)"/><rect x="-38" y="-52" width="76" height="102" rx="6" fill="#c04ae8" stroke="#8a2ac0" stroke-width="3"/>
+  <circle cx="0" cy="-12" r="22" fill="#fff6b0" stroke="#fff" stroke-width="3"/><path d="M-22,-12 a22,22 0 0 1 44,0z" fill="#e8f6ff"/><path d="M-38,22 h76" stroke="#fff" stroke-width="2" stroke-dasharray="3 4" opacity=".8"/><text x="0" y="40" text-anchor="middle" font-family="Jua" font-size="15" fill="#fff">티켓</text></g>
+  ${[[38, 44, 6], [164, 58, 5], [150, 150, 7], [30, 140, 4]].map(([x, y, r]) => `<path d="M${x},${y - r * 2} L${x + r * .5},${y - r * .5} L${x + r * 2},${y} L${x + r * .5},${y + r * .5} L${x},${y + r * 2} L${x - r * .5},${y + r * .5} L${x - r * 2},${y} L${x - r * .5},${y - r * .5}Z" fill="#fff"/>`).join('')}</svg>`;
+PAGES.frpts = { // 팸 포인트: 시즌 남은 시간 · 합계 · 멤버 포인트
+  html: () => {
+    const s = fpSeason(), h = fpState(), tot = fpSum(), gotAll = !!(S.famTix && s && S.famTix.s === s.id && S.famTix.got);
+    const role = id => id === fmLeader() ? '리더' : fmSubs().includes(id) ? '부리더' : '멤버';
+    const rows = fpIds().map(id => ({ id, p: fpOf(id) })).sort((a, b) => b.p - a.p).map(({ id, p }) => { const me = id === FM_ME, pl = me ? null : PLX(id);
+      return `<div class="fp2-row"><span class="fp2-f">${me ? myFace(64) : pFace(pl, 64)}</span><div class="fp2-t"><small>${role(id)}</small><b>${ut(me ? S.name || '나' : pl ? pl.name : '')}</b><em>${fmDay(id)}</em></div><span class="fp2-p">+${fmt(p)}P</span></div>`; }).join('');
+    return `<div class="fp2"><div class="fp2-top">
+      <button class="fr-btn fp2-back" data-back aria-label="뒤로">${ic('back')}</button>
+      <span class="fp2-time"><i>⏱</i>${s ? `시즌 종료까지 ${fpLeft()}` : '지금은 시즌이 아니에요'}</span>
+      <button class="fp2-q" data-fpq aria-label="팸 포인트란?"><span class="fp2-qf">${pFace(PL('momo'), 60)}</span><b>포인트?</b></button>
+      <h2>${gotAll ? '이번 시즌 보상을<br>모두 받았어요!' : '팸 포인트 1,000P를 모으면<br>무료 팸 가챠 티켓을 받아요!'}</h2>
+      <div class="fp2-art">${FP_TIX_ART}${[['#ffd23f', 18, 22, 0], ['#5fd0ff', 78, 30, .6], ['#ff8a5a', 12, 66, 1.2]].map(([c, x, y, d]) => `<span class="fp2-bub" style="left:${x}%;top:${y}%;animation-delay:${d}s">${famStar(c, shade(c, .8))}</span>`).join('')}</div>
+      <p class="fp2-tot">합계 <b>${fmt(tot)}P</b> / ${fmt(FP_MAX)}P</p><i class="fp2-bar"><em style="width:${Math.min(100, tot / FP_MAX * 100).toFixed(1)}%"></em></i>
+      <button class="fp2-rw" data-fprw>시즌 보상 확인 ›</button></div>
+      <div class="fp2-sec">멤버 포인트</div><div class="fp2-list">${rows}</div></div>`;
+  },
+  bind: el => {
+    el.querySelector('[data-fpq]').onclick = () => nav('frptinfo');
+    el.querySelector('[data-fprw]').onclick = () => { const s = fpSeason(); if (s) nav('gbox', s.id); else toast('지금은 시즌이 아니에요'); }; // 이번 시즌 팸 가챠
+    if (Date.now() - (PAGES.frpts._t || 0) > 8000) { PAGES.frpts._t = Date.now(); fpRefresh().then(() => { if (document.contains(el) && NAV.length && NAV[NAV.length - 1].key === 'frpts') showPage(); }); } // 열 때 한 번 멤버 포인트 새로 불러옴
+  },
+};
+// ---------- 팸 랭킹: 이번 시즌 · 전체 (같은 언어 서버의 팸끼리 · 50등까지) ----------
+const RK = { data: null, at: 0 };
+function rkPts(id, fam, all, sid) { // 멤버 한 명이 그 팸에서 모은 포인트 (이번 시즌 / 전체) · sid: 끝난 시즌을 셀 때
+  const s = sid ? { id: sid } : fpSeason();
+  if (id === FM_ME) { const m = all ? S.famPtAll : S.famPt; return m && m.f === fam && (all || (s && m.s === s.id)) ? m.p : 0; }
+  const p = PLX(id), x = p && p.extra && (all ? p.extra.fpa : p.extra.fp);
+  return x && x.f === fam && (all || (s && x.s === s.id)) ? (+x.p || 0) : 0;
+}
+function rkList(all, sid) {
+  const fams = (RK.data || []).slice();
+  if (S.fam && !fams.some(f => f.netId && f.netId === S.fam.netId)) fams.push(Object.assign({}, S.fam, { netId: S.fam.netId || 'local' })); // 서버에 없으면 내 팸만이라도
+  return fams.map(f => { const ids = [f.leader || FM_ME, ...(f.subs || []), ...(f.members || [])];
+    return { f, mine: !!(S.fam && (f.netId === (S.fam.netId || 'local'))), p: ids.reduce((a, id) => a + rkPts(id, f.netId, all, sid), 0) }; })
+    .sort((a, b) => b.p - a.p || String(a.f.name).localeCompare(String(b.f.name))).map((r, i) => Object.assign(r, { rank: i + 1 }));
+}
+async function rkLoad() {
+  if (Date.now() - RK.at < 15000) return;
+  RK.at = Date.now();
+  try { RK.data = typeof netFamRank === 'function' ? await netFamRank() : null; } catch (e) { RK.data = null; }
+}
+// 시즌 랭킹 보상: 시즌이 끝나면 1·2·3등 팸의 멤버 모두에게 우체통으로 (한 시즌에 한 번)
+const RK_PRIZE = { 1: { kind: 'coins', n: 100 }, 2: { kind: 'gems', n: 10000 }, 3: { kind: 'gems', n: 5000 } };
+async function rkSeasonEnd() {
+  if (typeof FAM_GACHAS === 'undefined' || !S.fam || !S.fam.netId || typeof netOn !== 'function' || !netOn()) return;
+  S.rkGot = S.rkGot || {};
+  for (const g of FAM_GACHAS.filter(g => gcEnded(g) && !S.rkGot[g.id])) {
+    let data; try { data = await netFamRank(); } catch (e) { return; } if (!data) return; // 서버에서 못 불러오면 다음에 다시
+    RK.data = data; RK.at = Date.now();
+    const me = rkList(false, g.id).find(r => r.mine), P = me && me.p > 0 && RK_PRIZE[me.rank];
+    S.rkGot[g.id] = { rank: me ? me.rank : 0, t: Date.now() }; save();
+    if (P) { sendMail(Object.assign({ from: 'momo', fromName: '모모', msg: `'${g.name}' 시즌 팸 랭킹 ${me.rank}등 보상이에요! 팸 친구들과 함께 고생 많았어요.` }, P)); toast(`팸 랭킹 ${me.rank}등! 보상을 우체통으로 보냈어요`, 2600); }
+  }
+}
+setTimeout(() => rkSeasonEnd(), 8000); setInterval(() => rkSeasonEnd(), 10 * 60 * 1000); // 켤 때 · 10분마다 확인
+const RK_CUP = `<svg viewBox="0 0 64 56" width="56" height="50"><path d="M16 6h32v14c0 12-7 20-16 20s-16-8-16-20z" fill="#fff"/><path d="M16 10H6c0 10 5 16 12 16M48 10h10c0 10-5 16-12 16" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="28" y="38" width="8" height="8" fill="#fff"/><rect x="18" y="46" width="28" height="7" rx="3" fill="#fff"/><path d="M32 13l2.4 5 5.4.7-4 3.7 1 5.4-4.8-2.6-4.8 2.6 1-5.4-4-3.7 5.4-.7z" fill="#22b8e8"/></svg>`;
+const rkNo = n => n > 99 ? '99+' : String(n);
+PAGES.frrank = {
+  html: tab => {
+    const all = tab === 'all', s = fpSeason(), L = rkList(all), me = L.find(r => r.mine);
+    const row = r => `<div class="rk-row${r.mine ? ' me' : ''}"><b class="rk-n r${r.rank}">${rkNo(r.rank)}</b><span class="rk-ic">${famIcon(r.f.icon, 58)}</span><div class="rk-t"><b>${ut(r.f.name)}</b><small>${famCount(r.f)} / ${famMax(r.f)}</small></div><span class="rk-p">${fmt(r.p)}P</span></div>`;
+    return `<div class="rk"><div class="rk-h"><button class="fr-btn rk-back" data-back aria-label="뒤로">${ic('back')}</button><h2>랭킹</h2><span class="rk-cup" aria-hidden="true">${RK_CUP}</span></div>
+      <div class="rk-tabs"><button class="${all ? '' : 'on'}" data-rkt="season">이번 시즌</button><button class="${all ? 'on' : ''}" data-rkt="all">전체</button></div>
+      <div class="rk-sc">${all ? '' : `<div class="rk-ban"><small>지금 팸 가챠</small><h3>${s ? esc(s.name) : '지금은 시즌이 아니에요'}</h3>${s ? `<p>시즌 종료까지 ${fpLeft()}</p>` : ''}<button class="rk-rw" data-rkrw>랭킹 보상</button></div>`}
+      <div class="rk-list">${L.slice(0, 50).map(row).join('') || '<p class="rk-none">아직 팸이 없어요.</p>'}</div></div>
+      ${me ? `<div class="rk-mine">${row(me)}</div>` : ''}</div>`;
+  },
+  bind: (el, tab) => {
+    el.querySelectorAll('[data-rkt]').forEach(b => b.onclick = () => navReplace('frrank', b.dataset.rkt));
+    const rw = el.querySelector('[data-rkrw]'); if (rw) rw.onclick = () => modal(`<div class="rk-m"><button class="rk-mx" data-x aria-label="닫기">${ic('close')}</button>
+      <div class="rk-mart"><div class="rk-mav">${av(MOMO, { pose: 'wave', expr: 'wink' })}</div><div class="rk-medal">${RK_CUP.replace(/#fff/g, '#ffd23f').replace('#22b8e8', '#fff')}<b>1</b></div></div>
+      <h3>랭킹 보상</h3><p class="rk-mlead">팸 포인트 랭킹은 같은 언어 서버의 팸끼리 겨뤄요.<br>이번 시즌 랭킹은 이번 시즌에 모은 포인트로,<br>전체 랭킹은 지금까지 모은 포인트로 정해져요.</p>
+      <p class="rk-mtx">랭킹은 50등까지 보여 주고,<br>우리 팸 순위는 맨 아래에 늘 나와요.<br><br>시즌이 끝나면 이번 시즌 랭킹 1·2·3등 팸의<br>멤버 모두에게 우체통으로 보상을 보내 드려요!</p>
+      <div class="rk-prize"><p><b class="r1">1등</b>100 캐시</p><p><b class="r2">2등</b>10,000 젬</p><p><b class="r3">3등</b>5,000 젬</p></div><p class="rk-mtx2">팸 포인트가 0P인 팸은 보상을 받을 수 없어요.<br>다 같이 힘을 모아 1등에 도전해 봐요!</p></div>`, c => c.querySelector('[data-x]').onclick = closeModal);
+    if (Date.now() - RK.at > 15000) rkLoad().then(() => { if (document.contains(el) && NAV.length && NAV[NAV.length - 1].key === 'frrank') showPage(); });
+  },
+};
+window.rkTest = { mails: () => mail().filter(m => /랭킹/.test(m.msg || '')).map(m => m.kind + ':' + m.n), end: () => { FAM_GACHAS[0].until = new Date(Date.now() - 1000).toISOString(); }, claim: () => rkSeasonEnd(), got: () => S.rkGot || {}, list: all => rkList(all).map(r => [r.rank, r.f.name, r.p, r.mine]), load: () => { RK.at = 0; return rkLoad(); }, fake: n => { const s = fpSeason(); RK.data = Array.from({ length: n }, (_, i) => { const id = 'u:rkf' + i; if (!PL(id)) PLAYERS.push({ id, uid: 'rkf' + i, net: true, name: '가짜' + i, look: defaultLook('f'), extra: { fp: { s: s.id, f: 'rkfam' + i, p: (n - i) * 10 + 500 }, fpa: { f: 'rkfam' + i, p: (n - i) * 30 + 900 } } }); return { netId: 'rkfam' + i, name: '팸 ' + (i + 1), icon: ['cat', 'rabbit', 'star', 'bear'][i % 4], leader: id, subs: [], members: [] }; }); RK.at = Date.now(); } }; // 테스트용
+// ---------- 팸 미션: 시즌 동안 팸 2단계 달성 → 스페셜 선물 (우체통) ----------
+const FM_MIS = { stage: 2, gift: 'ge_icgift' };
+const fmMisSt = () => { const s = fpSeason(), m = S.famMis; return s && m && m.s === s.id ? m : null; };
+const fmMisDone = () => fpStage() >= FM_MIS.stage;
+const fmEnd = () => { const s = fpSeason(); if (!s) return ''; const d = new Date(s.until); return `${d.getMonth() + 1}월 ${d.getDate()}일 ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')} 종료`; };
+PAGES.frmis = {
+  html: () => {
+    const s = fpSeason(), done = s && fmMisDone(), got = !!fmMisSt(), G = GC_ITEMS[FM_MIS.gift];
+    const h = fpState(), prog = done ? 1 : Math.min(1, h.t / (FP_STEP * (FM_MIS.stage - 1)));
+    const L = Object.assign({}, S.my.type === 'a' ? defaultLook('f') : S.my, { eye: FM_MIS.gift });
+    const btn = !s ? `<button class="mi-btn off" disabled>기간이 끝났어요</button>` : got ? `<button class="mi-btn off" disabled>보상을 받았어요</button>` : done ? `<button class="mi-btn" data-migot>보상 받기</button>` : `<button class="mi-btn off" disabled>미션을 깨면 받을 수 있어요</button>`;
+    return `<div class="mi"><button class="mi-x" data-back aria-label="닫기">${ic('close')}</button>
+      <div class="mi-top"><div class="mi-shelf"><span class="mi-plant"></span><span class="mi-plant b"></span><span class="mi-frame"></span><span class="mi-glass"></span></div>
+        <p class="mi-say">다 같이 힘을 모아<br>멋진 보상을 받아요!</p><span class="mi-star">${famStar('#ffd23f', '#e0a81a')}</span><div class="mi-av">${av(MOMO, { pose: 'wave', expr: 'wink' })}</div></div>
+      <div class="mi-board"><div class="mi-title">팸 미션</div><span class="mi-star2">${famStar('#5fd0ff', '#2f9fd8')}</span>
+        <div class="mi-in"><div class="mi-row1"><button class="mi-q" data-miq aria-label="팸 미션 안내">?</button><span class="mi-end">${s ? fmEnd() : '지금은 시즌이 아니에요'}</span></div>
+          <div class="mi-mis"><div class="mi-badge${done ? ' done' : ''}">${famStar('#5fd0ff', '#2f9fd8')}${done ? '<b>완료!</b>' : `<b class="n">${FM_MIS.stage}</b>`}</div>
+            <div class="mi-t"><p><em>팸 ${FM_MIS.stage}단계</em>를 달성해서<br>스페셜 선물을 받아요!</p><i class="mi-bar"><em style="width:${(prog * 100).toFixed(1)}%"></em></i></div></div></div></div>
+      <div class="mi-gift"><div class="mi-rib">스페셜 선물</div><div class="mi-ball"><div class="mi-face">${av(L, { vb: L.type === 'a' ? '30 80 140 120' : '20 40 160 120' })}</div></div>
+        <b class="mi-gn">${esc(G.name)}</b><small class="mi-gk">메이크업 · ${RAR_NAME[gcRar(FM_MIS.gift)]}</small>${btn}</div>
+      <ul class="mi-notes"><li>팸 미션은 팸에 들어 있는 멤버라면 누구나 할 수 있어요.</li><li>팸이 ${FM_MIS.stage}단계가 되면 미션을 깬 거예요. 팸 단계는 팸 포인트를 모아 팸 리더가 '레벨업 시키기'로 올려요.</li>
+        <li>보상은 시즌 동안 이 화면에서 받아야 해요. 시즌이 끝나면 받을 수 없으니 꼭 기간 안에 받아 주세요.</li><li>받은 보상은 우체통으로 보내 드려요. 우체통에서 받으면 옷장의 메이크업에 들어가요.</li><li>보상은 시즌마다 한 사람당 한 번만 받을 수 있어요.</li></ul></div>`;
+  },
+  bind: el => {
+    el.querySelector('[data-miq]').onclick = () => el.querySelector('.mi-notes').scrollIntoView({ behavior: 'smooth' });
+    el.querySelector('.mi-ball').onclick = () => gcTryModal(FM_MIS.gift); // 착용샷
+    const g = el.querySelector('[data-migot]'); if (g) g.onclick = () => {
+      const s = fpSeason(); if (!s || !fmMisDone() || fmMisSt()) return showPage();
+      const G = GC_ITEMS[FM_MIS.gift]; S.famMis = { s: s.id, t: Date.now() }; save();
+      sendMail({ kind: 'makeup', item: FM_MIS.gift, art: 'mk_' + FM_MIS.gift, name: G.name, rar: gcRar(FM_MIS.gift), from: 'momo', fromName: '모모', msg: `팸 미션 스페셜 선물이에요! 받으면 옷장의 메이크업에 들어가요.` });
+      toast('스페셜 선물을 우체통으로 보냈어요!', 2200); showPage();
+    };
+  },
+};
+window.misTest = { done: () => fmMisDone(), got: () => !!fmMisSt() }; // 테스트용
+PAGES.frptinfo = { // 팸 포인트란? (설명)
+  html: () => `<div class="fpi"><div class="fpi-h"><h2>팸 포인트란?</h2><button class="fpi-x" data-back aria-label="닫기">${ic('close')}</button></div>
+    <div class="fpi-sc"><p class="fpi-sub">팸 멤버들이 딸기 Play에서<br>여러 가지 활동을 하면 모이는 포인트예요!</p>
+    <div class="fpi-art">${[['#5fd0ff', 4, 30, 1.3], ['#ffd23f', 76, 8, 1.5], ['#ffd23f', 14, 50, 1], ['#5fd0ff', 70, 56, 1.1]].map(([c, x, y, sc], i) => `<span class="fpi-st" style="left:${x}%;top:${y}%;transform:scale(${sc});animation-delay:${i * .5}s">${famStar(c, shade(c, .8))}</span>`).join('')}<div class="fpi-av">${av(MOMO, { pose: 'cheer', expr: 'happy' })}</div></div>
+    <div class="fpi-card"><p class="fpi-lead">팸 포인트로 매일의 딸기 Play가 더 특별해져요!<br>포인트를 모으면 우리 팸에서만 뽑을 수 있는<br>팸 가챠의 무료 티켓을 받을 수 있어요!</p>
+      <div class="fpi-hr"><span>${famStar('#5fd0ff', '#2f9fd8')}</span><span>${famStar('#ffd23f', '#e0a81a')}</span></div>
+      <h3>팸 포인트를 모으면 어떤 점이 좋나요?</h3><p>멤버들이 모은 포인트로 팸 단계가 올라가요. (1~4단계)<br>단계 바가 다 차면 팸 룸에서 '레벨업 시키기'를 눌러<br>다음 단계로 올릴 수 있어요. (팸 리더만)<br>4단계에서 1,000P를 다 모으면<br>멤버 모두 무료 팸 가챠 티켓 1장을 받아요!</p>
+      <h3>팸 포인트는 어떻게 모으나요?</h3><p>가챠를 1번 뽑으면 +10P<br>VIP 별을 1개 받으면 +1P<br>퀘스트 보상을 받으면 +5P<br>팸 스킨을 사면 +30P</p>
+      <h3>시즌이 뭐예요?</h3><p>팸 포인트는 시즌마다 새로 모아요.<br>시즌이 끝나면 포인트와 단계가 처음부터 다시 시작돼요.<br>팸 가챠는 그 시즌에만 뽑을 수 있으니 놓치지 마세요!</p>
+      <h3>누가 포인트를 모을 수 있나요?</h3><p>팸에 들어 있는 멤버라면 누구나 모을 수 있어요!<br>팸에 들어가기 전에 한 활동은 포인트가 되지 않아요.</p></div>
+    <p class="fpi-more">더 자세한 내용은 도움말에서 확인해 주세요!</p><button class="fpi-btn" data-fphelp>팸 포인트 더 알아보기</button></div></div>`,
+  bind: el => { el.querySelector('[data-fphelp]').onclick = () => nav('frhelp'); },
+};
+window.famPtTest = ({ st: () => fpState(), add: (k, n) => famPt(k, n), setMine: p => { const s = fpSeason(); S.famPt = { s: s.id, f: fpFamKey(), p }; save(); }, tix: () => fpTix(), lv: () => fpLevelUp(), hud: () => fpHud() }); // 테스트용
 // ---- 팸 룸 그림 (직접 그림) ----
 function frBuild(skinId) {
   const T = frSkin(skinId || (S.fam && S.fam.skin)), N = 12, H = 168, B = new Set(), I = sqIso, P = sqP;
@@ -11135,8 +11434,8 @@ const FR_IC = {
 };
 const FR_HUD = () => `<div class="fr-hud">
   <button class="fr-btn fr-home" data-frhome aria-label="가든으로">${FR_IC.home}</button>
-  <button class="fr-stage" data-soon aria-label="팸 단계"><span class="fr-st"><small>단계</small><b>1</b></span><i class="fr-bar"><em></em></i></button>
-  <div class="fr-side">${[['rank', '랭킹'], ['mission', '미션'], ['gacha', '가챠']].map(([k, n]) => `<button class="fr-bub" ${k === 'gacha' ? 'data-frgc' : 'data-soon'} aria-label="${n}"><i>${FR_IC[k]}</i><span>${n}</span></button>`).join('')}</div>
+  <button class="fr-stage" data-frstage aria-label="팸 단계">${fpHud()}</button>
+  <div class="fr-side">${[['rank', '랭킹'], ['mission', '미션'], ['gacha', '가챠']].map(([k, n]) => `<button class="fr-bub" ${k === 'gacha' ? 'data-frgc' : k === 'rank' ? 'data-frrank' : 'data-frmis'} aria-label="${n}"><i>${FR_IC[k]}</i><span>${n}</span></button>`).join('')}</div>
   <div class="fr-tools">${[['cam', '사진 찍기'], ['key', '대화'], ['bell', '알림']].map(([k, n]) => `<button class="fr-btn" ${k === 'key' ? 'data-frkey' : k === 'cam' ? 'data-frcam' : 'data-frbell'} aria-label="${n}">${FR_IC[k]}</button>`).join('')}</div>
   ${emoBarHtml('frIn', 'frMsg', 60, true).replace('class="emob"', 'class="emob fr-in"')}
   <button class="rmmenu fr-menu" data-frmenu aria-label="메뉴"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M5 7h14M5 12h14M5 17h14" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></button>
@@ -11152,7 +11451,7 @@ PAGES.famroom = {
     // 대화 기록 (팸에 저장, 최근 60줄)
     const F = S.fam; F.chat = F.chat || [];
     const addLine = l => { F.chat.push(Object.assign({ t: Date.now() }, l)); if (F.chat.length > 60) F.chat.splice(0, F.chat.length - 60); saveSoc(); drawLog(); };
-    const line = l => l.sys ? `<p class="sys">${ut(l.text)}</p>` : `<p><b>${ut(l.name)}</b> ${ut(l.s ? '(이모티콘)' : l.text)}</p>`;
+    const line = l => l.sys ? `<p class="sys">${esc(l.text)}</p>` : `<p><b>${ut(l.name)}</b> ${l.s ? esc('(이모티콘)') : ut(l.text)}</p>`; // 알림 줄은 번역 · 유저가 쓴 말은 그대로
     const drawLog = () => { const last = F.chat[F.chat.length - 1]; el.querySelector('#frLog').innerHTML = last ? line(last) : ''; const L = el.querySelector('#frLines'); L.innerHTML = F.chat.map(line).join(''); L.scrollTop = L.scrollHeight; };
     const ent = NAV[NAV.length - 1]; if (ent && !ent.entered) { ent.entered = true; addLine({ sys: true, text: `${S.name || '나'}님이 팸에 들어왔어요.` }); } // 메뉴 화면에서 돌아올 때는 다시 안 남김
     el.querySelector('[data-frlog]').onclick = () => { const box = el.querySelector('#frLogBox'); box.classList.toggle('open'); el.querySelector('[data-frlog]').setAttribute('aria-label', box.classList.contains('open') ? '대화 기록 접기' : '대화 기록 펼치기'); drawLog(); };
@@ -11168,6 +11467,11 @@ PAGES.famroom = {
     el.querySelector('[data-frbell]').onclick = () => nav('frnoti');
     el.querySelectorAll('[data-soon]').forEach(b => b.onclick = () => toast('아직 준비 중이에요'));
     el.querySelector('[data-frgc]').onclick = () => nav('gbox', 'icatch'); // 팸 가챠
+    el.querySelector('[data-frrank]').onclick = () => nav('frrank', 'season'); // 팸 랭킹
+    el.querySelector('[data-frmis]').onclick = () => nav('frmis'); // 팸 미션
+    const stg = el.querySelector('[data-frstage]'); stg.onclick = () => { const h = fpState(); if (h.full) fpLevelUp(); else nav('frpts'); }; // 바가 다 차면 레벨업 · 아니면 팸 포인트
+    const syncStage = () => { if (!document.contains(stg)) return clearInterval(stg._t); stg.innerHTML = fpHud(); };
+    fpRefresh().then(syncStage); stg._t = setInterval(() => fpRefresh().then(syncStage), 30000); el._fpSync = syncStage;
   },
 };
 window.frInfo = () => ({ top: NAV.length ? NAV[NAV.length - 1].key : '가든', vb: SQ && SQ.vb ? SQ.vb.map(Math.round) : null }); // 테스트용
@@ -11290,7 +11594,7 @@ PAGES.frskin = {
       if (!frCanSkin()) return toast('팸 스킨은 팸 리더만 살 수 있어요', 2200);
       if ((S.coins || 0) < FR_SKIN_PRICE) return toast(`캐시가 부족해요 (${FR_SKIN_PRICE} 캐시 필요)`);
       if (!(await ask('스킨 구매', `'${esc(sk.name)}' 스킨을<br>${FR_SKIN_PRICE} 캐시로 살까요?`, '구매', '아니요'))) return;
-      S.coins -= FR_SKIN_PRICE; frOwned().push(sk.id); frSetSkin(sk.id); hud();
+      S.coins -= FR_SKIN_PRICE; frOwned().push(sk.id); frSetSkin(sk.id); hud(); famPt('skin'); // 팸 포인트
       toast(`'${sk.name}' 스킨을 사서 팸 룸에 적용했어요!`, 2200); if (pages) FS.scroll = pages.scrollLeft; showPage();
     };
     if (pages) { // 한 장(6개)씩 넘어가는 상점 + 스크롤바
@@ -11637,6 +11941,7 @@ PAGES.frhelp = {
     <h4>메뉴</h4><p>스킨 설정·스킨 상점에서 팸 룸을 꾸미고, 업그레이드로 최대 인원을 늘리고, 초대에서 친구를 초대할 수 있어요. 멤버에서 리더는 부리더 임명·강등·추방·리더 위임을 할 수 있어요.</p>
     <h4>대화와 공지</h4><p>대화에서 팸 친구들과 이야기하고, 리더는 공지를 올릴 수 있어요.</p>
     <h4>팸 찾기</h4><p>유형·팸 이름·팸 코드로 다른 팸을 찾아볼 수 있어요. 이미 팸에 들어가 있으면 가입 신청은 할 수 없어요.</p>
+    <h4>팸 포인트</h4><p>팸 룸 위쪽의 단계 바를 누르면 이번 시즌에 멤버들이 모은 포인트를 볼 수 있어요. 가챠 뽑기 +10P, VIP 별 1개 +1P, 퀘스트 보상 +5P, 팸 스킨 구매 +30P를 받아요. 한 단계에 250P씩, 4단계에서 1,000P가 되면 멤버 모두 무료 팸 가챠 티켓 1장을 받아요. 바가 다 차면 리더가 '레벨업 시키기'로 다음 단계로 올려요. 시즌이 끝나면 포인트와 단계는 처음부터 다시 시작해요.</p>
     <h4>팸 탈퇴</h4><p>리더는 다른 멤버가 있으면 먼저 리더를 넘겨야 탈퇴할 수 있어요.</p></div>`,
 };
 window.fsCode = () => famCode(S.fam); // 테스트용
@@ -11803,7 +12108,7 @@ async function netSearch(tab, q) {
 
 // ---------- 내 프로필 · 게임 저장 올리기 ----------
 const netPub = () => ({ id: NET.uid, name: (S.name || '').slice(0, 40), code: (S.prof && S.prof.code) || null, status: ((S.prof && S.prof.status) || '').slice(0, 120), look: S.my || null,
-  ppic: S.ppic ? { bg: S.ppic.bg, look: S.ppic.look } : null, room: S.room ? { wall: S.room.wall, floor: S.room.floor, items: S.room.items || [], pets: S.room.pets || [] } : null, extra: { planet: S.planet || null, atl: typeof atlLv === 'function' ? atlLv() : 1, foot: (S.diary && S.diary.total) || 0, srv: LANG } });
+  ppic: S.ppic ? { bg: S.ppic.bg, look: S.ppic.look } : null, room: S.room ? { wall: S.room.wall, floor: S.room.floor, items: S.room.items || [], pets: S.room.pets || [] } : null, extra: { planet: S.planet || null, atl: typeof atlLv === 'function' ? atlLv() : 1, foot: (S.diary && S.diary.total) || 0, fp: S.famPt && S.famPt.f && S.famPt.f !== 'local' ? { s: S.famPt.s, f: S.famPt.f, p: S.famPt.p } : null, fpa: S.famPtAll && S.famPtAll.f && S.famPtAll.f !== 'local' ? { f: S.famPtAll.f, p: S.famPtAll.p } : null, srv: LANG } });
 async function netSync() {
   if (!netOn() || !S.my || window.__noSave) return;
   const p = netPub(), js = JSON.stringify(p);
@@ -12098,6 +12403,15 @@ async function netLoadFams() {
     return NET.fams;
   } catch (e) { netLog('fams ' + e.message); return []; }
 }
+// 팸 랭킹: 같은 언어 서버의 모든 팸 + 멤버 프로필(포인트)
+async function netFamRank() {
+  if (!netOn()) return null;
+  const [fs, ms] = await Promise.all([sbFetch('/rest/v1/fams?limit=500'), sbFetch('/rest/v1/fam_members?limit=5000')]);
+  const fams = (fs || []).filter(f => ((f.data && f.data.srv) || 'ko') === LANG).map(f => netFamEntry(f, ms || []));
+  const ids = new Set(fams.map(f => f.netId)), uids = [...new Set((ms || []).filter(m => ids.has(m.fam_id)).map(m => m.user_id))].filter(u => u !== NET.uid);
+  for (let i = 0; i < uids.length; i += 80) await netProfiles(uids.slice(i, i + 80)).catch(() => { });
+  return fams;
+}
 async function netFamCreate() { // 팸을 만들면 서버에도
   if (!netOn() || !S.fam || S.fam.netId) return;
   const data = netFamData();
@@ -12105,7 +12419,7 @@ async function netFamCreate() { // 팸을 만들면 서버에도
     await sbFetch('/rest/v1/fam_members', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: { fam_id: f.id, user_id: NET.uid, role: 'leader' } });
     S.fam.netId = f.id; saveSoc(); netFamJoinCh(); } catch (e) { toast(`팸을 서버에 올리지 못했어요. ${e.message}`, 2600); }
 }
-const netFamData = () => { const F = S.fam; F.srv = F.srv || LANG; return { srv: F.srv, name: F.name, intro: F.intro || '', icon: F.icon, invite: F.invite, act: F.act, age: F.age || [], lang: F.lang || [], purpose: F.purpose || [], made: F.made, skin: F.skin || 'cozy', max: F.max || null, notice: F.notice || null, skins: F.skins || ['cozy'] }; };
+const netFamData = () => { const F = S.fam; F.srv = F.srv || LANG; return { srv: F.srv, name: F.name, intro: F.intro || '', icon: F.icon, invite: F.invite, act: F.act, age: F.age || [], lang: F.lang || [], purpose: F.purpose || [], made: F.made, skin: F.skin || 'cozy', max: F.max || null, notice: F.notice || null, skins: F.skins || ['cozy'], stage: F.stage || null }; };
 async function netFamPush() { if (!(netOn() && S.fam && S.fam.netId && !S.fam.leader)) return; const js = JSON.stringify(netFamData()); if (js === NET.lastFam) return; NET.lastFam = js; await sbFetch(`/rest/v1/fams?id=eq.${S.fam.netId}`, { method: 'PATCH', headers: { Prefer: 'return=minimal' }, body: { data: netFamData(), updated_at: new Date().toISOString() } }).catch(() => { }); }
 // 서버의 팸 정보로 내 팸을 맞춤 (멤버 · 리더 · 이름 등)
 async function netFamPull() {
