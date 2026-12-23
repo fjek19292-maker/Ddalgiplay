@@ -6202,7 +6202,7 @@ PAGES.delav = {
 };
 PAGES.notice = { html: () => `${head('공지사항')}<div class="s-body s-white s-notice">${typeof NEWS !== 'undefined' && NEWS.length ? NEWS.map(([t, d]) => `<div class="s-nitem"><b>${esc(t)}</b><p>${esc(d)}</p></div>`).join('') : '<div class="s-empty"><p>새 공지사항이 없어요.</p></div>'}</div>` };
 PAGES.about = { html: () => `${head('딸기 Play 정보')}<div class="s-body s-white s-doc s-about"><div class="s-logo">${av(S.mascot || MASCOT, { pose: 'wave', expr: 'happy' })}</div><b class="jua">딸기 Play</b><p>버전 ${APP_VER}</p></div>` };
-const APP_VER = '0.60.0';
+const APP_VER = '0.60.1';
 function storageInfo() {
   const raw = (() => { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } })();
   const dPh = S.diary.posts.filter(p => p.img), cPh = Object.values(S.chats).flat().filter(m => m.i), prof = (S.prof.photos || []).filter(Boolean);
@@ -7872,7 +7872,7 @@ PAGES.gbox = {
       if (!picks.some(x => GC_ITEMS[x].stars >= T.min)) { // 보장: 마지막 한 번은 ★3 이상 중에서 (확률 비율 그대로)
         const W = gcWeights(g).filter(w => GC_ITEMS[w.id].stars >= T.min), sum = W.reduce((a, w) => a + w.p, 0); let r = Math.random() * sum, pk = W[W.length - 1].id;
         for (const w of W) { r -= w.p; if (r < 0) { pk = w.id; break; } } picks[9] = pk; }
-      if (gem) S.gems -= T.price; else S.coins -= T.price;
+      if (gem) S.gems -= T.price; else S.coins -= T.price; if (typeof famPt === 'function') famPt('gacha', 10); /* 팸 포인트 */
       st.n = (st.n || 0) + 10; st.cnt = st.cnt || {};
       const fresh = picks.map(pk => { const isNew = !st.got.includes(pk); st.cnt[pk] = (st.cnt[pk] || 0) + 1; st.sp = (st.sp || 0) + gcSupPts(g, pk); if (isNew) st.got.push(pk); gcGive(pk); return isNew; });
       const bonusNow = gcBonusDone(g, st) && !st.bonus;
@@ -7895,7 +7895,7 @@ PAGES.gbox = {
       const gem = g.cur === 'gem', have = gem ? (S.gems || 0) : (S.coins || 0), unit = gem ? '젬' : '캐시', ga = gem ? '이' : '가', ro = gem ? '으로' : '로';
       if (have < g.price) return modal(`<h3>${unit}${ga} 부족해요</h3><p>${fmt(g.price)} ${unit}${ga} 필요해요.<br>지금 가진 ${unit}: ${fmt(have)}</p><div class="row"><button class="no">닫기</button><button class="yes">충전소</button></div>`, c => { c.querySelector('.no').onclick = closeModal; c.querySelector('.yes').onclick = () => { closeModal(); nav('charge', gem ? 'gem' : 'cash'); }; });
       if (!(await ask(`${GC_TYPE[g.type]} 뽑기`, `${fmt(g.price)} ${unit}${ro} '${esc(g.name)}'<br>${GC_TYPE[g.type]}를 뽑을까요?`, '뽑기', '아니요'))) return; }
-      const gem = g.cur === 'gem', pick = gcPick(g), had = st.got.includes(pick); if (tix) S.famTix.n--; else if (gem) S.gems -= g.price; else S.coins -= g.price; if (typeof famPt === 'function') famPt('gacha'); // 팸 포인트 +10P st.n = (st.n || 0) + 1; st.sp = (st.sp || 0) + gcSupPts(g, pick); st.cnt = st.cnt || {}; st.cnt[pick] = (st.cnt[pick] || 0) + 1; if (!had) st.got.push(pick); gcGive(pick);
+      const gem = g.cur === 'gem', pick = gcPick(g), had = st.got.includes(pick); if (tix) S.famTix.n--; else if (gem) S.gems -= g.price; else S.coins -= g.price; if (typeof famPt === 'function') famPt('gacha'); /* 팸 포인트 +10P */ st.n = (st.n || 0) + 1; st.sp = (st.sp || 0) + gcSupPts(g, pick); st.cnt = st.cnt || {}; st.cnt[pick] = (st.cnt[pick] || 0) + 1; if (!had) st.got.push(pick); gcGive(pick);
       const bonusNow = gcBonusDone(g, st) && !st.bonus;
       if (bonusNow) { st.bonus = true; sendMail({ kind: 'makeup', item: g.bonus, art: 'mk_' + g.bonus, name: GC_ITEMS[g.bonus].name, rar: gcRar(g.bonus), from: 'momo', fromName: '딸기 Play', msg: g.box ? `매직박스 '${g.name}' 아이템을 모두 모은 보너스 보상이에요!` : `'${g.name}' 가챠를 ${g.bonusAt}번 뽑은 보너스 보상이에요!` }); }
       save(); saveSoc(); hud(); secretHint('gacha'); // 비밀 옷장 힌트
@@ -12612,7 +12612,7 @@ async function netMeOfficial() {
   if (!netOn()) return;
   try { const r = await sbFetch(`/rest/v1/profiles?select=official,code&id=eq.${NET.uid}`); const me = r && r[0]; if (!me) return;
     const off = !!me.official; if (off === !!S.devOfficial && (!off || S.prof.code === me.code) && (S.offRole || null) === (me.official || null)) return;
-    S.devOfficial = off; S.offRole = me.official || null; // '개발자' · '운영자' if (off && me.code) S.prof.code = me.code; saveSoc(); NET.lastPub = '';
+    S.devOfficial = off; S.offRole = me.official || null; /* '개발자' · '운영자' */ if (off && me.code) S.prof.code = me.code; saveSoc(); NET.lastPub = '';
     if (SQ && SQ.me) SQ.me.official = off;
     if (typeof showPage === 'function' && NAV && NAV.length) showPage();
   } catch (e) { netLog('official ' + e.message); }
