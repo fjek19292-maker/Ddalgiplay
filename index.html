@@ -1991,6 +1991,16 @@ html:not([lang=ko]) .ft-sale{font-size:11px;letter-spacing:-.3px}
 .fp-t p{margin:2px 0;font-size:15px;color:#333;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}.fp-t small{font-size:14px;color:#aaa}
 .fp-h{flex:none;width:52px;height:52px;border-radius:14px;background:#fff;border:1.5px solid #e2e2e2;display:grid;place-items:center;box-shadow:0 2px 3px rgba(0,0,0,.06)}
 .fp-none{text-align:center;color:#999;padding:30px 0 34px;margin:0}
+/* 팸 가챠 '아이스 캐치' */
+.gb-ban.icatch{background:linear-gradient(#cdeeff,#9fd8ff)}
+.gb-ban.icatch .gb-stripe{position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.45) 0 18px,transparent 18px 36px);opacity:.6}
+.gb-ban.icatch .gb-claw{position:absolute;left:50%;top:-6px;width:64px;margin-left:-32px;z-index:1;animation:gbClaw 3.4s ease-in-out infinite}
+@keyframes gbClaw{0%,100%{transform:translateY(-10px)}50%{transform:translateY(6px)}}
+.gb-ban.icatch .gb-av{margin-left:-4px;top:58px;width:128px;z-index:2}
+.gb-ban.icatch .gb-av2{position:absolute;left:50%;top:62px;width:124px;margin-left:-128px;z-index:2}.gb-ban.icatch .gb-av2 svg{width:100%;height:auto;display:block}
+.gb-ban.icatch .gb-tag{background:#3a7ad8;color:#fff}
+.gb-ban.icatch h1{color:#ff5c7a;-webkit-text-stroke:1.5px #fff;text-shadow:0 3px 0 #fff,0 0 10px rgba(255,255,255,.9);z-index:3}
+.gb-until{color:#ff3fa0!important;margin:2px 0 4px!important;font-size:15px}
 
 </style>
 </head>
@@ -2162,6 +2172,24 @@ Object.assign(I18N_D, { // 발자국 목록
   '아직 발자국을 찍은 사람이 없어요.': ['No one has left footprints yet.', 'まだ足あとを残した人はいません。', '还没有人留下脚印。'],
   '님의 가든으로': ["To {0}'s garden", '{0}さんのガーデンへ', '去{0}的花园'],
   '님의 프로필': ["{0}'s profile", '{0}さんのプロフィール', '{0}的个人资料'],
+});
+Object.assign(I18N_D, { // 팸 가챠 '아이스 캐치'
+  '아이스 캐치': ['Ice Catch', 'アイスキャッチ', '冰冰抓抓乐'],
+  '말랑말랑 펭귄이랑 북극곰이 잔뜩 모였어요!\n팸 친구들과 함께 폭신하게 꾸며 봐요': ['Squishy penguins and polar bears have gathered!\nDress up all fluffy with your fam friends', 'もちもちペンギンとシロクマがいっぱい集まったよ！\nファムの友だちといっしょにふわふわコーデしよう', '软萌的企鹅和北极熊都聚齐啦！\n和家族朋友们一起毛茸茸地打扮吧'],
+  '말랑 펭귄 인형 통옷': ['Squishy Penguin Plush Suit', 'もちもちペンギンのきぐるみ', '软萌企鹅玩偶连体服'],
+  '반짝 얼음별 눈': ['Sparkly Ice Star Eyes', 'キラキラ氷星の目', '闪闪冰星眼'],
+  '냠냠 고양이 입': ['Yum-Yum Kitty Mouth', 'もぐもぐネコの口', '吧唧猫咪嘴'],
+  '말랑 펭귄 모자': ['Squishy Penguin Hat', 'もちもちペンギン帽子', '软萌企鹅帽'],
+  '포근 북극곰 모자': ['Cozy Polar Bear Hat', 'ぬくぬくシロクマ帽子', '暖暖北极熊帽'],
+  '말랑 분홍 볼': ['Squishy Pink Cheeks', 'もちもちピンクほっぺ', '软萌粉色腮红'],
+  '몽글 별 캡슐': ['Bubbly Star Capsule', 'ふわふわ星カプセル', '软绵星星扭蛋壳'],
+  '펭귄 우주복': ['Penguin Onesie', 'ペンギンのロンパース', '企鹅连体衣'],
+  '북극곰 우주복': ['Polar Bear Onesie', 'シロクマのロンパース', '北极熊连体衣'],
+  '하늘 구름 우주복': ['Sky Cloud Onesie', '空と雲のロンパース', '天空云朵连体衣'],
+  '폭신 털장갑': ['Fluffy Mittens', 'ふかふか手ぶくろ', '毛茸茸手套'],
+  '발바닥 슬리퍼': ['Paw Slippers', '肉球スリッパ', '肉垫拖鞋'],
+  '기간이 끝났어요': ['Event has ended', '期間が終了しました', '活动已结束'],
+  '기간이 끝난 가챠예요': ['This gacha has ended', '期間が終了したガチャです', '这个扭蛋已结束'],
 });
 const I18N_IX = { en: 0, ja: 1, zh: 2 }, I18N_HAN = /[가-힣]/;
 const I18N_UNIT = {
@@ -2533,6 +2561,46 @@ Object.assign(ITEMS, {
   gs_rmpink: { id: 'gs_rmpink', cat: 'set', k: 'frill', c: '#ffb3cc', apron: '#ff5c8a' },
   sh_rmpink: { id: 'sh_rmpink', cat: 'shoes', k: 'rmshoe', c: '#ff9ec0' },
 });
+// ===== 팸 가챠 '아이스 캐치' (펭귄 · 북극곰 인형 옷) =====
+GEYE.ge_icstar = { shape: 'round', ec: '#3f8fe8', shadow: '#cfe8ff', star: '#ffffff', name: '반짝 얼음별 눈' };
+GMOUTH.gm_iccat = { name: '냠냠 고양이 입' };
+GCHEEK.gc_icpink = { name: '말랑 분홍 볼' };
+Object.assign(ITEMS, {
+  ga_ichpeng: { id: 'ga_ichpeng', cat: 'acc', k: 'ichood', v: 'peng', c: '#3a5fae' },
+  ga_ichbear: { id: 'ga_ichbear', cat: 'acc', k: 'ichood', v: 'bear', c: '#fbf6ee' },
+  ga_iccap: { id: 'ga_iccap', cat: 'acc', k: 'iccap', c: '#9a8cf0' },
+  ga_icmitt: { id: 'ga_icmitt', cat: 'acc', k: 'icmitt', c: '#6fa8e8' },
+  gs_icplush: { id: 'gs_icplush', cat: 'set', k: 'onesie', puffy: true, c: '#3a5fae', heart: '#ffffff', bow: '#ffc23a' },
+  gs_icpeng: { id: 'gs_icpeng', cat: 'set', k: 'onesie', c: '#3a5fae', heart: '#ffffff' },
+  gs_icbear: { id: 'gs_icbear', cat: 'set', k: 'onesie', c: '#fbf6ee', heart: '#bfe0ff' },
+  gs_icsky: { id: 'gs_icsky', cat: 'set', k: 'onesie', c: '#dcefff', heart: '#8fc4ff' },
+  sh_icpaw: { id: 'sh_icpaw', cat: 'shoes', k: 'icpaw', c: '#a8d2f6' },
+});
+// 인형 모자: 머리 위에 폭 쓰는 펭귄 · 북극곰 얼굴 모자
+function icHood(it, dir) {
+  const peng = it.v === 'peng', c = it.c, sh = dir === 'l' ? -12 : 0, st = BL;
+  const cap = `<path d="M${26 + sh},86 C${18 + sh},22 ${58 + sh},-10 ${100 + sh},-10 C${142 + sh},-10 ${182 + sh},22 ${174 + sh},86 Q${152 + sh},64 ${100 + sh},64 Q${48 + sh},64 ${26 + sh},86Z" fill="${c}" stroke="${st}" stroke-width="3" stroke-linejoin="round"/>`;
+  const brim = `<path d="M${26 + sh},86 Q${48 + sh},64 ${100 + sh},64 Q${152 + sh},64 ${174 + sh},86" stroke="${peng ? '#e8f2ff' : '#fff'}" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M${26 + sh},86 Q${48 + sh},64 ${100 + sh},64 Q${152 + sh},64 ${174 + sh},86" stroke="${st}" stroke-width="1.6" fill="none" opacity=".35"/>`;
+  const ears = peng ? '' : [52, 148].map(x => `<circle cx="${x + sh}" cy="4" r="17" fill="${c}" stroke="${st}" stroke-width="3"/><circle cx="${x + sh}" cy="5" r="9" fill="#ffd0dc"/>`).join('');
+  if (dir === 'b') return ears + cap + brim + (peng ? '' : `<circle cx="100" cy="66" r="9" fill="${c}" stroke="${st}" stroke-width="2.4"/>`);
+  const fx = dir === 'l' ? 70 : 100; // 모자 얼굴 가운데
+  const face = peng
+    ? `<ellipse cx="${fx}" cy="36" rx="${dir === 'l' ? 34 : 44}" ry="30" fill="#fff" stroke="${st}" stroke-width="2"/>` + (dir === 'l' ? [60] : [84, 116]).map(x => `<ellipse cx="${x}" cy="30" rx="5" ry="6.5" fill="#1e2340"/><circle cx="${x + 1.6}" cy="27.5" r="2" fill="#fff"/>`).join('') +
+      `<path d="M${fx - 8},40 L${fx + 8},40 L${fx},50Z" fill="#ffc23a" stroke="#c98a1a" stroke-width="1.6" stroke-linejoin="round"/>` + (dir === 'l' ? '' : `<ellipse cx="72" cy="44" rx="6" ry="3.6" fill="#ffb3c6" opacity=".8"/><ellipse cx="128" cy="44" rx="6" ry="3.6" fill="#ffb3c6" opacity=".8"/>`) +
+      `<path d="M${fx - 10},-6 q10,-12 20,0" stroke="#1e2340" stroke-width="3" fill="none" stroke-linecap="round"/>`
+    : `<ellipse cx="${fx}" cy="44" rx="${dir === 'l' ? 14 : 17}" ry="12" fill="#fff" stroke="${st}" stroke-width="2"/>` + (dir === 'l' ? [62] : [82, 118]).map(x => `<ellipse cx="${x}" cy="30" rx="4.4" ry="5.6" fill="#3a2a2a"/><circle cx="${x + 1.4}" cy="28" r="1.6" fill="#fff"/>`).join('') +
+      `<ellipse cx="${fx}" cy="40" rx="5" ry="3.6" fill="#3a2a2a"/><path d="M${fx},43 v4 M${fx - 4},48 q4,3 8,0" stroke="#3a2a2a" stroke-width="1.8" fill="none" stroke-linecap="round"/>` + (dir === 'l' ? '' : `<ellipse cx="66" cy="44" rx="6" ry="3.6" fill="#ffb3c6" opacity=".8"/><ellipse cx="134" cy="44" rx="6" ry="3.6" fill="#ffb3c6" opacity=".8"/>`);
+  return ears + cap + face + brim;
+}
+// 몽글 캡슐: 아바타를 감싸는 투명 보라 캡슐 (뒤 반쪽 · 앞 반쪽)
+const icCap = part => part === 'back'
+  ? `<ellipse cx="100" cy="152" rx="96" ry="138" fill="#e4deff" opacity=".38"/><path d="M4,152 a96,138 0 0 1 192,0" fill="#f4f0ff" opacity=".35"/>`
+  : `<path d="M4,152 a96,138 0 0 0 192,0Z" fill="#a89af0" opacity=".1"/><path d="M10,190 a96,138 0 0 0 180,0" stroke="#a89af0" stroke-width="14" fill="none" opacity=".22"/><ellipse cx="100" cy="152" rx="96" ry="138" fill="none" stroke="#b8aaff" stroke-width="3" opacity=".8"/><path d="M4,152 H196" stroke="#b8aaff" stroke-width="2.4" opacity=".6"/>` +
+    `<path d="M30,92 Q40,40 84,22" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" opacity=".7"/><circle cx="104" cy="18" r="4" fill="#fff" opacity=".8"/>` +
+    `<g transform="translate(150,232) rotate(-14)"><path d="${nmStarP(0, 0, 11)}" fill="#ffe36a" stroke="#fff" stroke-width="1.6"/></g>` + [[-1, 0], [1, 6]].map(([d, o]) => `<path d="M${120 + o * 4},${252 + o} h26" stroke="${['#ff8fb5', '#8fd0ff'][d < 0 ? 0 : 1]}" stroke-width="3" stroke-linecap="round" opacity=".8"/>`).join('') +
+    [[40, 210, 0], [166, 110, .7], [60, 270, 1.4]].map(([x, y, d]) => agSpark(x, y, 5, '#fff', d)).join('');
+// 털 장갑 (손에 끼움)
+const icMitt = (x, y, c) => `<path d="M${x - 10},${y + 2} C${x - 12},${y - 12} ${x + 12},${y - 12} ${x + 10},${y + 2} C${x + 10},${y + 12} ${x - 10},${y + 12} ${x - 10},${y + 2}Z" fill="${c}" stroke="${BL}" stroke-width="2.6"/><ellipse cx="${x + 9}" cy="${y - 1}" rx="4" ry="5.4" fill="${c}" stroke="${BL}" stroke-width="2"/><path d="M${x - 10},${y - 6} Q${x},${y - 11} ${x + 10},${y - 6}" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="${x - 2}" cy="${y + 4}" r="2.2" fill="#fff" opacity=".85"/>`;
 const NM_BACK = ['nmthorn', 'nmsun', 'nmwing', 'rmholo', 'rmtrail']; // 몸 뒤 · 발밑에 그림
 const nmStarP = (x, y, r) => `M${x},${y - r} L${x + r * .3},${y - r * .3} L${x + r},${y} L${x + r * .3},${y + r * .3} L${x},${y + r} L${x - r * .3},${y + r * .3} L${x - r},${y} L${x - r * .3},${y - r * .3}Z`;
 // 한밤의 가시 고리: 머리 뒤 짙은 남색 가시 고리 + 파란 보석 · 그림자 연기 (천천히 돎)
@@ -2628,8 +2696,8 @@ function nmShoe(it, x, D) {
 }
 // 액세서리 칸: 머리(acc) · 왼손(accL) · 오른손(accR) · 배경(accB) — 칸마다 하나씩 같이 낄 수 있음
 const ACC_SLOTS = ['acc', 'accL', 'accR', 'accB'];
-const ACC_BG_K = ['mcircle', 'sarch', 'swing', 'pxaura', 'pxtrail', 'vaura', 'aggate', 'aghalo', 'agwing', 'agshawl', 'agdome', 'nmthorn', 'nmsun', 'nmwing', 'rmholo', 'rmtrail'];
-const ACC_R_K = ['sstaff', 'bwand', 'nmstaff'], ACC_L_K = ['gbook', 'vpuff'];
+const ACC_BG_K = ['iccap', 'mcircle', 'sarch', 'swing', 'pxaura', 'pxtrail', 'vaura', 'aggate', 'aghalo', 'agwing', 'agshawl', 'agdome', 'nmthorn', 'nmsun', 'nmwing', 'rmholo', 'rmtrail'];
+const ACC_R_K = ['sstaff', 'bwand', 'nmstaff'], ACC_L_K = ['gbook', 'vpuff', 'icmitt'];
 function accSlot(id) { const it = ITEMS[id]; if (!it || it.cat !== 'acc') return 'acc'; return ACC_BG_K.includes(it.k) ? 'accB' : ACC_R_K.includes(it.k) ? 'accR' : ACC_L_K.includes(it.k) ? 'accL' : 'acc'; }
 const accList = L => { const seen = new Set(); return ACC_SLOTS.map(k => L[k]).filter(id => id && ITEMS[id] && !seen.has(id) && seen.add(id)).map(id => ITEMS[id]); };
 const AG_HEAD = ['agcrown', 'agbonnet', 'agtophat', 'agwreath', 'agclip', 'agpin'];
@@ -3117,6 +3185,7 @@ function hEye(x, y, t, ec, expr, s, male, narrow) {
 }
 function hMouth(x, y, t, expr) {
   if (/^xm\d+$/.test(t)) return expr === 'happy' || expr === 'sleepy' ? hMouth(x, y, 'smile', expr) : fxMouth(x, y, +t.slice(2));
+  if (t === 'gm_iccat' && expr !== 'sleepy') return `<path d="M${x - 4},${y + 1} Q${x},${y + 9} ${x + 4},${y + 1}Z" fill="#ff7a9a"/><path d="M${x - 9},${y - 2} Q${x - 4.5},${y + 5} ${x},${y} Q${x + 4.5},${y + 5} ${x + 9},${y - 2}" stroke="${BL}" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`; // 냠냠 고양이 입
   if (t === 'gm_peach' && expr !== 'sleepy') return `<path d="M${x - 7},${y - 1} Q${x},${y - 3} ${x + 7},${y - 1} Q${x + 5},${y + 9} ${x},${y + 9} Q${x - 5},${y + 9} ${x - 7},${y - 1}Z" fill="#ff7a9a" stroke="#a83a5a" stroke-width="1.6"/><path d="M${x - 4},${y + 5} Q${x},${y + 2} ${x + 4},${y + 5}" fill="#ffb8c8"/><ellipse cx="${x - 3}" cy="${y + 1}" rx="1.6" ry="1" fill="#fff" opacity=".8"/>`;
   if (t === 'gm_agsmile' && expr !== 'sleepy') return `<path d="M${x - 9},${y - 2} Q${x},${y + 12} ${x + 9},${y - 2}Z" fill="#e8506e" stroke="${BL}" stroke-width="2" stroke-linejoin="round"/><path d="M${x - 7},${y - 1} H${x + 7} V${y + 1.5} Q${x},${y + 3} ${x - 7},${y + 1.5}Z" fill="#fff"/><ellipse cx="${x}" cy="${y + 6}" rx="4" ry="2.4" fill="#ff9ab0"/>`;
   if (t === 'gm_agkiss' && expr !== 'sleepy') return `<path d="M${x - 4},${y} Q${x - 2},${y - 3} ${x},${y - 1} Q${x + 2},${y - 3} ${x + 4},${y} Q${x + 3},${y + 4} ${x},${y + 4} Q${x - 3},${y + 4} ${x - 4},${y}Z" fill="#ff5c8a" stroke="#a8304a" stroke-width="1.4"/><path d="M${x + 10},${y - 6} l-3.4,-3.4 a2,2 0 0 1 3.4,-2.4 a2,2 0 0 1 3.4,2.4z" fill="#ff5c8a"><animate attributeName="opacity" values="1;.3;1" dur="1.6s" repeatCount="indefinite"/></path>`;
@@ -3220,7 +3289,7 @@ function fxMouth(x, y, i) {
 function hFace(L, dir, expr, D) {
   if (dir === 'b') return '';
   const male = L.type === 'm', eyeT = L.eye || 'big', blushF = D.soft(L.cheek === 'gc_heart' ? '#ff6f9a' : L.cheek === 'gc_rosy' || L.cheek === 'gc_agpetal' ? '#ff6f8f' : '#ff8fa6'), wink = GEYE[eyeT] && GEYE[eyeT].wink;
-  const blush0 = (x, y) => L.cheek === 'gc_dzstar' ? `<ellipse cx="${x}" cy="${y}" rx="15" ry="9" fill="${blushF}"/>` + (x < 100 ? `<g transform="translate(${x - 2},${y + 2}) rotate(-14)"><rect x="-9" y="-4" width="18" height="8" rx="3" fill="#ffe6b8" stroke="#d8a86a" stroke-width="1.2"/><path d="M0,-3.4 l1,2.2 2.4,.2 -1.8,1.6 .6,2.4 -2.2,-1.3 -2.2,1.3 .6,-2.4 -1.8,-1.6 2.4,-.2z" fill="#ffd23f"/></g>` : '') : L.cheek === 'gc_agpetal' ? `<ellipse cx="${x}" cy="${y}" rx="16" ry="10" fill="${blushF}"/>` + [[-7, -1, 20], [1, 3, -30], [8, -2, 60]].map(([dx, dy, a]) => `<ellipse cx="${x + dx}" cy="${y + dy}" rx="4" ry="2.6" fill="#ff8fb5" stroke="#fff" stroke-width=".8" transform="rotate(${a} ${x + dx} ${y + dy})"/>`).join('') : L.cheek === 'gc_pixel' ? pxIcon('heart', x - 9, y - 7, 2.6, '#ff7aa8') : `<ellipse cx="${x}" cy="${y}" rx="${L.cheek === 'gc_rosy' ? 18 : 15}" ry="${L.cheek === 'gc_rosy' ? 11 : 9}" fill="${blushF}"/>` + (L.cheek === 'gc_rosy' ? `<path d="M${x - 7},${y - 2} l3,-3 M${x - 1},${y - 2} l3,-3 M${x + 5},${y - 2} l3,-3" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".85"/>` : '') + (L.cheek === 'gc_heart' && x > 100 ? `<path d="M${x + 2},${y + 5} l-6,-6 a3.6,3.6 0 0 1 6,-4 a3.6,3.6 0 0 1 6,4z" fill="#ff5c8a" stroke="#fff" stroke-width="1.2"/>` : '');
+  const blush0 = (x, y) => L.cheek === 'gc_dzstar' ? `<ellipse cx="${x}" cy="${y}" rx="15" ry="9" fill="${blushF}"/>` + (x < 100 ? `<g transform="translate(${x - 2},${y + 2}) rotate(-14)"><rect x="-9" y="-4" width="18" height="8" rx="3" fill="#ffe6b8" stroke="#d8a86a" stroke-width="1.2"/><path d="M0,-3.4 l1,2.2 2.4,.2 -1.8,1.6 .6,2.4 -2.2,-1.3 -2.2,1.3 .6,-2.4 -1.8,-1.6 2.4,-.2z" fill="#ffd23f"/></g>` : '') : L.cheek === 'gc_agpetal' ? `<ellipse cx="${x}" cy="${y}" rx="16" ry="10" fill="${blushF}"/>` + [[-7, -1, 20], [1, 3, -30], [8, -2, 60]].map(([dx, dy, a]) => `<ellipse cx="${x + dx}" cy="${y + dy}" rx="4" ry="2.6" fill="#ff8fb5" stroke="#fff" stroke-width=".8" transform="rotate(${a} ${x + dx} ${y + dy})"/>`).join('') : L.cheek === 'gc_pixel' ? pxIcon('heart', x - 9, y - 7, 2.6, '#ff7aa8') : L.cheek === 'gc_icpink' ? `<ellipse cx="${x}" cy="${y}" rx="17" ry="11" fill="#ff9fba" opacity=".75"/><ellipse cx="${x - 5}" cy="${y - 3}" rx="4" ry="2.4" fill="#fff" opacity=".8"/>` : `<ellipse cx="${x}" cy="${y}" rx="${L.cheek === 'gc_rosy' ? 18 : 15}" ry="${L.cheek === 'gc_rosy' ? 11 : 9}" fill="${blushF}"/>` + (L.cheek === 'gc_rosy' ? `<path d="M${x - 7},${y - 2} l3,-3 M${x - 1},${y - 2} l3,-3 M${x + 5},${y - 2} l3,-3" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".85"/>` : '') + (L.cheek === 'gc_heart' && x > 100 ? `<path d="M${x + 2},${y + 5} l-6,-6 a3.6,3.6 0 0 1 6,-4 a3.6,3.6 0 0 1 6,4z" fill="#ff5c8a" stroke="#fff" stroke-width="1.2"/>` : '');
   const blush = (x, y) => nmBlush(L.cheek, x, y, blushF) || blush0(x, y); // 새 가챠 볼 장식
   const nose = L.nose === 'none' ? '' : (x, y) => hNose(L.nose, x, y);
   if (dir === 'l') return hBrow(L.brow, 66, 78, -1) + `<g class="eyeg">${hEye(62, 108, eyeT, L.ec, expr, -1, male, true)}</g>` + blush(62, 128) + `<path d="M39,113 q-7,6 -1,10" stroke="${BL}" stroke-width="2.4" fill="none" stroke-linecap="round"/>` + `<g transform="translate(51,135) scale(.8) translate(-51,-135)">${hMouth(51, 135, L.mouth, expr)}</g>`; // 옆모습: 눈은 안쪽으로, 코는 얼굴 선에
@@ -3264,6 +3333,17 @@ function hSet(it, D, clip) {
     return HP(jk, f) + HP('M90,151 L100,190 L110,151 Q100,148 90,151Z', '#fff', 2) + `<path d="M100,156 ${Array.from({ length: 5 }, () => 'q-6,3 0,6').join(' ')}" stroke="#d8c8e0" stroke-width="3" fill="#fff"/>` +
       `<path d="M90,151 L96,174 L88,170Z M110,151 L104,174 L112,170Z" fill="${shade(c, .7)}" stroke="${BL}" stroke-width="1.6"/>` + [180, 192].map(y => `<circle cx="100" cy="${y}" r="2.2" fill="#e8c45a"/>`).join('') + HP('M93,152 L100,157 L107,152 L107,159 L100,156 L93,159Z', '#2b2424', 1.4) + vRose(114, 168, 5.5, '#ff8fb5') + `<ellipse cx="118" cy="175" rx="2.6" ry="5" fill="#7ab87a" transform="rotate(30 118 175)"/>`;
   }
+  if (it.k === 'onesie') { // 인형 우주복: 몸통 + 배에 하트 (다리까지 이어짐 → humanBody 다리 색)
+    if (it.puffy) { // 펭귄 인형 통옷: 동글동글 큰 몸 + 하얀 배 + 노란 리본
+      const pb = 'M80,151 Q100,145 120,151 Q146,166 144,198 Q142,228 100,232 Q58,228 56,198 Q54,166 80,151Z';
+      return HP(pb, f) + `<ellipse cx="100" cy="198" rx="30" ry="28" fill="#fff" stroke="${BL}" stroke-width="2"/>` + [[-1], [1]].map(([s]) => `<path d="M${100 + s * 42},170 q${s * 16},14 ${s * 8},34" stroke="${shade(c, .75)}" stroke-width="3" fill="none" stroke-linecap="round"/>`).join('') +
+        vBow(100, 160, .55, it.bow) + `<path d="M84,186 q4,-5 9,-4" stroke="#cfe0f6" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+    }
+    const body = 'M80,151 Q100,146 120,151 Q128,156 126,168 L125,210 Q100,218 75,210 L74,168 Q72,156 80,151Z';
+    return HP(body, f) + `<path d="M82,152 Q100,164 118,152" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".9"/>` +
+      `<path d="M100,200 l-15,-15 a8.6,8.6 0 0 1 15,-10.6 a8.6,8.6 0 0 1 15,10.6z" fill="${it.heart}" stroke="${BL}" stroke-width="2.2" stroke-linejoin="round"/>` +
+      `<path d="M92,180 q3,-4 7,-3" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" opacity=".8"/><path d="M78,206 Q100,212 122,206" stroke="${shade(c, .8)}" stroke-width="2" fill="none"/>`;
+  }
   const body = it.k === 'puff' ? 'M80,151 Q100,147 120,151 Q127,155 125,166 L118,178 L117,190 Q142,210 138,236 Q100,246 62,236 Q58,210 83,190 L82,178 L75,166 Q73,155 80,151Z'
     : 'M80,151 Q100,147 120,151 Q127,155 125,166 L118,178 L117,192 L134,234 Q100,243 66,234 L83,192 L82,178 L75,166 Q73,155 80,151Z';
   let s = `<clipPath id="${clip}"><path d="${body}"/></clipPath>` + HP(body, f) + pattern(it.pat, c, clip) + `<path d="${body}" fill="none" stroke="${BL}" stroke-width="3.2" stroke-linejoin="round"/>`;
@@ -3280,6 +3360,8 @@ function hShoe(it, x, D) {
   if (!it) return '';
   { const r = nmShoe(it, x, D); if (r) return r; }
   const c = it.c, f = D.skin(c);
+  if (it.k === 'icpaw') return HP(`M${x - 13},282 a13,8.6 0 1 1 26,0 a13,8.6 0 1 1 -26,0z`, f) + `<path d="M${x - 11},275 Q${x},269 ${x + 11},275" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>` +
+    [[-6, 284], [0, 286.5], [6, 284]].map(([dx, yy]) => `<circle cx="${x + dx}" cy="${yy}" r="2.2" fill="#4a7ac8"/>`).join('');
   if (it.k === 'boots') return HP(`M${x - 10},256 h20 v22 q3,8 -6,8 h-15 q-6,0 -5,-6 z`, f);
   if (it.k === 'sandal') return `<path d="M${x - 10},286 h20" stroke="${c}" stroke-width="5" stroke-linecap="round"/><path d="M${x - 8},278 l8,6 8,-6" stroke="${c}" stroke-width="3.2" fill="none" stroke-linecap="round"/>`;
   if (it.k === 'agplat') return HP(`M${x - 12},268 h24 v12 q2,8 -6,8 h-12 q-8,0 -6,-8z`, f) + `<path d="M${x - 12},280 h24" stroke="#e8c45a" stroke-width="3"/><path d="M${x - 9},270 q9,-8 18,0" stroke="#ff8fb5" stroke-width="3" fill="none"/>` + vRose(x, 272, 5, '#ff8fb5');
@@ -3341,6 +3423,8 @@ function hAcc(it, dir, D) {
   if (k === 'gpatch') { if (dir === 'b') return `<path d="M30,96 Q100,78 170,92" stroke="${c}" stroke-width="4" fill="none"/>`; if (dir === 'l') return '';
     return `<path d="M108,98 L40,90 M148,100 L172,92" stroke="${c}" stroke-width="3.4" fill="none" stroke-linecap="round"/><ellipse cx="128" cy="108" rx="20" ry="16" fill="${c}" stroke="${BL}" stroke-width="2.6"/>` + Array.from({ length: 12 }, (_, i) => { const a = i / 12 * 6.283; return `<circle cx="${(128 + Math.cos(a) * 20).toFixed(1)}" cy="${(108 + Math.sin(a) * 16).toFixed(1)}" r="3" fill="#fff" stroke="${c}" stroke-width="1.2"/>`; }).join('') + `<path d="M128,100 l2.2,5 5.4,.5 -4,3.6 1.2,5.3 -4.8,-2.8 -4.8,2.8 1.2,-5.3 -4,-3.6 5.4,-.5z" fill="#9a7ac8"/>`; }
   if (k === 'pxhat') return pxHat(it, sh);
+  if (k === 'ichood') return icHood(it, dir);
+  if (k === 'iccap' || k === 'icmitt') return ''; // 캡슐은 몸 뒤·앞, 장갑은 손에 (humanBody)
   if (k === 'pxgoggle') { if (dir === 'b') return `<path d="M34,44 Q100,26 166,44" stroke="#3a3a4a" stroke-width="8" fill="none"/>`; const L2 = dir === 'l' ? [[86 + sh, 34]] : [[76, 36], [124, 36]];
     return `<path d="M${34 + sh},50 Q${100 + sh},24 ${166 + sh},50" stroke="#3a3a4a" stroke-width="8" fill="none"/>` + L2.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="17" fill="#ffcf3a" stroke="${BL}" stroke-width="3"/><circle cx="${x}" cy="${y}" r="11" fill="#9fe0ff" stroke="#c98a1a" stroke-width="2.4"/><rect x="${x - 6}" y="${y - 7}" width="4" height="4" fill="#fff"/>`).join(''); }
   if (k === 'pxaura') return [[24, 60, 'heart', '#ff5c8a'], [168, 80, 'star', '#ffcf3a'], [20, 170, 'star', '#45c8f5'], [176, 190, 'heart', '#ff8fd0'], [40, 250, 'heart', '#ffcf3a'], [160, 260, 'star', '#ff5c8a'], [150, 20, 'heart', '#45c8f5']].map(([x, y, kk, col], i) => `<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -8;0 0" dur="${1.4 + i * .2}s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;.4;1" dur="${1.4 + i * .2}s" repeatCount="indefinite"/>${pxIcon(kk, x - 8, y - 7, 2.4, col)}</g>`).join('');
@@ -3409,6 +3493,8 @@ function partOnly(L, cat) {
     else if (cat === 'acc' && it.k === 'nmsun') s = `<g transform="translate(0,-60)">${nmSun()}</g>`;
     else if (cat === 'acc' && it.k === 'nmwing') s = `<g transform="translate(0,-100)">${agWings(false, .84, '#fffdf4', '#d8b860')}</g>`;
     else if (cat === 'acc' && it.k === 'rmholo') s = `<g transform="translate(0,-150)">${rmHolo('back') + rmHolo('front')}</g>`;
+    else if (cat === 'acc' && it.k === 'iccap') s = `<g transform="translate(100,60) scale(.42) translate(-100,-152)">${icCap('back') + icCap('front')}</g>`;
+    else if (cat === 'acc' && it.k === 'icmitt') s = `<g transform="translate(100,60) scale(2.4) translate(-100,-60)">${icMitt(80, 60, it.c) + `<g transform="translate(200,0) scale(-1,1)">${icMitt(80, 60, it.c)}</g>`}</g>`;
     else if (cat === 'acc' && it.k === 'rmtrail') s = `<g transform="translate(40,-210) scale(1)">${rmTrail()}</g>`;
     else if (cat === 'acc' && it.k === 'nmstaff') s = `<g transform="translate(100,150) rotate(18) scale(1.1)">${nmStaff()}</g>`;
     else if (cat === 'acc' && it.k === 'rmbunny') s = `<g transform="translate(-68,-60) scale(1.4) translate(0,0)">${rmBunny('f')}</g>`;
@@ -3427,7 +3513,7 @@ function humanBody(L, o) {
   const skin = L.skin || SK[1], sk = D.skin(skin), cid = 'c' + (++_uid), pink = D.soft('#ff8fa6');
   const set = L.set && ITEMS[L.set], top = !set && L.top && ITEMS[L.top], bot = !set && L.bottom && ITEMS[L.bottom], shoes = L.shoes && ITEMS[L.shoes];
   const hair = L.hs ? { hs: L.hs, hc: L.hc } : null;
-  const pantsCol = set && set.k === 'tux' ? '#2e2a33' : bot && PANTS_K.includes(bot.k) ? bot.c : null, pantsEnd = bot && bot.k === 'shorts' ? 226 : 268;
+  const pantsCol = set && set.k === 'tux' ? '#2e2a33' : set && set.k === 'onesie' ? set.c : bot && PANTS_K.includes(bot.k) ? bot.c : null, pantsEnd = bot && bot.k === 'shorts' ? 226 : 268;
   // 다리: 허벅지에서 발끝까지 살짝 가늘어지고, 무릎·발끝에 분홍
   const leg = (x, x2, cls) => `<g class="${cls}" style="transform-origin:${x}px 208px"><g class="shin">` + hlimb([[x, 206], [x2, 280]], skin, 19) +
     `<ellipse cx="${(x + x2) / 2}" cy="243" rx="6" ry="5" fill="${pink}"/><ellipse cx="${x2}" cy="283" rx="7" ry="4" fill="${pink}"/>` +
@@ -3435,7 +3521,7 @@ function humanBody(L, o) {
   let s = `<ellipse cx="100" cy="289" rx="${side ? 34 : 44}" ry="9" fill="${D.shadow()}"/>`;
   for (const a of accList(L)) { if (a && a.k === 'mcircle') s += mcGround(a, 100, 288, 78); if (a && a.k === 'sarch') s += sArch(100, 286, 86, 'back'); if (a && a.k === 'swing') s += sWing(side);
     if (a && a.k === 'aggate') s += agGate('back'); if (a && a.k === 'aghalo') s += agHalo(); if (a && a.k === 'agwing') s += agWings(side, .9, '#fffafc', '#b8a8d0'); if (a && a.k === 'agshawl') s += agWings(side, .74, '#ffd6e4', '#d888a8', true, 6);
-    if (a && a.k === 'nmthorn') s += nmThorn(); if (a && a.k === 'nmsun') s += nmSun(); if (a && a.k === 'nmwing') s += agWings(side, .98, '#fffdf4', '#d8b860'); if (a && a.k === 'rmholo') s += rmHolo('back'); if (a && a.k === 'rmtrail') s += rmTrail(); } // 마법진 오라·꽃 아치(뒤쪽)·요정 날개: 몸 뒤
+    if (a && a.k === 'nmthorn') s += nmThorn(); if (a && a.k === 'nmsun') s += nmSun(); if (a && a.k === 'nmwing') s += agWings(side, .98, '#fffdf4', '#d8b860'); if (a && a.k === 'rmholo') s += rmHolo('back'); if (a && a.k === 'rmtrail') s += rmTrail(); if (a && a.k === 'iccap') s += icCap('back'); } // 마법진 오라·꽃 아치(뒤쪽)·요정 날개: 몸 뒤
   // 앉은 자세: 엉덩이를 의자 높이로 내리고 무릎을 굽힘 (옆모습은 허벅지가 앞으로, 앞·뒤 모습은 짧게)
   const sit = !!o.sit, SY = sit ? 24 : 0;
   if (sit) {
@@ -3455,12 +3541,13 @@ function humanBody(L, o) {
   s += side ? `<g transform="translate(100,0) scale(.72,1) translate(-100,0)">${body}</g>` : body;
   // 팔 + 손(벙어리장갑) + 소매
   const A = harms(dir === 'b' ? 'stand' : pose, dir), slv = set ? set.c : top ? top.c : null;
+  const mitt = accList(L).find(a => a && a.k === 'icmitt'); // 털 장갑: 손과 같이 움직임
   const arm = (pts, cls) => {
     if (!pts) return '';
     const e = pts[pts.length - 1], m = [(pts[0][0] + pts[1][0]) / 2, (pts[0][1] + pts[1][1]) / 2];
     return `<g class="${cls}" style="transform-origin:${pts[0][0]}px ${pts[0][1]}px">` + hlimb(pts, skin, 13) + `<ellipse cx="${pts[1][0]}" cy="${pts[1][1]}" rx="5" ry="4" fill="${pink}"/>` +
       `<circle cx="${e[0]}" cy="${e[1]}" r="8.5" fill="${sk}" stroke="${BL}" stroke-width="3"/><path d="M${e[0] - 4},${e[1] + 6} v3 M${e[0]},${e[1] + 7} v3 M${e[0] + 4},${e[1] + 6} v3" stroke="${BL}" stroke-width="1.6" stroke-linecap="round"/><circle cx="${e[0]}" cy="${e[1] + 2}" r="4" fill="${pink}"/>` +
-      (slv ? hlimb([pts[0], m], slv, 16) : '') + `</g>`;
+      (slv ? hlimb([pts[0], m], slv, 16) : '') + (mitt ? icMitt(e[0], e[1] + 1, mitt.c) : '') + `</g>`;
   };
   // 머리 (살짝 흔들리는 그룹)
   let head = '';
@@ -3483,7 +3570,7 @@ function humanBody(L, o) {
   s += `<g class="headg" style="transform-origin:100px 146px">${head}</g>`;
   if (['cheek', 'pray', 'heart', 'salute', 'think', 'hip', 'cheer'].includes(pose) && dir === 'f') s += arm(A.L, '') + arm(A.R, ''); // 얼굴·몸 앞으로 오는 팔
   if (pose === 'heart' && dir === 'f') s += `<path d="M100,140 l-9,-9 a5.4,5.4 0 0 1 9,-6.4 a5.4,5.4 0 0 1 9,6.4z" fill="#ff5c8a" stroke="#fff" stroke-width="1.6"/>`; // 손하트
-  const front = accList(L).map(accF => (accF.k === 'sarch' ? sArch(100, 286, 86, 'front') : '') + (accF.k === 'aggate' ? agGate('front') : '') + (accF.k === 'agdome' ? agDome() : '') + (accF.k === 'rmholo' ? rmHolo('front') : '')).join('');
+  const front = accList(L).map(accF => (accF.k === 'sarch' ? sArch(100, 286, 86, 'front') : '') + (accF.k === 'aggate' ? agGate('front') : '') + (accF.k === 'agdome' ? agDome() : '') + (accF.k === 'rmholo' ? rmHolo('front') : '') + (accF.k === 'iccap' ? icCap('front') : '')).join('');
   return D.out() + s + `</g></g>` + front; // 꽃 아치 앞 반쪽 · 장미 아치 꽃잎 · 유리돔
 }
 
@@ -3506,6 +3593,7 @@ function animalBody(L, o) {
   let s = `<ellipse cx="100" cy="270" rx="${side ? 44 : 52}" ry="8" fill="#000" opacity=".14"/>`;
   for (acc of ACL) {
   if (acc && ['nmthorn', 'nmsun'].includes(acc.k)) s += `<g transform="translate(0,30)">${acc.k === 'nmthorn' ? nmThorn() : nmSun()}</g>`; if (acc && acc.k === 'nmwing') s += `<g transform="translate(0,22)">${agWings(side, .98, '#fffdf4', '#d8b860')}</g>`; if (acc && acc.k === 'rmholo') s += `<g transform="translate(0,-6)">${rmHolo('back')}</g>`; if (acc && acc.k === 'rmtrail') s += `<g transform="translate(0,-16)">${rmTrail()}</g>`;
+  if (acc && acc.k === 'iccap') s += `<g transform="translate(0,-6)">${icCap('back')}</g>`;
   if (acc && acc.k === 'mcircle') s += mcGround(acc, 100, 270, 84); // 마법진 오라: 발밑
   if (acc && acc.k === 'sarch') s += sArch(100, 268, 92, 'back');
   if (acc && acc.k === 'swing') s += `<g transform="translate(0,14)">${sWing(side)}</g>`;
@@ -3533,7 +3621,8 @@ function animalBody(L, o) {
   if (gshoe && gshoe.cat === 'shoes') s += (side ? [124, 86] : [76, 124]).map(x => `<g transform="translate(${x},262) scale(1.4) translate(${-x},-281)">${aniThin(hShoe(gshoe, x, D), 1.4)}</g>`).join(''); // 동물 발 크기에 맞게
   if (gset && gset.cat === 'set') s += `<g transform="translate(100,170) scale(${side ? 1.3 : 1.72},.98) translate(-100,-151)">${aniThin(hSet(gset, D, 'ac' + (++_uid)), 1.35)}</g>`;
   // 앞발
-  const paw = (x, y, cls) => `<g class="${cls}" style="transform-origin:${x}px ${y - 14}px">` + P(`M${x - 10},${y} a10,12 0 1 1 20,0 a10,12 0 1 1 -20,0z`, shade(fur, .93)) + `</g>`;
+  const mittA = ACL.find(a => a && a.k === 'icmitt');
+  const paw = (x, y, cls) => `<g class="${cls}" style="transform-origin:${x}px ${y - 14}px">` + P(`M${x - 10},${y} a10,12 0 1 1 20,0 a10,12 0 1 1 -20,0z`, shade(fur, .93)) + (mittA ? `<g transform="translate(${x},${y}) scale(1.2) translate(${-x},${-y})">${icMitt(x, y, mittA.c)}</g>` : '') + `</g>`;
   if (side) s += paw(62, 232, 'armL'); else s += paw(42, 202, 'armL') + paw(158, 202, 'armR');
   if (dir !== 'b') {
     const ex = side ? [62] : [78, 122], cx = side ? 30 : 100;
@@ -3559,6 +3648,8 @@ function animalBody(L, o) {
   if (acc && SPRING_HEAD.includes(acc.k)) s += `<g transform="translate(0,34)">${hAcc(acc, dir, D)}</g>`;
   if (acc && acc.k === 'sstaff' && dir !== 'b') { const h = side ? [72, 214] : [158, 202]; s += `<g transform="translate(${h[0]},${h[1]}) rotate(12)">${sStaff()}</g>`; }
   if (acc && acc.k === 'gbook' && dir !== 'b') { const h = side ? [72, 214] : [42, 202]; s += `<g transform="translate(${h[0] + 4},${h[1] - 8}) rotate(10)">${gBook(acc.c)}</g>`; }
+  if (acc && acc.k === 'ichood') s += `<g transform="translate(0,34)">${hAcc(acc, dir, D)}</g>`;
+  if (acc && acc.k === 'iccap') s += `<g transform="translate(0,-6)">${icCap('front')}</g>`;
   if (acc && ['bwreath', 'pxhat', 'pxgoggle'].includes(acc.k)) s += `<g transform="translate(0,34)">${hAcc(acc, dir, D)}</g>`; // 머리에 쓰는 가챠 아이템
   if (acc && ['pxaura', 'pxtrail'].includes(acc.k)) s += hAcc(acc, dir, D);
   if (acc && acc.fa) s += `<g transform="translate(0,34)">${hAcc(acc, dir, D)}</g>`; // 패션샵 액세서리
@@ -6009,7 +6100,7 @@ PAGES.delav = {
 };
 PAGES.notice = { html: () => `${head('공지사항')}<div class="s-body s-white s-notice">${typeof NEWS !== 'undefined' && NEWS.length ? NEWS.map(([t, d]) => `<div class="s-nitem"><b>${esc(t)}</b><p>${esc(d)}</p></div>`).join('') : '<div class="s-empty"><p>새 공지사항이 없어요.</p></div>'}</div>` };
 PAGES.about = { html: () => `${head('딸기 Play 정보')}<div class="s-body s-white s-doc s-about"><div class="s-logo">${av(S.mascot || MASCOT, { pose: 'wave', expr: 'happy' })}</div><b class="jua">딸기 Play</b><p>버전 ${APP_VER}</p></div>` };
-const APP_VER = '0.54.0';
+const APP_VER = '0.55.0';
 function storageInfo() {
   const raw = (() => { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } })();
   const dPh = S.diary.posts.filter(p => p.img), cPh = Object.values(S.chats).flat().filter(m => m.i), prof = (S.prof.photos || []).filter(Boolean);
@@ -7354,6 +7445,19 @@ const GC_ITEMS = {
   gi_rmtable: { kind: 'room', stars: 1, name: '디저트 티 테이블' },
   gi_rmsofa: { kind: 'room', stars: 1, name: '핑크 로봇 소파' },
   gi_rmcart: { kind: 'room', stars: 1, name: '로봇 메이드 서빙 카트', anim: true },
+  // 팸 가챠 '아이스 캐치' (팸 룸의 가챠 버튼에서만)
+  gs_icplush: { kind: 'wear', cat: 'set', stars: 3, name: '말랑 펭귄 인형 통옷' },
+  ge_icstar: { kind: 'mk', part: 'eye', stars: 3, name: '반짝 얼음별 눈' },
+  gm_iccat: { kind: 'mk', part: 'mouth', stars: 3, name: '냠냠 고양이 입' },
+  ga_ichpeng: { kind: 'wear', cat: 'acc', stars: 2, name: '말랑 펭귄 모자' },
+  ga_ichbear: { kind: 'wear', cat: 'acc', stars: 2, name: '포근 북극곰 모자' },
+  gc_icpink: { kind: 'mk', part: 'cheek', stars: 2, name: '말랑 분홍 볼' },
+  ga_iccap: { kind: 'wear', cat: 'acc', stars: 2, name: '몽글 별 캡슐' },
+  gs_icpeng: { kind: 'wear', cat: 'set', stars: 1, name: '펭귄 우주복' },
+  gs_icbear: { kind: 'wear', cat: 'set', stars: 1, name: '북극곰 우주복' },
+  gs_icsky: { kind: 'wear', cat: 'set', stars: 1, name: '하늘 구름 우주복' },
+  ga_icmitt: { kind: 'wear', cat: 'acc', stars: 1, name: '폭신 털장갑' },
+  sh_icpaw: { kind: 'wear', cat: 'shoes', stars: 1, name: '발바닥 슬리퍼' },
   // 셀렉트샵 '꾸벅꾸벅 하우스' 상품 (가챠 아님: 가게에서 하나씩 삼)
   gi_dzlaptop: { kind: 'room', stars: 3, name: '반짝 노트북', anim: true },
   ga_dzbubble: { kind: 'wear', cat: 'acc', stars: 3, name: '생각 말풍선', anim: true },
@@ -7369,7 +7473,7 @@ const STAR_RAR = { 6: 'sepic', 5: 'epic', 4: 'urare', 3: 'srare', 2: 'rare', 1: 
 // 등급별 확률(합계). 높은 등급도 실제로 나오게 조금 올림: 슈퍼 에픽 0.3 · 에픽 1 · 울트라 레어 3 · 슈퍼 레어 10 · 레어 25 · 노멀 60.7(%).
 // 가챠에 없는 등급은 빼고, 남은 등급끼리 같은 비율로 100%가 되게 맞춤
 const GC_BASE = { sepic: 0.3, epic: 1, urare: 3, srare: 10, rare: 25, normal: 60.7 }; // 슈퍼 에픽(무지개 별 하나)은 에픽보다 낮게
-function gcRates(g) { const has = [...new Set(g.items.map(id => STAR_RAR[GC_ITEMS[id].stars]))], sum = has.reduce((a, r) => a + GC_BASE[r], 0); return Object.fromEntries(has.map(r => [r, GC_BASE[r] / sum * 100])); }
+function gcRates(g) { const B = g.rates || GC_BASE, has = [...new Set(g.items.map(id => STAR_RAR[GC_ITEMS[id].stars]))], sum = has.reduce((a, r) => a + B[r], 0); return Object.fromEntries(has.map(r => [r, B[r] / sum * 100])); } // g.rates: 그 가챠만의 등급 확률
 const GACHAS = [
   { id: 'nmoon', name: '새벽빛과 한밤의 약속', type: 'vip', theme: 'nmoon', desc: '한밤의 마녀가 새벽빛을 동경하기 시작했어요\n열두 시의 시계탑에서 두 빛이 만나요', price: 20, ten: { price: 180, list: 200, min: 3 }, cats: ['vip', 'cash'], tags: ['vip', 'cash'], box: false,
     items: ['ge_nmfrost', 'ga_nmthorn', 'gh_nmnight', 'ge_nmdawn', 'ga_nmsun', 'gs_nmdawn', 'ga_nmveil', 'ga_nmspike', 'gs_nmnight', 'gh_nmgold', 'gm_nmpetal', 'gc_nmblush', 'gm_nmsmile', 'gm_nmopen', 'gc_nmmark', 'gb_nmbrow', 'ga_nmstaff', 'ga_nmwing', 'sh_nmnight', 'sh_nmdawn', 'gi_nmwolf'],
@@ -7409,6 +7513,17 @@ const GACHAS = [
     items: ['ge_moth', 'ga_wreath', 'ge_rosy', 'gm_rouge', 'gh_bfly', 'gh_braid', 'gc_heart', 'gs_night', 'gs_noir', 'gs_petal', 'ga_wand'], bonus: 'ge_azure',
     look: { hs: 'gh_bfly', eye: 'ge_moth', mouth: 'gm_rouge', set: 'gs_night', top: null, bottom: null, acc: 'ga_wreath' } },
 ];
+// 팸 가챠: 가챠 목록에는 안 나오고 팸 룸의 가챠 버튼으로만 들어감
+// 등급 확률: 받은 표(노멀 75 · 레어 20 · 슈퍼 레어 4.5 · 울트라 레어 .45 · 에픽 .05)에서 높은 등급이 실제로 나오게 조금 올림 (슈퍼 에픽은 에픽보다 낮게)
+const FAM_GACHAS = [
+  { id: 'icatch', name: '아이스 캐치', type: 'cash', theme: 'icatch', fam: true, desc: '말랑말랑 펭귄이랑 북극곰이 잔뜩 모였어요!\n팸 친구들과 함께 폭신하게 꾸며 봐요', price: 15, cats: [], tags: [], box: false, until: '2027-01-22T10:00:00+09:00',
+    rates: { sepic: .2, epic: .8, urare: 2.5, srare: 8, rare: 24, normal: 64.5 },
+    items: ['gs_icplush', 'ge_icstar', 'gm_iccat', 'ga_ichpeng', 'ga_ichbear', 'gc_icpink', 'ga_iccap', 'gs_icpeng', 'gs_icbear', 'gs_icsky', 'ga_icmitt', 'sh_icpaw'],
+    look: { acc: 'ga_ichpeng', set: 'gs_icplush', top: null, bottom: null, shoes: 'sh_icpaw', eye: 'ge_icstar', mouth: 'gm_iccat', cheek: 'gc_icpink', accB: 'ga_iccap', accL: 'ga_icmitt', accR: null },
+    look2: { acc: 'ga_ichbear', set: 'gs_icbear', top: null, bottom: null, shoes: 'sh_icpaw', cheek: 'gc_icpink', accB: null, accL: null, accR: null } },
+];
+const gcEnded = g => !!(g.until && Date.now() >= Date.parse(g.until)); // 기간이 끝난 가챠
+const gcUntil = g => { const d = new Date(g.until); return `~ ${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
 const GC_CATS = [['vip', 'VIP 가챠', 'VIP만 뽑을 수 있는 특별한 가챠'], ['magic', '매직박스', '무엇이 나올지 모르는 신비한 상자'], ['gem', '젬가챠', '젬으로 뽑는 가챠'], ['cash', '캐시가챠', '캐시로 뽑는 가챠'], ['chara', '캐릭터', '캐릭터 아이템 가챠']];
 const gcCap = (top, bot, s = 64) => `<svg viewBox="0 0 64 64" width="${s}" height="${s}"><circle cx="32" cy="32" r="26" fill="${bot}"/><path d="M6 32a26 26 0 0 1 52 0z" fill="${top}"/><path d="M6 32h52" stroke="rgba(0,0,0,.12)" stroke-width="3"/><ellipse cx="22" cy="18" rx="8" ry="4.5" fill="#fff" opacity=".75" transform="rotate(-25 22 18)"/></svg>`;
 // 뽑기 연출 창: 뽑기 기계 손잡이가 돌고 → 캡슐이 굴러 나와 흔들리다 → 등급 색 빛과 함께 열림 (누르면 건너뜀)
@@ -7418,7 +7533,7 @@ function gcDraw(g, stars, ten) {
   return new Promise(done => {
     if (window.__gcFast) return done(); // 테스트용: 연출 건너뛰기
     document.getElementById('gcdraw')?.remove();
-    const col = { arcade: '#ff5c8a', goth: '#3b2f4a', spring: '#7cbf6a', vrose: '#ff8fb5', agrose: '#b48cff', nmoon: '#4a6ad8', rmaid: '#ff8fb5' }[g.theme] || '#a477ff';
+    const col = { arcade: '#ff5c8a', goth: '#3b2f4a', spring: '#7cbf6a', vrose: '#ff8fb5', agrose: '#b48cff', nmoon: '#4a6ad8', rmaid: '#ff8fb5', icatch: '#5aa8ff' }[g.theme] || '#a477ff';
     const caps = ['#ff8fb5', '#ffd23f', '#8fd0ff', '#b48cff', '#9fe0a8', '#ffb07a', '#ff8fb5', '#8fd0ff'].map((c, i) => `<g class="gd-c" style="animation-delay:${i * .07}s"><g transform="translate(${[40, 66, 92, 54, 80, 106, 66, 42][i]},${[96, 104, 96, 74, 72, 80, 52, 58][i]})"><circle r="11" fill="${c}"/><path d="M-11,0 a11,11 0 0 1 22,0z" fill="#fff"/></g></g>`).join('');
     const ov = document.createElement('div'); ov.id = 'gcdraw'; ov.className = 'gd s' + stars + (ten ? ' ten' : '');
     ov.innerHTML = `<div class="gd-bg" style="--gc:${col}"></div><p class="gd-t jua">${ten ? '10회 뽑기!' : '두근두근…'}</p>
@@ -7492,7 +7607,7 @@ const gcCur = g => g.cur === 'gem' ? GC_GEM : GC_CASH; // 가챠 가격 아이�
 const GC_CASH = '<svg class="gc-cash" viewBox="0 0 24 24" width="20" height="20"><defs><linearGradient id="gcCash"><stop offset="0" stop-color="#ff5c8a"/><stop offset=".5" stop-color="#ffd24a"/><stop offset="1" stop-color="#3fc9ff"/></linearGradient></defs><circle cx="12" cy="12" r="9" fill="#fff"/><circle cx="12" cy="12" r="7.5" fill="none" stroke="url(#gcCash)" stroke-width="4"/></svg>';
 const gcThumb = g => g.theme === 'nmoon' ? `<svg viewBox="0 0 80 80"><rect width="80" height="80" fill="#ffe9b0"/><path d="M0,0 H44 L30,80 H0Z" fill="#232848"/>${[[10, 14], [24, 30], [14, 52], [30, 64]].map(([x, y]) => `<path d="M${x},${y - 3} l1,2 2,1 -2,1 -1,2 -1,-2 -2,-1 2,-1z" fill="#bfe8ff"/>`).join('')}<circle cx="56" cy="40" r="16" fill="none" stroke="#e8c45a" stroke-width="4"/><circle cx="22" cy="40" r="14" fill="none" stroke="#6a8ae8" stroke-width="3" stroke-dasharray="4 3"/><circle cx="66" cy="14" r="9" fill="#ffd23f" stroke="#c9952a" stroke-width="2"/><text x="66" y="17" font-size="8" text-anchor="middle" fill="#8a5a10" font-weight="bold">VIP</text></svg>` : g.theme === 'rmaid' ? `<svg viewBox="0 0 80 80"><rect width="80" height="80" fill="#ffd6e4"/>${[[12, 12], [36, 8], [62, 14], [20, 34], [50, 30]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3" fill="#fff" opacity=".8"/>`).join('')}<ellipse cx="40" cy="58" rx="28" ry="8" fill="none" stroke="#7ae8ff" stroke-width="3"/><g transform="translate(40,44) scale(1.4)"><ellipse cx="-6" cy="-16" rx="4" ry="10" fill="#ffd0e0" stroke="#3b2a2a" stroke-width="1.4"/><ellipse cx="6" cy="-16" rx="4" ry="10" fill="#c8a8f0" stroke="#3b2a2a" stroke-width="1.4"/><circle r="11" fill="#fff" stroke="#3b2a2a" stroke-width="1.6"/><rect x="-8" y="-3.5" width="16" height="6.5" rx="3" fill="#2b2b3a"/><circle cx="-3.5" cy="-.3" r="1.6" fill="#7ae8ff"/><circle cx="3.5" cy="-.3" r="1.6" fill="#7ae8ff"/></g></svg>` : g.theme === 'agrose' ? `<svg viewBox="0 0 80 80"><rect width="80" height="80" fill="#ecdcff"/><ellipse cx="20" cy="72" rx="22" ry="9" fill="#fff"/><ellipse cx="60" cy="74" rx="24" ry="9" fill="#fff"/><g transform="translate(40,46)">${agWingP(-1, .38, '#fff', '#b8a8d0')}${agWingP(1, .38, '#fff', '#b8a8d0')}</g>${vRose(40, 44, 13, '#ff8fb5')}${vRose(24, 64, 8, '#ffd0e0')}${vRose(56, 64, 8, '#ff6f9a')}<circle cx="66" cy="14" r="9" fill="#ffd23f" stroke="#c9952a" stroke-width="2"/><text x="66" y="17" font-size="8" text-anchor="middle" fill="#8a5a10" font-weight="bold">VIP</text></svg>` : g.theme === 'vrose' ? `<svg viewBox="0 0 80 80"><rect width="80" height="80" fill="#ffd0e2"/>${vRose(26, 52, 14, '#ff8fb5')}${vRose(50, 60, 10, '#ffb3cc')}${vBow(46, 28, .9, '#b48ae8')}<circle cx="66" cy="14" r="9" fill="#ffd23f" stroke="#c9952a" stroke-width="2"/><text x="66" y="17" font-size="8" text-anchor="middle" fill="#8a5a10" font-weight="bold">VIP</text></svg>` : g.theme === 'spring' ? `<svg viewBox="0 0 80 80"><rect width="80" height="80" fill="#cfeedd"/><path d="M30,0 L50,0 L66,80 L14,80Z" fill="#fffbe0" opacity=".7"/>${sFlower(18, 62, 10, '#ffb3d1')}${sFlower(62, 60, 9, '#fff')}${sFlower(40, 70, 8, '#c9b3ff')}${bflyG(40, 30, 1.3, '#e6e0ff', false)}</svg>` : g.theme === 'goth' ? `<svg viewBox="0 0 80 80"><rect width="80" height="80" fill="#1e1826"/><circle cx="60" cy="18" r="9" fill="#f2e6ff"/><circle cx="64" cy="15" r="8" fill="#1e1826"/>${mCircle(40, 56, 30, '#4fa8ff', .42)}${mCircle(40, 56, 20, '#ff4f6a', .42)}</svg>` : g.theme === 'arcade' ? `<svg viewBox="0 0 80 80"><rect width="80" height="80" fill="#0e1680"/>${[[8, 8], [64, 10], [10, 66], [66, 64]].map(([x, y]) => `<rect x="${x}" y="${y}" width="4" height="4" fill="#ffc6a8"/>`).join('')}${pxIcon('heart', 20, 18, 5.6, '#ff5c8a')}${pxIcon('star', 46, 46, 3, '#ffcf3a')}${pxIcon('coin', 14, 50, 3, '#ffcf3a')}</svg>` : `<svg viewBox="0 0 80 80"><rect width="80" height="80" fill="#2b2350"/>${bflyG(40, 40, 1.9, '#6f8fe0')}${bflyG(18, 18, .7, '#f3b8ff')}${bflyG(64, 62, .6, '#c9d6ff')}</svg>`;
 const gcState = id => { S.gacha = S.gacha || {}; return (S.gacha[id] = S.gacha[id] || { got: [], bonus: false }); };
-const gcById = id => GACHAS.find(g => g.id === id);
+const gcById = id => GACHAS.find(g => g.id === id) || FAM_GACHAS.find(g => g.id === id);
 const gcRar = id => STAR_RAR[GC_ITEMS[id].stars];
 const gcStars = n => n >= 6 ? '★' : '★'.repeat(n); // 슈퍼 에픽은 무지개 별 하나 (색은 CSS .s6)
 function gcWeights(g) { // 남은 아이템마다 확률(%) — 등급 확률을 그 등급 아이템 수로 나누고, 남은 것끼리 다시 100%로 맞춤
@@ -7541,6 +7656,12 @@ const gcBanArt = g => { const L = Object.assign({}, S.my, { accL: null, accR: nu
     const deco = nm ? [[8, 14, '#bfe8ff'], [22, 40, '#9ad0ff'], [12, 70, '#bfe8ff'], [34, 20, '#e6f0ff'], [80, 16, '#fff6c0'], [90, 46, '#ffe7a0'], [72, 74, '#fff6c0']].map(([x, y, c], i) => `<div class="gb-bf" style="left:${x}%;top:${y}%;animation-delay:${i * .4}s"><svg viewBox="-10 -10 20 20" width="${18 + i % 3 * 6}" height="${18 + i % 3 * 6}"><path d="M0,-9 L2.4,-2.4 9,0 2.4,2.4 0,9 -2.4,2.4 -9,0 -2.4,-2.4Z" fill="${c}"/></svg></div>`).join('')
       : [[10, 18], [86, 22], [16, 64], [84, 70], [50, 8]].map(([x, y], i) => `<div class="gb-bf" style="left:${x}%;top:${y}%;animation-delay:${i * .5}s"><svg viewBox="0 0 30 30" width="34" height="34"><circle cx="15" cy="15" r="11" fill="none" stroke="#7ae8ff" stroke-width="2.4"/><circle cx="15" cy="15" r="5" fill="#fff" opacity=".9"/></svg></div>`).join('');
     return `<div class="gb-ban ${g.theme}">${nm ? '<div class="gb-half"></div>' : '<div class="gb-dots"></div>'}${medal}${deco}<div class="gb-av2">${av(L2, { pose: 'stand', expr: 'happy' })}</div><div class="gb-av">${av(L, { pose: 'wave', expr: 'happy' })}</div><span class="gb-tag">${GC_TYPE[g.type]}</span><h1>${esc(g.name)}</h1></div>`; }
+  if (g.theme === 'icatch') { // 아이스 캐치: 하늘색 뽑기 기계 안 · 집게 · 캡슐 · 펭귄과 북극곰 두 코디
+    const L2 = Object.assign({}, S.my.type === 'a' ? defaultLook('f') : S.my, g.look2);
+    const caps = [[6, 70, 46, '#ffb3c9'], [86, 64, 52, '#8fd0ff'], [18, 88, 40, '#c8b8ff'], [74, 88, 44, '#ffe36a'], [46, 92, 34, '#9fe0a8'], [94, 30, 34, '#ffb3c9']].map(([x, y, r, c], i) => `<div class="gb-bf" style="left:${x}%;top:${y}%;animation-delay:${i * .4}s">${gcCap('#ffffff', c, r)}</div>`).join('');
+    const claw = `<svg class="gb-claw" viewBox="0 0 80 120"><rect x="36" y="0" width="8" height="54" fill="#c9d4e8" stroke="#5a6a8a" stroke-width="2"/><rect x="22" y="50" width="36" height="18" rx="6" fill="#ff6f7a" stroke="#5a6a8a" stroke-width="2.4"/><circle cx="40" cy="59" r="4" fill="#ffd23f"/><path d="M26,68 Q10,86 22,104 M54,68 Q70,86 58,104 M40,68 V100" stroke="#5a6a8a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M26,68 Q10,86 22,104 M54,68 Q70,86 58,104 M40,68 V100" stroke="#e8eef8" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>`;
+    const sp = [[14, 16], [80, 12], [30, 40], [62, 20]].map(([x, y], i) => `<div class="gb-bf" style="left:${x}%;top:${y}%;animation-delay:${i * .5}s"><svg viewBox="-10 -10 20 20" width="22" height="22"><path d="M0,-9 L2.4,-2.4 9,0 2.4,2.4 0,9 -2.4,2.4 -9,0 -2.4,-2.4Z" fill="#fff"/></svg></div>`).join('');
+    return `<div class="gb-ban icatch"><div class="gb-stripe"></div>${claw}${sp}${caps}<div class="gb-av2">${av(L2, { pose: 'wave', expr: 'happy' })}</div><div class="gb-av">${av(L, { pose: 'stand', expr: 'happy' })}</div><span class="gb-tag">${GC_TYPE[g.type]}</span><h1>${esc(g.name)}</h1></div>`; }
   if (g.theme === 'agrose') { // 구름 정원 · 장미 · 깃털 · VIP 메달 · 신부와 신랑 코디
     const L2 = Object.assign({}, S.my, { hs: 'gh_agsilver', eye: 'ge_agwink', cheek: null, mouth: null, set: 'gs_agtux', top: null, bottom: null, shoes: 'sh_agplat', acc: 'ga_agtophat' });
     const fl = [[6, 82, 20, '#ff8fb5'], [92, 80, 18, '#ffd0e0'], [18, 90, 14, '#ff6f9a'], [80, 92, 14, '#fff0f6'], [50, 6, 22, '#ff8fb5'], [30, 10, 12, '#ffd0e0'], [70, 10, 12, '#ff6f9a']].map(([x, y, r, c]) => `<div class="gb-bf" style="left:${x}%;top:${y}%"><svg viewBox="-16 -16 32 32" width="${r * 2.6}" height="${r * 2.6}">${vRose(0, 0, 12, c)}</svg></div>`).join('');
@@ -7585,14 +7706,14 @@ function gcSupHtml(g, st) {
 const gcBonusDone = (g, st) => !g.bonus ? false : g.box ? st.got.length >= g.items.length : (st.n || 0) >= g.bonusAt;
 PAGES.gbox = {
   html: id => {
-    const g = gcById(id), st = gcState(id), left = g.items.length - st.got.length, done = g.box && !left, B = GC_ITEMS[g.bonus], n = st.n || 0;
+    const g = gcById(id), st = gcState(id), left = g.items.length - st.got.length, ended = gcEnded(g), done = (g.box && !left) || ended, B = GC_ITEMS[g.bonus], n = st.n || 0;
     const Lb = Object.assign({}, S.my, { eye: g.bonus }), cnt = st.cnt || {};
     const prog = g.box ? `남은 아이템 <b>${left}</b> / ${g.items.length}` : g.bonus ? `뽑은 횟수 <b>${Math.min(n, g.bonusAt)}</b> / ${g.bonusAt}` : `모은 아이템 <b>${st.got.length}</b> / ${g.items.length}`;
     const bonusTxt = st.bonus ? '보너스 보상을 우체통으로 보냈어요!' : g.box ? `아이템 ${g.items.length}개를 모두 뽑으면 우체통으로 보내 드려요` : `${g.bonusAt}번 뽑으면 우체통으로 보내 드려요`;
     return `<div class="gc-pg gb t-${g.theme}">${gcX}<div class="gc-list">${gcBanArt(g)}
-      <div class="gb-info"><h2>${esc(g.name)}</h2><p>${esc(tr(g.desc)).replace(/\n/g, '<br>')}</p>
+      <div class="gb-info"><h2>${esc(g.name)}</h2>${g.until ? `<p class="gb-until">${gcUntil(g)}</p>` : ''}<p>${esc(tr(g.desc)).replace(/\n/g, '<br>')}</p>
         <div class="gb-left">${prog}<button class="gb-rate" data-rate>확률 보기</button></div>
-        <button class="gb-buy" data-buy ${done ? 'disabled' : ''}>${done ? '모두 뽑았어요!' : `${gcCur(g)}<b>${fmt(g.price)}</b><span>뽑기</span>`}</button>
+        <button class="gb-buy" data-buy ${done ? 'disabled' : ''}>${done ? (ended ? '기간이 끝났어요' : '모두 뽑았어요!') : `${gcCur(g)}<b>${fmt(g.price)}</b><span>뽑기</span>`}</button>
         ${g.ten ? `<p class="gb-tenq">10회를 한 번에! <em>최소 ${gcStars(g.ten.min)} 아이템 1개 보장</em></p><button class="gb-buy ten" data-buy10>${gcCur(g)}<b>${fmt(g.ten.price)}</b><s>${fmt(g.ten.list)}</s><span>10회 뽑기</span></button>` : ''}</div>
       ${g.upgrade ? gcUpHtml(g, st) : ''}${g.superUp ? gcSupHtml(g, st) : ''}
       ${B ? `<div class="gb-bonus" data-try="${g.bonus}"><div class="gb-ribbon">보너스 이벤트</div><div class="gb-bface"><div class="gb-bglow"></div>${av(Lb, { vb: S.my.type === 'a' ? '30 80 140 120' : '20 40 160 120' })}</div>
@@ -7660,6 +7781,7 @@ PAGES.gbox = {
     const b = el.querySelector('[data-buy]'); if (b.disabled) return;
     b.onclick = async () => {
       const st = gcState(id); if (g.box && st.got.length >= g.items.length) return;
+      if (gcEnded(g)) { toast('기간이 끝난 가챠예요'); return showPage(); }
       if ((g.cats || []).includes('vip') && !vipTier()) return modal(`<h3>VIP 회원 전용 가챠예요</h3><p>VIP 가챠는 VIP 회원만 뽑을 수 있어요.<br>별 ${VIP_T[0].at}개를 모으면 VIP ${VIP_T[0].name} 회원이 돼요.<br>지금 모은 별: ${fmt(vipStars())}개</p><div class="row"><button class="no">닫기</button><button class="yes">VIP 안내</button></div>`, c => { c.querySelector('.no').onclick = closeModal; c.querySelector('.yes').onclick = () => { closeModal(); nav('vip'); }; });
       const gem = g.cur === 'gem', have = gem ? (S.gems || 0) : (S.coins || 0), unit = gem ? '젬' : '캐시', ga = gem ? '이' : '가', ro = gem ? '으로' : '로';
       if (have < g.price) return modal(`<h3>${unit}${ga} 부족해요</h3><p>${fmt(g.price)} ${unit}${ga} 필요해요.<br>지금 가진 ${unit}: ${fmt(have)}</p><div class="row"><button class="no">닫기</button><button class="yes">충전소</button></div>`, c => { c.querySelector('.no').onclick = closeModal; c.querySelector('.yes').onclick = () => { closeModal(); nav('charge', gem ? 'gem' : 'cash'); }; });
@@ -7670,7 +7792,7 @@ PAGES.gbox = {
       save(); saveSoc(); hud(); secretHint('gacha'); // 비밀 옷장 힌트
       const it = GC_ITEMS[pick];
       await gcDraw(g, it.stars, false);
-      modal(`<div class="gb-res t-${g.theme}"><div class="gb-cap">${gcCap('#ffffff', g.theme === 'arcade' ? '#ff5c8a' : g.theme === 'goth' ? '#3b2f4a' : g.theme === 'spring' ? '#7cbf6a' : g.theme === 'vrose' ? '#ff8fb5' : g.theme === 'agrose' ? '#c9a8ff' : g.theme === 'nmoon' ? '#6a8ae8' : g.theme === 'rmaid' ? '#7ae8ff' : '#a477ff', 120)}</div><div class="gb-reveal r${it.stars}"><div class="gb-rglow"></div><span class="gb-rart">${gcItemArt(pick)}</span></div>
+      modal(`<div class="gb-res t-${g.theme}"><div class="gb-cap">${gcCap('#ffffff', g.theme === 'arcade' ? '#ff5c8a' : g.theme === 'goth' ? '#3b2f4a' : g.theme === 'spring' ? '#7cbf6a' : g.theme === 'vrose' ? '#ff8fb5' : g.theme === 'agrose' ? '#c9a8ff' : g.theme === 'nmoon' ? '#6a8ae8' : g.theme === 'rmaid' ? '#7ae8ff' : g.theme === 'icatch' ? '#8fc8ff' : '#a477ff', 120)}</div><div class="gb-reveal r${it.stars}"><div class="gb-rglow"></div><span class="gb-rart">${gcItemArt(pick)}</span></div>
         <em class="gb-rst s${it.stars}">${gcStars(it.stars)}</em><b>${esc(it.name)}</b><small>${RAR_NAME[gcRar(pick)]} · ${had ? '이미 가진 아이템이라 하나 더 생겼어요' : it.kind === 'mk' ? '옷장의 메이크업에 넣었어요' : it.kind === 'room' ? '룸 꾸미기 보관함에 넣었어요' : '옷장에 넣었어요'}</small>
         ${bonusNow ? `<p class="gb-allmsg">${g.box ? '아이템을 모두 모았어요!' : `${g.bonusAt}번 뽑았어요!`}<br>보너스 보상을 우체통으로 보냈어요.</p>` : ''}</div><div class="row"><button class="yes">확인</button></div>`, c => { c.querySelector('.yes').onclick = () => { closeModal(); showPage(); }; });
     };
@@ -7679,6 +7801,7 @@ PAGES.gbox = {
 GIFT_ART.mk_ge_pixel = `<svg viewBox="-60 -50 120 100"><rect x="-58" y="-48" width="116" height="96" rx="14" fill="#0e1680"/>${[-22, 22].map(x => `<ellipse cx="${x}" cy="-8" rx="22" ry="12" fill="#9fe0ff" opacity=".5"/><ellipse cx="${x}" cy="6" rx="15" ry="18" fill="#fff" stroke="#2b2424" stroke-width="3"/><ellipse cx="${x}" cy="8" rx="12" ry="15" fill="#e0409a"/><rect x="${x - 6}" y="-2" width="6" height="6" fill="#fff"/><rect x="${x + 3}" y="12" width="4" height="4" fill="#fff"/>`).join('')}${pxIcon('star', 38, -40, 2, '#ffcf3a')}${pxIcon('heart', -52, 24, 2, '#ff5c8a')}</svg>`;
 GIFT_ART.makeup = `<svg viewBox="-60 -50 120 100"><ellipse cx="-22" cy="-6" rx="24" ry="14" fill="#9cc4ff" opacity=".55"/><ellipse cx="22" cy="-6" rx="24" ry="14" fill="#9cc4ff" opacity=".55"/>${[-22, 22].map(x => `<ellipse cx="${x}" cy="6" rx="15" ry="18" fill="#fff" stroke="#2b2424" stroke-width="3"/><ellipse cx="${x}" cy="8" rx="12" ry="15" fill="#3f8fe8"/><ellipse cx="${x}" cy="10" rx="5" ry="6" fill="#1a4a8a"/><circle cx="${x + 4}" cy="1" r="4" fill="#fff"/><path d="M${x - 16},-6 Q${x},-20 ${x + 16},-8" stroke="#2b2424" stroke-width="4" fill="none" stroke-linecap="round"/>`).join('')}<path d="M-40,30 l3,-7 3,7 7,3 -7,3 -3,7 -3,-7 -7,-3z" fill="#ffe27a"/><path d="M42,-30 l2,-5 2,5 5,2 -5,2 -2,5 -2,-5 -5,-2z" fill="#ffe27a"/></svg>`;
 window.vpTest = { left: () => dailyLeft().map(q => q.id), doneAll: () => { att().last = today(); SQ_QUESTS.forEach(q => { sqqState().got[q.id] = true; }); save(); } };
+window.GC_ITEMS_S = id => GC_ITEMS[id].stars; // 테스트용
 window.gcTest = { sp: (gid, n) => { gcState(gid).sp = n; save(); }, give: id => { gcGive(id); save(); saveSoc(); }, vip: n => { S.vipStars = n; save(); saveSoc(); }, bump: (gid, id) => { const st = gcState(gid); st.cnt = st.cnt || {}; st.cnt[id] = (st.cnt[id] || 0) + 1; if (!st.got.includes(id)) st.got.push(id); saveSoc(); }, weights: id => gcWeights(gcById(id)), pick: (id, r) => gcPick(gcById(id), r), state: id => JSON.parse(JSON.stringify(gcState(id))), setCoins: n => { S.coins = n; save(); hud(); }, setGems: n => { S.gems = n; save(); saveSoc(); hud(); }, mk: () => JSON.parse(JSON.stringify(S.mkOwn || {})), wear: id => (wearInv()[id] || null), mail: () => mail().map(m => ({ kind: m.kind, name: m.name, got: m.got })), my: () => ({ eye: S.my.eye, mouth: S.my.mouth, cheek: S.my.cheek, hs: S.my.hs, set: S.my.set, acc: S.my.acc }), reset: id => { delete S.gacha[id]; saveSoc(); } }; // 테스트용
 window.gcTryLook = id => gcTry(S.my, id); // 테스트용
 
@@ -11013,7 +11136,7 @@ const FR_IC = {
 const FR_HUD = () => `<div class="fr-hud">
   <button class="fr-btn fr-home" data-frhome aria-label="가든으로">${FR_IC.home}</button>
   <button class="fr-stage" data-soon aria-label="팸 단계"><span class="fr-st"><small>단계</small><b>1</b></span><i class="fr-bar"><em></em></i></button>
-  <div class="fr-side">${[['rank', '랭킹'], ['mission', '미션'], ['gacha', '가챠']].map(([k, n]) => `<button class="fr-bub" data-soon aria-label="${n}"><i>${FR_IC[k]}</i><span>${n}</span></button>`).join('')}</div>
+  <div class="fr-side">${[['rank', '랭킹'], ['mission', '미션'], ['gacha', '가챠']].map(([k, n]) => `<button class="fr-bub" ${k === 'gacha' ? 'data-frgc' : 'data-soon'} aria-label="${n}"><i>${FR_IC[k]}</i><span>${n}</span></button>`).join('')}</div>
   <div class="fr-tools">${[['cam', '사진 찍기'], ['key', '대화'], ['bell', '알림']].map(([k, n]) => `<button class="fr-btn" ${k === 'key' ? 'data-frkey' : k === 'cam' ? 'data-frcam' : 'data-frbell'} aria-label="${n}">${FR_IC[k]}</button>`).join('')}</div>
   ${emoBarHtml('frIn', 'frMsg', 60, true).replace('class="emob"', 'class="emob fr-in"')}
   <button class="rmmenu fr-menu" data-frmenu aria-label="메뉴"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M5 7h14M5 12h14M5 17h14" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></button>
@@ -11044,6 +11167,7 @@ PAGES.famroom = {
     el.querySelector('[data-frcam]').onclick = () => frShot(el);
     el.querySelector('[data-frbell]').onclick = () => nav('frnoti');
     el.querySelectorAll('[data-soon]').forEach(b => b.onclick = () => toast('아직 준비 중이에요'));
+    el.querySelector('[data-frgc]').onclick = () => nav('gbox', 'icatch'); // 팸 가챠
   },
 };
 window.frInfo = () => ({ top: NAV.length ? NAV[NAV.length - 1].key : '가든', vb: SQ && SQ.vb ? SQ.vb.map(Math.round) : null }); // 테스트용
