@@ -6009,7 +6009,7 @@ PAGES.delav = {
 };
 PAGES.notice = { html: () => `${head('공지사항')}<div class="s-body s-white s-notice">${typeof NEWS !== 'undefined' && NEWS.length ? NEWS.map(([t, d]) => `<div class="s-nitem"><b>${esc(t)}</b><p>${esc(d)}</p></div>`).join('') : '<div class="s-empty"><p>새 공지사항이 없어요.</p></div>'}</div>` };
 PAGES.about = { html: () => `${head('딸기 Play 정보')}<div class="s-body s-white s-doc s-about"><div class="s-logo">${av(S.mascot || MASCOT, { pose: 'wave', expr: 'happy' })}</div><b class="jua">딸기 Play</b><p>버전 ${APP_VER}</p></div>` };
-const APP_VER = '0.53.0';
+const APP_VER = '0.54.0';
 function storageInfo() {
   const raw = (() => { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } })();
   const dPh = S.diary.posts.filter(p => p.img), cPh = Object.values(S.chats).flat().filter(m => m.i), prof = (S.prof.photos || []).filter(Boolean);
@@ -10890,19 +10890,22 @@ PAGES.famload = {
     <p class="fr-go">팸 친구들을 만나러 출발!</p>
     <p class="fr-tip"><b>팁!</b>${FR_TIPS[Math.floor(Math.random() * FR_TIPS.length)]}</p></div>`,
   bind: el => {
-    const t = setTimeout(() => { if (document.contains(el) && NAV.length && NAV[NAV.length - 1].key === 'famload') navReplace('famroom'); }, 1800);
+    const home = FAM_AWAY.home; FAM_AWAY.home = false; // 2분 넘게 나가 있다 돌아온 경우: 로딩 화면 뒤 가든으로
+    const t = setTimeout(() => { if (document.contains(el) && NAV.length && NAV[NAV.length - 1].key === 'famload') { if (home) closeAll(); else navReplace('famroom'); } }, 1800);
     el._t = t;
   },
 };
 // 앱을 내렸다가 돌아올 때 (로딩·팸 룸)
-const FAM_AWAY = { t: 0 };
+const FAM_AWAY = { t: 0, home: false };
 document.addEventListener('visibilitychange', () => {
   const top = NAV.length ? NAV[NAV.length - 1].key : null;
   if (document.hidden) { if (top === 'famload' || top === 'famroom') FAM_AWAY.t = Date.now(); return; }
   if (!FAM_AWAY.t) return;
   const gone = Date.now() - FAM_AWAY.t; FAM_AWAY.t = 0;
-  if (gone >= (window.famAwayMs || FAM_AWAY_MAX)) { closeAll(); return; } // 2분이 넘으면 가든
-  if (top === 'famload') navReplace('famroom'); // 2분 안에 돌아오면 팸 룸
+  if (top !== 'famload' && top !== 'famroom') return;
+  // 돌아오면 항상 팸 로딩 화면 → 2분 안이면 다시 팸 룸, 2분이 넘으면 가든
+  FAM_AWAY.home = gone >= (window.famAwayMs || FAM_AWAY_MAX);
+  navReplace('famload');
 });
 // ---- 팸 룸 그림 (직접 그림) ----
 function frBuild(skinId) {
