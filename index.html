@@ -6202,7 +6202,7 @@ PAGES.delav = {
 };
 PAGES.notice = { html: () => `${head('공지사항')}<div class="s-body s-white s-notice">${typeof NEWS !== 'undefined' && NEWS.length ? NEWS.map(([t, d]) => `<div class="s-nitem"><b>${esc(t)}</b><p>${esc(d)}</p></div>`).join('') : '<div class="s-empty"><p>새 공지사항이 없어요.</p></div>'}</div>` };
 PAGES.about = { html: () => `${head('딸기 Play 정보')}<div class="s-body s-white s-doc s-about"><div class="s-logo">${av(S.mascot || MASCOT, { pose: 'wave', expr: 'happy' })}</div><b class="jua">딸기 Play</b><p>버전 ${APP_VER}</p></div>` };
-const APP_VER = '0.61.0';
+const APP_VER = '0.61.1';
 function storageInfo() {
   const raw = (() => { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } })();
   const dPh = S.diary.posts.filter(p => p.img), cPh = Object.values(S.chats).flat().filter(m => m.i), prof = (S.prof.photos || []).filter(Boolean);
@@ -12152,13 +12152,13 @@ const netPub = () => ({ id: NET.uid, name: (S.name || '').slice(0, 40), code: (S
   ppic: S.ppic ? { bg: S.ppic.bg, look: S.ppic.look } : null, room: S.room ? { wall: S.room.wall, floor: S.room.floor, items: S.room.items || [], pets: S.room.pets || [] } : null, extra: { planet: S.planet || null, atl: typeof atlLv === 'function' ? atlLv() : 1, foot: (S.diary && S.diary.total) || 0, fp: S.famPt && S.famPt.f && S.famPt.f !== 'local' ? { s: S.famPt.s, f: S.famPt.f, p: S.famPt.p } : null, fpa: S.famPtAll && S.famPtAll.f && S.famPtAll.f !== 'local' ? { f: S.famPtAll.f, p: S.famPtAll.p } : null, srv: LANG } });
 async function netSync() {
   if (!netOn() || !S.my || window.__noSave) return;
+  await ecoSync(); // 캐시 · 젬 · 가진 가챠 아이템을 먼저 서버와 맞춤 (그래야 가챠 옷을 입은 모습이 서버에서 막히지 않음)
   const p = netPub(), js = JSON.stringify(p);
   if (js !== NET.lastPub) { const body = Object.assign({}, p, { updated_at: new Date().toISOString() }); if (NET.oldCols) delete body.extra;
     try { await sbFetch('/rest/v1/profiles', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=minimal' }, body }); NET.lastPub = js; }
     catch (e) { netLog('profile ' + e.message); if (!NET.oldCols && /extra|column|PGRST204|42703/i.test(e.raw || '')) { NET.oldCols = true; NET.lastPub = ''; delete body.extra;
       try { await sbFetch('/rest/v1/profiles', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=minimal' }, body }); NET.lastPub = js; } catch (e2) { netLog('profile ' + e2.message); } } } } // 서버에 새 칸이 없으면 다음엔 빼고 올림
   if (window.__noSave) return;
-  await ecoSync(); // 캐시 · 젬은 서버 지갑과 맞춤
   const d = JSON.stringify(S);
   netSyncPosts(); netFamPush();
   if (window.__noSave) return; // 아바타 삭제 중: 지운 아바타를 다시 올리지 않음
@@ -12193,7 +12193,7 @@ async function ecoSync() {
       const sentC = S.coins || 0, sentG = S.gems || 0;
       if (!NET.eco.ready) {
         const r = await ecoRpc('eco_sync', { dc: 0, dg: 0, init_c: sentC, init_g: sentG, owned: ecoOwned() });
-        NET.eco.on = true; NET.eco.ready = true; NET.eco.c = sentC; NET.eco.g = sentG; ecoApply(r, sentC, sentG);
+        NET.eco.on = true; NET.eco.ready = true; NET.eco.c = sentC; NET.eco.g = sentG; ecoApply(r, sentC, sentG); NET.lastPub = ''; // 처음 연결: 아이템 등록 뒤 프로필(모습)을 다시 올림
       } else {
         const dc = sentC - NET.eco.c, dg = sentG - NET.eco.g; if (!dc && !dg) return;
         ecoApply(await ecoRpc('eco_sync', { dc, dg }), sentC, sentG);
