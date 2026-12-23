@@ -2097,6 +2097,12 @@ html:not([lang=ko]) .ft-sale{font-size:11px;letter-spacing:-.3px}
 .mi-btn.off{color:#b8a890;font-size:18px}
 .mi-notes{margin:24px 18px 0;padding:0;list-style:none;color:#6a5a4a;font-size:14.5px;line-height:1.55;text-align:center}.mi-notes li{margin-bottom:6px}.mi-notes li:before{content:'- '}
 
+/* 개발자 서버 선택 */
+.srv-pick{display:flex;flex-direction:column;gap:8px;margin:12px 0 4px}
+.srv-b{border:2px solid #eee;background:#fff;border-radius:14px;padding:12px;font-size:16px;color:#333}
+.srv-b.on{border-color:#ff5a7e;background:#fff0f4;color:#e0456a;font-weight:700}
+.srv-b small{color:#999;font-weight:400}
+
 </style>
 </head>
 <body>
@@ -2291,6 +2297,14 @@ Object.assign(I18N_D, {"이번 시즌": ["Current Season", "今シーズン", "�
 Object.assign(I18N_D, {"시즌이 끝나면 이번 시즌 랭킹 1·2·3등 팸의": ["When the season ends, every member of the fams", "シーズンが終わると、今シーズンのランキング1・2・3位のファムの", "赛季结束后，本赛季排名第1、2、3名家族的"], "멤버 모두에게 우체통으로 보상을 보내 드려요!": ["ranked 1st, 2nd and 3rd gets a reward in the mailbox!", "メンバー全員にポストで報酬を送ります！", "所有成员都会通过信箱收到奖励！"], "1등": ["1st", "1位", "第1名"], "2등": ["2nd", "2位", "第2名"], "3등": ["3rd", "3位", "第3名"], "100 캐시": ["100 Cash", "100キャッシュ", "100现金"], "10,000 젬": ["10,000 Gems", "10,000ジェム", "10,000宝石"], "5,000 젬": ["5,000 Gems", "5,000ジェム", "5,000宝石"], "팸 포인트가 0P인 팸은 보상을 받을 수 없어요.": ["Fams with 0 Fam Points get no reward.", "ファムポイントが0Pのファムは報酬をもらえません。", "家族积分为0P的家族无法获得奖励。"], "다 같이 힘을 모아 1등에 도전해 봐요!": ["Work together and go for 1st place!", "みんなで力を合わせて1位を目指そう！", "大家齐心协力冲击第一名吧！"], "'아이스 캐치' 시즌 팸 랭킹 1등 보상이에요! 팸 친구들과 함께 고생 많았어요.": ["Your reward for 1st place in the 'Ice Catch' season fam ranking! Great job with your fam friends.", "「アイスキャッチ」シーズンのファムランキング1位の報酬です！ファムのみんなとおつかれさま。", "这是「冰冰抓抓乐」赛季家族排名第1名的奖励！和家族朋友们辛苦啦。"], "'아이스 캐치' 시즌 팸 랭킹 2등 보상이에요! 팸 친구들과 함께 고생 많았어요.": ["Your reward for 2nd place in the 'Ice Catch' season fam ranking! Great job with your fam friends.", "「アイスキャッチ」シーズンのファムランキング2位の報酬です！ファムのみんなとおつかれさま。", "这是「冰冰抓抓乐」赛季家族排名第2名的奖励！和家族朋友们辛苦啦。"], "'아이스 캐치' 시즌 팸 랭킹 3등 보상이에요! 팸 친구들과 함께 고생 많았어요.": ["Your reward for 3rd place in the 'Ice Catch' season fam ranking! Great job with your fam friends.", "「アイスキャッチ」シーズンのファムランキング3位の報酬です！ファムのみんなとおつかれさま。", "这是「冰冰抓抓乐」赛季家族排名第3名的奖励！和家族朋友们辛苦啦。"], "팸 랭킹 1등! 보상을 우체통으로 보냈어요": ["Fam ranking 1st! Your reward is in the mailbox", "ファムランキング1位！報酬をポストに送りました", "家族排名第1名！奖励已发送到信箱"], "팸 랭킹 2등! 보상을 우체통으로 보냈어요": ["Fam ranking 2nd! Your reward is in the mailbox", "ファムランキング2位！報酬をポストに送りました", "家族排名第2名！奖励已发送到信箱"], "팸 랭킹 3등! 보상을 우체통으로 보냈어요": ["Fam ranking 3rd! Your reward is in the mailbox", "ファムランキング3位！報酬をポストに送りました", "家族排名第3名！奖励已发送到信箱"]}); // 랭킹 보상
 Object.assign(I18N_D, {"다 같이 힘을 모아": ["Work together to", "みんなで力を合わせて", "大家齐心协力"], "멋진 보상을 받아요!": ["get great rewards!", "すてきな報酬をもらおう！", "获得超棒的奖励！"], "팸 미션": ["Fam Missions", "ファムミッション", "家族任务"], "팸 미션 안내": ["About Fam Missions", "ファムミッションの案内", "家族任务说明"], "완료!": ["Done!", "完了！", "完成！"], "를 달성해서": ["", "を達成して", ""], "팸 2단계": ["Reach Fam Stage 2", "ファムステージ2", "达到家族第2阶段，"], "스페셜 선물을 받아요!": ["to get a Special Gift!", "スペシャルギフトをもらおう！", "领取特别礼物！"], "스페셜 선물": ["Special Gift", "スペシャルギフト", "特别礼物"], "펭귄 눈꽃 눈": ["Penguin Snowflake Eyes", "ペンギン雪の結晶の目", "企鹅雪花眼"], "메이크업": ["Makeup", "メイク", "妆容"], "보상 받기": ["Claim Reward", "報酬を受け取る", "领取奖励"], "보상을 받았어요": ["Reward Claimed", "受け取り済み", "已领取奖励"], "미션을 깨면 받을 수 있어요": ["Clear the mission to claim", "ミッションをクリアするともらえます", "完成任务后即可领取"], "팸 미션은 팸에 들어 있는 멤버라면 누구나 할 수 있어요.": ["Any member of a fam can take on Fam Missions.", "ファムミッションはファムのメンバーなら誰でも挑戦できます。", "只要是家族成员都可以挑战家族任务。"], "팸이 2단계가 되면 미션을 깬 거예요. 팸 단계는 팸 포인트를 모아 팸 리더가 '레벨업 시키기'로 올려요.": ["The mission is cleared when your fam reaches Stage 2. The fam leader raises the stage with 'Level Up' after collecting Fam Points.", "ファムがステージ2になるとミッションクリアです。ファムポイントを集めて、ファムリーダーが「レベルアップ」でステージを上げます。", "家族达到第2阶段即完成任务。收集家族积分后，由族长点击「升级」提升阶段。"], "보상은 시즌 동안 이 화면에서 받아야 해요. 시즌이 끝나면 받을 수 없으니 꼭 기간 안에 받아 주세요.": ["Claim your reward on this screen during the season. It can't be claimed after the season ends, so be sure to claim it in time.", "シーズン中にこの画面で報酬を受け取ってください。シーズン終了後は受け取れないので期間内に受け取ってね。", "请在赛季期间在此页面领取奖励。赛季结束后将无法领取，请务必在期间内领取。"], "받은 보상은 우체통으로 보내 드려요. 우체통에서 받으면 옷장의 메이크업에 들어가요.": ["Rewards are sent to your mailbox. Once you accept it there, it goes into Makeup in your closet.", "受け取った報酬はポストに届きます。ポストで受け取るとクローゼットのメイクに入ります。", "奖励会发送到信箱。在信箱领取后会放进衣橱的妆容里。"], "보상은 시즌마다 한 사람당 한 번만 받을 수 있어요.": ["Each person can claim the reward once per season.", "報酬はシーズンごとに1人1回だけ受け取れます。", "每个赛季每人只能领取一次奖励。"], "팸 미션 스페셜 선물이에요! 받으면 옷장의 메이크업에 들어가요.": ["Your Fam Mission Special Gift! It goes into Makeup in your closet.", "ファムミッションのスペシャルギフトです！受け取るとクローゼットのメイクに入ります。", "这是家族任务特别礼物！领取后会放进衣橱的妆容里。"], "스페셜 선물을 우체통으로 보냈어요!": ["Special Gift sent to your mailbox!", "スペシャルギフトをポストに送りました！", "特别礼物已发送到信箱！"], "기간이 끝났어요": ["Event has ended", "期間が終了しました", "活动已结束"]}); // 팸 미션
 Object.assign(I18N_D, {"팸 시즌 이벤트": ["Fam Season Event", "ファムシーズンイベント", "家族赛季活动"], "새 팸 시즌이 시작됐어요!": ["A new fam season has started!", "新しいファムシーズンが始まったよ！", "新的家族赛季开始啦！"], "말랑말랑 펭귄이랑 북극곰이 팸 룸에 찾아왔어요\n팸 친구들과 함께 이번 시즌을 즐겨 보세요♪": ["Squishy penguins and polar bears have come to the fam room\nEnjoy this season with your fam friends♪", "もちもちペンギンとシロクマがファムルームにやって来たよ\nファムの友だちといっしょに今シーズンを楽しもう♪", "软萌的企鹅和北极熊来到家族房间啦\n和家族朋友们一起享受本赛季吧♪"], "팸 룸의 가챠 버튼에서 뽑는 팸 가챠예요. 팸에 들어 있어야 뽑을 수 있어요.": ["This Fam Gacha is played from the gacha button in the fam room. You need to be in a fam.", "ファムルームのガチャボタンから引くファムガチャです。ファムに入っている必要があります。", "这是在家族房间扭蛋按钮抽取的家族扭蛋。需要加入家族才能抽。"], "시즌이 끝나는 1월 22일 10:00까지만 뽑을 수 있어요.": ["You can only play it until the season ends on Jan 22, 10:00.", "シーズンが終わる1月22日10:00まで引けます。", "只能在赛季结束的1月22日10:00之前抽取。"], "팸 포인트를 모아 4단계에서 1,000P가 되면 무료 팸 가챠 티켓을 받아요.": ["Collect Fam Points and reach 1,000P at Stage 4 to get a free Fam Gacha Ticket.", "ファムポイントを集めてステージ4で1,000Pになると無料ファムガチャチケットがもらえます。", "收集家族积分，在第4阶段达到1,000P就能获得免费家族扭蛋券。"], "팸 미션을 깨면 스페셜 선물을 받아요.": ["Clear the Fam Mission to get a Special Gift.", "ファムミッションをクリアするとスペシャルギフトがもらえます。", "完成家族任务就能获得特别礼物。"], "시즌이 끝나면 팸 랭킹 1·2·3등 팸에게 보상을 보내 드려요.": ["When the season ends, the top 3 fams in the ranking get rewards.", "シーズンが終わるとファムランキング1・2・3位のファムに報酬を送ります。", "赛季结束后，会向家族排名前3的家族发送奖励。"]}); // 팸 시즌 이벤트
+Object.assign(I18N_D, { // 개발자 서버 선택
+  "서버 선택": ["Server", "サーバー選択", "选择服务器"],
+  "개발자만 다른 언어 서버에 들어갈 수 있어요.": ["Only developers can enter other language servers.", "開発者だけがほかの言語サーバーに入れます。", "只有开发者可以进入其他语言服务器。"],
+  "화면 언어는 그대로예요.": ["The display language stays the same.", "画面の言語はそのままです。", "界面语言保持不变。"],
+  "(기본)": ["(Default)", "（基本）", "（默认）"],
+  "개발자 기능을 추가하고 작은 문제를 고쳤어요.": ["Added developer tools and fixed small issues.", "開発者向けの機能を追加し、小さな問題を直しました。", "新增了开发者功能并修复了小问题。"],
+  "서버로 바꿨어요. 스퀘어는 다시 들어가면 바뀌어요": ["server selected. Squares change when you enter again", "サーバーに変えました。スクエアは入り直すと変わります", "服务器已切换。重新进入广场后生效"],
+});
 const I18N_IX = { en: 0, ja: 1, zh: 2 }, I18N_HAN = /[가-힣]/;
 const I18N_UNIT = {
   en: { 개: '', 명: '', 마리: '', 번: 'x', 회: 'x', 장: '', 벌: '', 일: 'd', 시간: 'h', 분: 'm', 초: 's' },
@@ -5471,7 +5485,9 @@ function saveSoc() { if (window.__noSave) return true; try { localStorage.setIte
 const isFriend = id => S.friends.includes(id);
 const notBlocked = p => !(S.blocked || []).includes(p.id);
 const pendingReqs = () => PLAYERS.filter(p => p.req && !isFriend(p.id) && !S.reqDone.includes(p.id) && notBlocked(p));
-const sameSrv = p => !p || !p.net || ((p.extra && p.extra.srv) || 'ko') === LANG; // 언어별 서버: 같은 언어 유저인지
+const isDevAcct = () => !!S.devOfficial && S.offRole !== '운영자'; // 공식 아바타(개발자) 계정
+function SRV() { return isDevAcct() && S.devSrv && LANG_NAMES[S.devSrv] ? S.devSrv : LANG; } // 지금 들어가 있는 언어 서버 (개발자만 설정에서 다른 언어 서버를 고를 수 있음 · 화면 언어는 그대로)
+const sameSrv = p => !p || !p.net || ((p.extra && p.extra.srv) || 'ko') === SRV(); // 언어별 서버: 같은 언어 서버 유저인지
 const newAvatars = () => PLAYERS.filter(p => (!p.official || p.net) && !p.req && !isFriend(p.id) && notBlocked(p) && sameSrv(p)).sort((a, b) => (b.joinT || 0) - (a.joinT || 0)); // 새로 들어온 유저가 먼저
 const recommended = () => [...pendingReqs(), ...newAvatars()]; // 진짜 유저는 공식 아바타(개발자)여도 추천 · 새로운 아바타에 나옴
 
@@ -6104,7 +6120,7 @@ PAGES.settings = {
       ${setRow('내 페이스샵 티켓', `<i class="s-mi16">${FS_TKIC}</i>${fmt(fsTk())}`, '', false)}
       ${setRow('내 아이템', `<i class="s-mi16">${IC.folder}</i>${fmt(items)}`, 'items')}<div class="s-gap"></div>
       ${setRow('친구 관리', '', 'fmanage')}<div class="s-gap"></div>
-      ${setRow('계정', esc(netOn() ? (NET.kind() === 'google' ? '구글 로그인' : NET.kind() === 'guest' ? '게스트' : NET.sess.email || '이메일') : netOk() ? '로그인하기' : '로그인 안 함'), netOk() ? 'acct' : '', netOk())}${S.devOfficial ? setRow(S.offRole === '운영자' ? '공식 아바타 (운영자)' : '공식 아바타 (개발자)', esc((S.prof && S.prof.code) || ''), '', false) + (S.offRole === '운영자' ? setRow('신고 관리', '', 'modrep') : '') : setRow('개발자 코드', '', 'dev') + setRow('운영자 코드', '', 'mod')}<div class="s-gap"></div>
+      ${setRow('계정', esc(netOn() ? (NET.kind() === 'google' ? '구글 로그인' : NET.kind() === 'guest' ? '게스트' : NET.sess.email || '이메일') : netOk() ? '로그인하기' : '로그인 안 함'), netOk() ? 'acct' : '', netOk())}${S.devOfficial ? setRow(S.offRole === '운영자' ? '공식 아바타 (운영자)' : '공식 아바타 (개발자)', esc((S.prof && S.prof.code) || ''), '', false) + (S.offRole === '운영자' ? setRow('신고 관리', '', 'modrep') : '') + (isDevAcct() ? setRow('서버 선택', ut(LANG_NAMES[SRV()]), 'srv') : '') : setRow('개발자 코드', '', 'dev') + setRow('운영자 코드', '', 'mod')}<div class="s-gap"></div>
       ${setRow('도움말', '', 'help')}${setRow('공지사항', '', 'notice')}<div class="s-gap"></div>
       ${setRow('딸기 Play 정보', '', 'about')}${setRow('저장 공간 관리', '', 'storage')}<div class="s-gap"></div>
       ${setRow('아바타 삭제', '', 'delete')}<div class="s-gap"></div></div>`;
@@ -6127,6 +6143,19 @@ PAGES.settings = {
         c.querySelector('.yes').onclick = async () => { const v = c.querySelector('#modIn').value.trim(); if (!v) return; c.querySelector('#modErr').textContent = '확인 중…';
           try { const r = await sbFetch('/rest/v1/rpc/become_mod', { method: 'POST', body: { code: v } }); S.devOfficial = true; S.offRole = '운영자'; if (SQ && SQ.me) SQ.me.official = true; S.prof.code = (r && r.code) || S.prof.code; saveSoc(); NET.lastPub = ''; netSync(); closeModal(); showPage(); toast(`공식 아바타(운영자)가 됐어요! 아바타 코드: ${S.prof.code}`, 3000); }
           catch (e) { c.querySelector('#modErr').textContent = e.message; } };
+      });
+    }
+    if (k === 'srv') { // 개발자만: 다른 언어 서버의 스퀘어 · 팸 · 랭킹 · 새 아바타를 볼 수 있음
+      if (!isDevAcct()) return;
+      return modal(`<h3>서버 선택</h3><p style="word-break:keep-all">개발자만 다른 언어 서버에 들어갈 수 있어요.<br>화면 언어는 그대로예요.</p><div class="srv-pick">${Object.keys(LANG_NAMES).map(l => `<button class="srv-b${l === SRV() ? ' on' : ''}" data-srv="${l}">${ut(LANG_NAMES[l])}${l === LANG ? ' <small>(기본)</small>' : ''}</button>`).join('')}</div><div class="row"><button class="no">닫기</button></div>`, c => {
+        c.querySelector('.no').onclick = closeModal;
+        c.querySelectorAll('[data-srv]').forEach(x => x.onclick = () => {
+          const l = x.dataset.srv; if (l === SRV()) return closeModal();
+          if (l === LANG) delete S.devSrv; else S.devSrv = l; saveSoc();
+          NET.lastPub = ''; NET.fams = []; RK.at = 0;
+          if (netOn()) { netSync(); netLoadFams(); }
+          closeModal(); showPage(); toast(`${ut(LANG_NAMES[l])} 서버로 바꿨어요. 스퀘어는 다시 들어가면 바뀌어요`, 2600);
+        });
       });
     }
     if (k === 'acct') return netOn() ? netStatus() : loginPick(false); // 로그인 안 했으면 로그인 · 했으면 서버 연결 상태
@@ -6202,7 +6231,7 @@ PAGES.delav = {
 };
 PAGES.notice = { html: () => `${head('공지사항')}<div class="s-body s-white s-notice">${typeof NEWS !== 'undefined' && NEWS.length ? NEWS.map(([t, d]) => `<div class="s-nitem"><b>${esc(t)}</b><p>${esc(d)}</p></div>`).join('') : '<div class="s-empty"><p>새 공지사항이 없어요.</p></div>'}</div>` };
 PAGES.about = { html: () => `${head('딸기 Play 정보')}<div class="s-body s-white s-doc s-about"><div class="s-logo">${av(S.mascot || MASCOT, { pose: 'wave', expr: 'happy' })}</div><b class="jua">딸기 Play</b><p>버전 ${APP_VER}</p></div>` };
-const APP_VER = '0.61.1';
+const APP_VER = '0.62.0';
 function storageInfo() {
   const raw = (() => { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } })();
   const dPh = S.diary.posts.filter(p => p.img), cPh = Object.values(S.chats).flat().filter(m => m.i), prof = (S.prof.photos || []).filter(Boolean);
@@ -12149,7 +12178,7 @@ async function netSearch(tab, q) {
 
 // ---------- 내 프로필 · 게임 저장 올리기 ----------
 const netPub = () => ({ id: NET.uid, name: (S.name || '').slice(0, 40), code: (S.prof && S.prof.code) || null, status: ((S.prof && S.prof.status) || '').slice(0, 120), look: S.my || null,
-  ppic: S.ppic ? { bg: S.ppic.bg, look: S.ppic.look } : null, room: S.room ? { wall: S.room.wall, floor: S.room.floor, items: S.room.items || [], pets: S.room.pets || [] } : null, extra: { planet: S.planet || null, atl: typeof atlLv === 'function' ? atlLv() : 1, foot: (S.diary && S.diary.total) || 0, fp: S.famPt && S.famPt.f && S.famPt.f !== 'local' ? { s: S.famPt.s, f: S.famPt.f, p: S.famPt.p } : null, fpa: S.famPtAll && S.famPtAll.f && S.famPtAll.f !== 'local' ? { f: S.famPtAll.f, p: S.famPtAll.p } : null, srv: LANG } });
+  ppic: S.ppic ? { bg: S.ppic.bg, look: S.ppic.look } : null, room: S.room ? { wall: S.room.wall, floor: S.room.floor, items: S.room.items || [], pets: S.room.pets || [] } : null, extra: { planet: S.planet || null, atl: typeof atlLv === 'function' ? atlLv() : 1, foot: (S.diary && S.diary.total) || 0, fp: S.famPt && S.famPt.f && S.famPt.f !== 'local' ? { s: S.famPt.s, f: S.famPt.f, p: S.famPt.p } : null, fpa: S.famPtAll && S.famPtAll.f && S.famPtAll.f !== 'local' ? { f: S.famPtAll.f, p: S.famPtAll.p } : null, srv: SRV() } });
 async function netSync() {
   if (!netOn() || !S.my || window.__noSave) return;
   await ecoSync(); // 캐시 · 젬 · 가진 가챠 아이템을 먼저 서버와 맞춤 (그래야 가챠 옷을 입은 모습이 서버에서 막히지 않음)
@@ -12376,7 +12405,7 @@ function netSqJoin(st) {
   if (!netOn() || !st) return;
   // 어느 방인지: 스퀘어 · 내 룸 · 친구 룸 · 팸 룸
   const a = st.a, v = a.v || SQ_VISIT;
-  const room = a.id === 'myroom' ? 'room:' + NET.uid : a.id === 'visit' ? (v && v.netUid ? 'room:' + v.netUid : null) : a.id === 'famroom' ? (S.fam && S.fam.netId ? 'famroom:' + S.fam.netId : null) : st.M.home ? null : `sq:${LANG === 'ko' ? '' : LANG + ':'}${a.id}:${a.room || 1}`; // 언어별 서버: 같은 언어끼리만 같은 스퀘어
+  const room = a.id === 'myroom' ? 'room:' + NET.uid : a.id === 'visit' ? (v && v.netUid ? 'room:' + v.netUid : null) : a.id === 'famroom' ? (S.fam && S.fam.netId ? 'famroom:' + S.fam.netId : null) : st.M.home ? null : `sq:${SRV() === 'ko' ? '' : SRV() + ':'}${a.id}:${a.room || 1}`; // 언어별 서버: 같은 언어끼리만 같은 스퀘어
   if (!room) return;
   const me = st.me;
   const pos = () => ({ name: S.name || '', look: S.my, gx: +me.gx.toFixed(2), gy: +me.gy.toFixed(2), cup: !st.M.home && SQ_DRINK && !st.rod ? SQ_DRINK.c : null, rod: !!st.rod, sit: me.sit && me.seat ? { x: me.seat.x, y: me.seat.y, dir: me.seat.dir } : null });
@@ -12493,7 +12522,7 @@ async function netLoadFams() {
   try {
     const [fs, ms] = await Promise.all([sbFetch('/rest/v1/fams?order=updated_at.desc&limit=60'), sbFetch('/rest/v1/fam_members?limit=2000')]);
     await netProfiles([...new Set((ms || []).map(m => m.user_id).concat((fs || []).map(f => f.leader_id)))]).catch(() => { });
-    NET.fams = (fs || []).filter(f => ((f.data && f.data.srv) || 'ko') === LANG).map(f => netFamEntry(f, ms || [])); // 같은 언어 서버의 팸만
+    NET.fams = (fs || []).filter(f => ((f.data && f.data.srv) || 'ko') === SRV()).map(f => netFamEntry(f, ms || [])); // 같은 언어 서버의 팸만
     return NET.fams;
   } catch (e) { netLog('fams ' + e.message); return []; }
 }
@@ -12501,7 +12530,7 @@ async function netLoadFams() {
 async function netFamRank() {
   if (!netOn()) return null;
   const [fs, ms] = await Promise.all([sbFetch('/rest/v1/fams?limit=500'), sbFetch('/rest/v1/fam_members?limit=5000')]);
-  const fams = (fs || []).filter(f => ((f.data && f.data.srv) || 'ko') === LANG).map(f => netFamEntry(f, ms || []));
+  const fams = (fs || []).filter(f => ((f.data && f.data.srv) || 'ko') === SRV()).map(f => netFamEntry(f, ms || []));
   const ids = new Set(fams.map(f => f.netId)), uids = [...new Set((ms || []).filter(m => ids.has(m.fam_id)).map(m => m.user_id))].filter(u => u !== NET.uid);
   for (let i = 0; i < uids.length; i += 80) await netProfiles(uids.slice(i, i + 80)).catch(() => { });
   const s = typeof fpSeason === 'function' && fpSeason(); await ecoLoadRank(s ? s.id : (typeof FAM_GACHAS !== 'undefined' && FAM_GACHAS[0] ? FAM_GACHAS[0].id : 'all'));
@@ -12514,7 +12543,7 @@ async function netFamCreate() { // 팸을 만들면 서버에도
     await sbFetch('/rest/v1/fam_members', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: { fam_id: f.id, user_id: NET.uid, role: 'leader' } });
     S.fam.netId = f.id; saveSoc(); netFamJoinCh(); } catch (e) { toast(`팸을 서버에 올리지 못했어요. ${e.message}`, 2600); }
 }
-const netFamData = () => { const F = S.fam; F.srv = F.srv || LANG; return { srv: F.srv, name: F.name, intro: F.intro || '', icon: F.icon, invite: F.invite, act: F.act, age: F.age || [], lang: F.lang || [], purpose: F.purpose || [], made: F.made, skin: F.skin || 'cozy', max: F.max || null, notice: F.notice || null, skins: F.skins || ['cozy'], stage: F.stage || null }; };
+const netFamData = () => { const F = S.fam; F.srv = F.srv || SRV(); return { srv: F.srv, name: F.name, intro: F.intro || '', icon: F.icon, invite: F.invite, act: F.act, age: F.age || [], lang: F.lang || [], purpose: F.purpose || [], made: F.made, skin: F.skin || 'cozy', max: F.max || null, notice: F.notice || null, skins: F.skins || ['cozy'], stage: F.stage || null }; };
 async function netFamPush() { if (!(netOn() && S.fam && S.fam.netId && !S.fam.leader)) return; const js = JSON.stringify(netFamData()); if (js === NET.lastFam) return; NET.lastFam = js; await sbFetch(`/rest/v1/fams?id=eq.${S.fam.netId}`, { method: 'PATCH', headers: { Prefer: 'return=minimal' }, body: { data: netFamData(), updated_at: new Date().toISOString() } }).catch(() => { }); }
 // 서버의 팸 정보로 내 팸을 맞춤 (멤버 · 리더 · 이름 등)
 async function netFamPull() {
